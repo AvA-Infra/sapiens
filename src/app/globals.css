@@ -65,6 +65,15 @@
   --foreground: var(--ink);
   --ring: var(--primary);
   color-scheme: light;
+
+  /* Altura do dock de navegação (celular/tablet), com a área segura do iPhone. Zero no desktop.
+     Usada para nada ficar embaixo dele: botão do WhatsApp, aviso de cookies, fim do rodapé. */
+  --dock: calc(4.5rem + 1px + env(safe-area-inset-bottom));
+}
+@media (width >= 64rem) {
+  :root {
+    --dock: 0px;
+  }
 }
 
 .dark {
@@ -226,6 +235,11 @@
     text-wrap: pretty;
   }
 
+  /* Todos os ícones lucide com o mesmo traço fino. */
+  svg.lucide {
+    stroke-width: 1.5;
+  }
+
   :focus-visible {
     outline: 2px solid var(--ring);
     outline-offset: 3px;
@@ -370,26 +384,6 @@ html.lenis body {
   animation: feed-in 0.6s var(--ease-out-expo) both;
 }
 
-/* Menu em tela cheia (celular): abre "descendo" (clip-path) e fecha subindo; links entram em sequência. */
-@keyframes menu-in {
-  from { clip-path: inset(0 0 100% 0); }
-  to { clip-path: inset(0 0 0 0); }
-}
-@keyframes menu-out {
-  from { clip-path: inset(0 0 0 0); opacity: 1; }
-  to { clip-path: inset(0 0 100% 0); opacity: 0.6; }
-}
-.menu-panel[data-state="open"] {
-  animation: menu-in 0.5s var(--ease-out-expo) both;
-}
-.menu-panel[data-state="closing"] {
-  animation: menu-out 0.28s cubic-bezier(0.7, 0, 0.84, 0) both;
-}
-.menu-panel[data-state="open"] .menu-item {
-  animation: rise 0.5s var(--ease-out-expo) both;
-  animation-delay: calc(80ms + var(--i, 0) * 40ms);
-}
-
 /* Ponto "pulsando" (indicador do feed de aprovados) */
 @keyframes ping-soft {
   0% { transform: scale(1); opacity: 0.7; }
@@ -479,15 +473,18 @@ html.lenis body {
 ::view-transition-new(.page) {
   animation: 220ms ease-out 120ms both vt-fade, 380ms var(--ease-out-expo) 120ms both vt-rise;
 }
-/* A navbar não participa: fica parada enquanto o conteúdo troca. */
-::view-transition-group(site-header) {
+/* A navbar e o dock não participam: ficam parados enquanto o conteúdo troca. */
+::view-transition-group(site-header),
+::view-transition-group(site-dock) {
   animation: none;
   z-index: 100;
 }
-::view-transition-old(site-header) {
+::view-transition-old(site-header),
+::view-transition-old(site-dock) {
   display: none;
 }
-::view-transition-new(site-header) {
+::view-transition-new(site-header),
+::view-transition-new(site-dock) {
   animation: none;
 }
 ::view-transition {

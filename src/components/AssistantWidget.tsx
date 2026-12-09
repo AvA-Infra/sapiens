@@ -88,7 +88,7 @@ export function AssistantWidget() {
         aria-expanded={open}
         aria-controls="assistente"
         aria-label={open ? "Fechar o assistente virtual" : "Abrir o assistente virtual"}
-        className="fixed bottom-[calc(max(1rem,env(safe-area-inset-bottom))+4.25rem)] right-4 z-40 grid size-14 place-items-center rounded-full border border-line bg-surface text-navy-900 shadow-pop transition-transform duration-200 hover:-translate-y-0.5 active:scale-95 sm:right-6"
+        className="fixed bottom-[calc(var(--dock)+5.5rem)] right-4 z-40 grid size-14 place-items-center rounded-full border border-line bg-surface text-navy-900 shadow-pop transition-transform duration-200 hover:-translate-y-0.5 active:scale-95 sm:right-6"
       >
         {open ? <X className="size-6" aria-hidden /> : <MessagesSquare className="size-6" aria-hidden />}
       </button>
@@ -98,7 +98,7 @@ export function AssistantWidget() {
           id="assistente"
           role="dialog"
           aria-label="Assistente virtual da Sapiens"
-          className="page-in fixed inset-x-3 bottom-[calc(max(1rem,env(safe-area-inset-bottom))+8.5rem)] z-[46] flex max-h-[min(34rem,calc(100dvh-13rem))] flex-col overflow-hidden rounded-3xl border border-line bg-surface shadow-pop sm:inset-x-auto sm:right-6 sm:w-[24rem]"
+          className="page-in fixed inset-x-3 bottom-[calc(var(--dock)+10rem)] z-[46] flex max-h-[min(34rem,calc(100dvh-14rem-var(--dock)))] flex-col overflow-hidden rounded-3xl border border-line bg-surface shadow-pop sm:inset-x-auto sm:right-6 sm:w-[24rem]"
         >
           <header className="border-b border-line bg-soft px-5 py-3.5">
             <p className="font-display text-2xl font-bold leading-tight text-navy-900">Tire uma dúvida</p>

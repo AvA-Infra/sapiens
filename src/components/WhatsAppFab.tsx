@@ -12,7 +12,7 @@ export function WhatsAppIcon({ className }: { className?: string }) {
 /**
  * Botão flutuante de WhatsApp: a conversão principal do site, sempre à mão no celular.
  * Círculo verde com um anel que pulsa uma vez ao carregar; no hover/foco mostra um balão com o texto.
- * Fica abaixo do menu em tela cheia (z menor) e respeita a área segura do iPhone.
+ * No celular fica acima do dock de navegação (--dock), nunca em cima dele.
  */
 export function WhatsAppFab() {
   return (
@@ -21,7 +21,7 @@ export function WhatsAppFab() {
       target="_blank"
       rel="noopener noreferrer"
       aria-label={`Falar com a Sapiens no WhatsApp: ${site.contact.phoneDisplay}`}
-      className="group fixed bottom-[max(1rem,env(safe-area-inset-bottom))] right-4 z-40 sm:bottom-6 sm:right-6"
+      className="group fixed bottom-[calc(var(--dock)+1rem)] right-4 z-40 sm:right-6 lg:bottom-6"
     >
       <span
         role="tooltip"

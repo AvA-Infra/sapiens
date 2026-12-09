@@ -5,13 +5,14 @@ import { Header } from "@/components/layout/Header";
 import { WhatsAppFab } from "@/components/WhatsAppFab";
 
 /**
- * Site público (antes do login): barra fixa no topo e rodapé azul-marinho.
- * O `pt-[4.75rem]` deixa espaço para a barra (altura dela no topo da página).
+ * Site público (antes do login): navbar fixa (no celular, header fino + dock embaixo) e rodapé marinho.
+ * O `pt` reserva a altura da navbar no topo (constante: encolher a barra não move o conteúdo)
+ * e o `pb-[var(--dock)]` reserva a do dock no celular.
  * A sidebar fica só nas áreas logadas, no grupo (app).
  */
 export default function PublicLayout({ children }: LayoutProps<"/">) {
   return (
-    <div className="flex min-h-dvh flex-1 flex-col bg-paper">
+    <div className="flex min-h-dvh flex-1 flex-col bg-paper pb-[var(--dock)]">
       <a
         href="#conteudo"
         className="sr-only z-[80] rounded-control bg-primary px-4 py-2.5 font-semibold text-on-primary shadow-pop focus:not-sr-only focus:fixed focus:left-3 focus:top-3"
@@ -19,7 +20,7 @@ export default function PublicLayout({ children }: LayoutProps<"/">) {
         Pular para o conteúdo
       </a>
       <Header />
-      <main id="conteudo" tabIndex={-1} className="flex-1 pt-[4.75rem] outline-none">
+      <main id="conteudo" tabIndex={-1} className="flex-1 pt-14 outline-none lg:pt-[5.5rem]">
         {children}
       </main>
       <Footer />

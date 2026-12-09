@@ -5,6 +5,7 @@ import { Logo } from "@/components/brand/Logo";
 import { CookiePreferencesButton } from "@/components/layout/CookieBanner";
 import { Button } from "@/components/ui/Button";
 import { footerNav } from "@/config/nav";
+import { ThemeToggle } from "@/components/theme/ThemeToggle";
 import { mapsLink, site, whatsappLink } from "@/config/site";
 
 export function Footer() {
@@ -112,6 +113,8 @@ export function Footer() {
             </Link>
             <CookiePreferencesButton className={small} />
           </p>
+          {/* Tema claro/escuro: no desktop largo também fica na navbar; aqui atende celular e tablet. */}
+          <ThemeToggle withLabel className="mt-3 w-full sm:mt-0 sm:w-auto" />
         </div>
       </div>
     </footer>

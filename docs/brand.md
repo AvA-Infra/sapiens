@@ -79,3 +79,9 @@ Direto, humano e específico: Medicina, nota de corte, redação, simulado, apro
 - A comunidade LGBTQ+ é acolhida de forma natural e discreta (seção Sobre).
 - Português do Brasil.
 - O que mais ajuda daqui em diante é **foto real**: fachada, salas, professores e alunos aprovados.
+
+## Navbar ("barra de ferramentas")
+`src/components/layout/Header.tsx`. Cada página é uma ferramenta (ícone lucide + rótulo pequeno), como no editor de fotos do celular.
+- **Desktop (>= 1024px):** logo à esquerda, pílula centralizada, Área do aluno + WhatsApp à direita. Item ativo levanta 4px sobre o indicador azul, que desliza com mola (CSS `--ease-spring`, sem biblioteca). Depois de 80px de rolagem: rótulos recolhem (dica no hover/foco, Esc esconde), logo vira só o símbolo, sombra aumenta.
+- **Celular/tablet:** header fino (logo, Área do aluno, WhatsApp) e a barra fixa embaixo (dock), com rolagem lateral e área segura do iPhone. A altura do dock fica em `--dock`: botão flutuante, aviso de cookies e assistente usam `bottom: calc(var(--dock) + ...)`.
+- `aria-current` no item ativo, foco visível, "reduzir movimento" vira troca de estado. O espaço da barra no topo é constante: encolher não move o conteúdo.
