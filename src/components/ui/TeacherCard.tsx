@@ -11,8 +11,8 @@ function initials(name: string) {
 /** Cartão de professor: foto (ou iniciais sobre o grid da marca), nome, matéria e mini bio. */
 export function TeacherCard({ teacher, index = 0 }: { teacher: Teacher; index?: number }) {
   return (
-    <article className="card spotlight lift group overflow-hidden" data-reveal style={{ "--i": index } as CSSProperties}>
-      <div className="relative aspect-[4/3] overflow-hidden border-b border-line bg-sky-50">
+    <article className="card lift group overflow-hidden" data-reveal style={{ "--i": index } as CSSProperties}>
+      <div className="relative aspect-[4/3] overflow-hidden border-b border-line bg-soft">
         {teacher.photo ? (
           <Image
             src={teacher.photo}
@@ -26,13 +26,13 @@ export function TeacherCard({ teacher, index = 0 }: { teacher: Teacher; index?: 
             <div aria-hidden className="bg-grid absolute inset-0 [mask-image:none]" />
             <span
               aria-hidden
-              className="absolute inset-0 grid place-items-center font-display text-7xl font-extrabold text-sky-500/40 transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-110"
+              className="absolute inset-0 grid place-items-center font-display text-7xl font-extrabold text-highlight/40 transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-110"
             >
               {initials(teacher.name)}
             </span>
           </>
         )}
-        <span className="absolute bottom-3 left-3 rounded-full border border-line bg-surface/90 px-3 py-1 text-xs font-semibold text-sky-600 backdrop-blur">
+        <span className="absolute bottom-3 left-3 rounded-full border border-line bg-surface/90 px-3 py-1 text-xs font-semibold text-brand backdrop-blur">
           {teacher.subject}
         </span>
       </div>

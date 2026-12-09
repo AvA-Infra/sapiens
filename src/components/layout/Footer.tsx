@@ -23,7 +23,7 @@ export function Footer() {
             Curso de Biomédicas no Centro de Campos dos Goytacazes. Preparação para Medicina, saúde e ENEM.
           </p>
           <p className="mt-5 inline-flex items-center gap-2 rounded-full border border-line px-3 py-1.5 text-sm text-ink">
-            <Star className="size-4 fill-current text-sky-400" aria-hidden />
+            <Star className="size-4 fill-current text-highlight" aria-hidden />
             Nota {rating} no Google
           </p>
           <div className="mt-7 flex flex-wrap gap-3">
@@ -56,7 +56,7 @@ export function Footer() {
           <ul className="mt-4 space-y-4">
             <li>
               <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="group flex gap-3 text-ink-soft hover:text-navy-900">
-                <MessageCircle className="mt-1 size-4 shrink-0 text-sky-500" aria-hidden />
+                <MessageCircle className="mt-1 size-4 shrink-0 text-highlight" aria-hidden />
                 <span>
                   <span className="block text-sm text-on-deep-soft">WhatsApp</span>
                   <span className="font-mono text-[0.95rem] text-ink">{contact.phoneDisplay}</span>
@@ -65,7 +65,7 @@ export function Footer() {
             </li>
             <li>
               <a href={`tel:+${contact.whatsappNumber}`} className="group flex gap-3 text-ink-soft hover:text-navy-900">
-                <Phone className="mt-1 size-4 shrink-0 text-sky-500" aria-hidden />
+                <Phone className="mt-1 size-4 shrink-0 text-highlight" aria-hidden />
                 <span>
                   <span className="block text-sm text-on-deep-soft">Telefone</span>
                   <span className="font-mono text-[0.95rem] text-ink">{contact.phoneDisplay}</span>
@@ -74,7 +74,7 @@ export function Footer() {
             </li>
             <li>
               <a href={mapsLink()} target="_blank" rel="noopener noreferrer" className="group flex gap-3 text-ink-soft hover:text-navy-900">
-                <MapPin className="mt-1 size-4 shrink-0 text-sky-500" aria-hidden />
+                <MapPin className="mt-1 size-4 shrink-0 text-highlight" aria-hidden />
                 <span>
                   <span className="block text-sm text-on-deep-soft">{address.reference}</span>
                   <span className="text-ink">
@@ -82,7 +82,7 @@ export function Footer() {
                     <br />
                     {address.city} - {address.state}, {address.zip}
                   </span>
-                  <span className="mt-1 flex items-center gap-1 text-sm font-semibold text-sky-600">
+                  <span className="mt-1 flex items-center gap-1 text-sm font-semibold text-brand">
                     Como chegar <ArrowUpRight className="size-3.5" aria-hidden />
                   </span>
                 </span>

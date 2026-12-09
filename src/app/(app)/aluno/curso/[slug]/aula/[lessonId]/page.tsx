@@ -57,7 +57,7 @@ export default async function AulaPage({ params }: { params: Promise<{ slug: str
 
   return (
     <Section className="!py-8 sm:!py-12">
-      <Link href={`/aluno/curso/${course.slug}`} className="text-sm font-semibold text-sky-600 hover:text-navy-900">
+      <Link href={`/aluno/curso/${course.slug}`} className="text-sm font-semibold text-brand hover:text-navy-900">
         ← {course.title}
       </Link>
 
@@ -71,12 +71,12 @@ export default async function AulaPage({ params }: { params: Promise<{ slug: str
             <CompleteButton lessonId={lesson.id} completed={done.has(lesson.id)} path={path} />
             <div className="flex gap-4 text-sm font-semibold">
               {prev && (
-                <Link href={`/aluno/curso/${course.slug}/aula/${prev.id}`} className="text-sky-600 hover:text-navy-900">
+                <Link href={`/aluno/curso/${course.slug}/aula/${prev.id}`} className="text-brand hover:text-navy-900">
                   ← Aula anterior
                 </Link>
               )}
               {next && (
-                <Link href={`/aluno/curso/${course.slug}/aula/${next.id}`} className="text-sky-600 hover:text-navy-900">
+                <Link href={`/aluno/curso/${course.slug}/aula/${next.id}`} className="text-brand hover:text-navy-900">
                   Próxima aula →
                 </Link>
               )}
@@ -95,7 +95,7 @@ export default async function AulaPage({ params }: { params: Promise<{ slug: str
                       href={m.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex min-h-11 items-center gap-2 font-semibold text-sky-600 underline underline-offset-2 hover:text-navy-900"
+                      className="inline-flex min-h-11 items-center gap-2 font-semibold text-brand underline underline-offset-2 hover:text-navy-900"
                     >
                       <FileText className="size-5" aria-hidden /> {m.title}
                     </a>
@@ -113,7 +113,7 @@ export default async function AulaPage({ params }: { params: Promise<{ slug: str
             <ul className="mt-8 max-w-2xl space-y-5">
               {comments.length === 0 && <li className="text-ink-soft">Ainda não há dúvidas nesta aula.</li>}
               {comments.map((c) => (
-                <li key={c.id} className="border-l-2 border-sky-500 pl-4">
+                <li key={c.id} className="border-l-2 border-highlight pl-4">
                   <p className="font-semibold text-navy-900">
                     {c.author_name || "Aluno"}{" "}
                     <span className="text-sm font-normal text-ink-soft">

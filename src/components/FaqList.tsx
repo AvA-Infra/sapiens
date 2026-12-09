@@ -27,7 +27,7 @@ export function FaqList({ items }: { items: Faq[] }) {
             key={f.id}
             className={cn(
               "card overflow-hidden transition-[border-color,box-shadow] duration-300",
-              isOpen ? "border-sky-500/40 shadow-pop" : "hover:border-line-strong",
+              isOpen ? "border-highlight/40 shadow-pop" : "hover:border-line-strong",
             )}
           >
             <h3>
@@ -45,7 +45,7 @@ export function FaqList({ items }: { items: Faq[] }) {
                   aria-hidden
                   className={cn(
                     "grid size-9 shrink-0 place-items-center rounded-full border transition-[transform,background-color,border-color,color] duration-300",
-                    isOpen ? "rotate-45 border-accent bg-accent text-accent-fg" : "border-line text-sky-600",
+                    isOpen ? "rotate-45 border-primary bg-primary text-on-primary" : "border-line text-brand",
                   )}
                 >
                   <Plus className="size-4" />
@@ -70,7 +70,7 @@ export function FaqList({ items }: { items: Faq[] }) {
                         href={whatsappLink(`Olá! Vim pelo site da Sapiens. ${f.question}`)}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="mt-3 inline-flex min-h-11 items-center gap-2 font-semibold text-sky-600 hover:text-navy-900"
+                        className="mt-3 inline-flex min-h-11 items-center gap-2 font-semibold text-brand hover:text-navy-900"
                       >
                         <MessageCircle className="size-5" aria-hidden />
                         <span className="link-underline">Perguntar no WhatsApp</span>

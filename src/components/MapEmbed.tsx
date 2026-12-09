@@ -34,7 +34,7 @@ export function MapEmbed({ className }: { className?: string }) {
     <div className={cn(box, "relative grid place-items-center bg-surface p-6 text-center")}>
       <div aria-hidden className="bg-grid absolute inset-0 [mask-image:radial-gradient(ellipse_at_center,#000_30%,transparent_75%)]" />
       <div className="relative">
-        <span className="mx-auto grid size-14 place-items-center rounded-full bg-accent text-accent-fg shadow-glow">
+        <span className="mx-auto grid size-14 place-items-center rounded-full bg-primary text-on-primary shadow-glow">
           <MapPin className="size-6" aria-hidden />
         </span>
         <p className="mt-5 font-display text-3xl font-bold text-navy-900">{address.reference}</p>

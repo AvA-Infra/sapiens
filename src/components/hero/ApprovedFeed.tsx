@@ -87,8 +87,8 @@ export function ApprovedFeed({ items, total }: { items: FeedItem[]; total: numbe
       <div className="flex items-center justify-between gap-3 border-b border-line px-5 py-4">
         <div className="flex items-center gap-3">
           <span className="relative flex size-2.5" aria-hidden>
-            {running && <span className="ping absolute inset-0 rounded-full bg-sky-400" />}
-            <span className={cn("relative size-2.5 rounded-full", running ? "bg-sky-400" : "bg-line-strong")} />
+            {running && <span className="ping absolute inset-0 rounded-full bg-highlight" />}
+            <span className={cn("relative size-2.5 rounded-full", running ? "bg-highlight" : "bg-line-strong")} />
           </span>
           <div>
             <p className="font-display text-xl font-bold leading-none text-navy-900">Aprovações publicadas</p>
@@ -100,7 +100,7 @@ export function ApprovedFeed({ items, total }: { items: FeedItem[]; total: numbe
             type="button"
             onClick={() => setPaused((p) => !p)}
             aria-label={paused ? "Retomar a lista de aprovados" : "Pausar a lista de aprovados"}
-            className="grid size-9 place-items-center rounded-full border border-line text-ink-soft transition-colors hover:border-sky-500 hover:text-sky-600"
+            className="grid size-9 place-items-center rounded-full border border-line text-ink-soft transition-colors hover:border-highlight hover:text-brand"
           >
             {paused ? <Play className="size-3.5" aria-hidden /> : <Pause className="size-3.5" aria-hidden />}
           </button>
@@ -126,7 +126,7 @@ export function ApprovedFeed({ items, total }: { items: FeedItem[]; total: numbe
               aria-hidden
               className={cn(
                 "grid size-9 shrink-0 place-items-center rounded-full font-mono text-[0.7rem]",
-                a.course === "Medicina" ? "bg-accent text-accent-fg" : "bg-sky-100 text-sky-600",
+                a.course === "Medicina" ? "bg-primary text-on-primary" : "bg-tint text-brand",
               )}
             >
               {initials(a.name)}
@@ -135,7 +135,7 @@ export function ApprovedFeed({ items, total }: { items: FeedItem[]; total: numbe
               <span className="block truncate font-display text-[1.3rem] font-bold leading-tight text-navy-900">{a.name}</span>
               <span className="block truncate text-sm text-ink-soft">
                 {a.course} <span className="text-line-strong">·</span>{" "}
-                <span className="font-semibold text-sky-600">{a.university}</span>
+                <span className="font-semibold text-brand">{a.university}</span>
               </span>
             </span>
             {a.year && (
@@ -150,7 +150,7 @@ export function ApprovedFeed({ items, total }: { items: FeedItem[]; total: numbe
       <div className="border-t border-line px-5 py-3">
         <Link
           href="/quem-cursa-aprova"
-          className="group flex min-h-10 items-center justify-between text-sm font-semibold text-sky-600 hover:text-navy-900"
+          className="group flex min-h-10 items-center justify-between text-sm font-semibold text-brand hover:text-navy-900"
         >
           Ver todas as {total} aprovações
           <ArrowRight className="nudge size-4" aria-hidden />

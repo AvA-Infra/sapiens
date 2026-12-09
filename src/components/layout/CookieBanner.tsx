@@ -21,7 +21,7 @@ export function CookieBanner() {
       <p>
         Usamos só cookies essenciais (login da área do aluno). O mapa do Google e as publicações do Instagram são
         conteúdos de terceiros e podem usar cookies próprios: eles só carregam se você permitir.{" "}
-        <Link href="/privacidade" className="font-semibold text-sky-600 underline underline-offset-2">
+        <Link href="/privacidade" className="font-semibold text-brand underline underline-offset-2">
           Política de privacidade
         </Link>
       </p>

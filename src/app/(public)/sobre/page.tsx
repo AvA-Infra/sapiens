@@ -43,8 +43,8 @@ export default function SobrePage() {
 
       <Section tone="soft" labelledBy="missao">
         <div className="grid gap-4 md:grid-cols-2">
-          <article className="card spotlight p-8 sm:p-10" data-reveal>
-            <span className="grid size-11 place-items-center rounded-control border border-line bg-sky-50 text-sky-600">
+          <article className="card p-8 sm:p-10" data-reveal>
+            <span className="grid size-11 place-items-center rounded-control border border-line bg-soft text-brand">
               <Target className="size-5" aria-hidden />
             </span>
             <h2 id="missao" className="mt-8 text-4xl font-bold text-navy-900">
@@ -54,8 +54,8 @@ export default function SobrePage() {
               <Pending>Texto da missão, nas palavras da escola.</Pending>
             </div>
           </article>
-          <article className="card spotlight p-8 sm:p-10" data-reveal style={{ "--i": 1 } as CSSProperties}>
-            <span className="grid size-11 place-items-center rounded-control border border-line bg-sky-50 text-sky-600">
+          <article className="card p-8 sm:p-10" data-reveal style={{ "--i": 1 } as CSSProperties}>
+            <span className="grid size-11 place-items-center rounded-control border border-line bg-soft text-brand">
               <HeartHandshake className="size-5" aria-hidden />
             </span>
             <h2 className="mt-8 text-4xl font-bold text-navy-900">Valores</h2>

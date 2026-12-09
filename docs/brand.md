@@ -1,26 +1,28 @@
 # Guia de marca: SAPIENS Biomédicas
 
 ## Conceito
-Cursinho de alto desempenho para Medicina e carreiras da saúde, em Campos dos Goytacazes. O site é **branco, preciso e tecnológico**: muito respiro, títulos enormes, azul-marinho nos títulos e em poucas faixas de impacto, azul elétrico só onde há ação. Referência de acabamento: Stripe, Linear, Vercel.
+Cursinho de alto desempenho para Medicina e carreiras da saúde, em Campos dos Goytacazes. O site deve parecer de uma **empresa grande e séria**: base branca, tinta marinho, azul só em ações, tipografia firme, layout em grid de 12 colunas com títulos à esquerda. Nada que lembre "site gerado por IA": sem texto em degradê, brilho neon, blobs, glassmorphism, emoji como ícone ou um selo em cima de cada título.
 
-Redesenho de dezembro de 2026 (branch `redesign`). Substitui as regras de novembro de 2026 ("linhas no lugar de cartões", "sem contadores", "uma única faixa escura"), que deixaram de valer.
+Revisão de dezembro de 2026 (branch `redesign`): nova paleta, fontes Schibsted Grotesk + Hanken Grotesk, navbar em "barra de ferramentas".
 
 ## Cores
-Tokens em `src/app/globals.css` (`:root` e `.dark`). Nada de cor solta nos componentes.
+Tokens em `src/app/globals.css` (`:root` e `.dark`). Nada de cor solta nos componentes e nada das cores padrão do Tailwind (blue, indigo, sky) nem roxo.
 
 | Token | Claro | Escuro | Uso |
 |---|---|---|---|
-| `paper` | #ffffff | #060d24 | Fundo principal |
-| `sky-50` | #f5f8fd | #0a1531 | Faixas alternadas (`Section tone="soft"`) |
-| `surface` | #ffffff | #0c1838 | Cartões |
-| `navy-900` | #0a1a3f | #f3f7ff | Títulos e texto forte (inverte no escuro) |
-| `ink` / `ink-soft` | #0c1838 / #4a5878 | #e4ebfa / #a1b2d4 | Texto de leitura e secundário |
-| `accent` | #1458e6 | #2563ff | Botão principal (texto branco, AA) |
-| `sky-600` | #1458e6 | #7aadff | Links, rótulos, números de destaque |
-| `sky-500` | #2f7bff | #5a95ff | Ícones, barras |
-| `sky-400` | #22d3ee | #22d3ee | Ciano da logo: brilho pontual, foco |
-| `line` / `line-strong` | #e2e8f2 / #c3cee0 | #1b2b52 / #2c4072 | Bordas de cartão / de campo |
-| `deep` | #0a1a3f | #0b1a42 | Faixas azul-marinho |
+| `paper` | #ffffff | #0a1626 | Fundo principal |
+| `soft` | #f5f7fa | #0d1a2d | Superfície alternada (`Section tone="soft"`) |
+| `surface` | #ffffff | #0f1e33 | Cartões |
+| `line` / `line-strong` | #e4e9f0 / #c3ccd8 | #1c2f49 / #2c4466 | Bordas de cartão / de campo |
+| `ink` / `ink-soft` | #0f1b2d / #5a6a7e | #e6ecf4 / #9aabc0 | Texto principal e secundário |
+| `navy-900` | #0b2545 | #f4f7fb | Títulos e texto forte (inverte no escuro) |
+| `deep` | #0b2545 | #0b2545 | Marinho da marca: rodapé e 1 ou 2 faixas de impacto |
+| `primary` / `primary-hover` | #1f4fbf / #183e99 | #2f62d6 / #3a6ee0 | Botões, item ativo (texto branco) |
+| `brand` | #1f4fbf | #8db2f5 | Azul como texto: links e rótulos |
+| `highlight` | #3e9be0 | #5bb0ee | Detalhes: ícones, barras, sublinhados, números grandes |
+| `tint` | #eaf0fb | #132845 | Fundo suave de chips e ícones |
+
+**Contraste AA (claro):** tinta/branco 17,3 · secundário/branco 5,5 (5,2 sobre `soft`) · branco/primário 7,2 (hover 9,6) · `brand`/branco 7,2. **`highlight` sobre branco dá 3,0: nunca como texto pequeno em fundo claro.** Sobre o marinho passa (5,1).
 
 - **Ritmo das seções:** alterne `light` (branco) e `soft` (cinza-azulado). Azul-marinho cheio (`tone="deep"`) só em três lugares: faixa de números da home, CTA final (agendar visita) e rodapé.
 - Dentro de `.tone-deep` os tokens de texto, borda e superfície ficam claros sozinhos: os mesmos componentes funcionam sobre o azul-marinho.
@@ -28,22 +30,22 @@ Tokens em `src/app/globals.css` (`:root` e `.dark`). Nada de cor solta nos compo
 - Sem gradiente roxo, sem emoji como ícone. Ícones: `lucide-react`, traço fino.
 
 ## Tipografia
-- **Títulos:** Barlow Condensed 600/700/800 (`text-display` no hero e cabeçalhos de página, `text-title` nas seções). Caixa normal, entrelinha curta.
-- **Texto:** Figtree, 17 px, entrelinha 1,6. `text-lead` para o parágrafo de apoio.
-- **Rótulos técnicos:** Geist Mono em caixa alta (`text-eyebrow`, com ponto azul via `<Eyebrow>`), anos, faculdades, contadores.
+- **Títulos:** Schibsted Grotesk 600/700/800, tracking negativo (-0,02 a -0,035em). `text-display` (hero e cabeçalhos de página) e `text-title` (seções).
+- **Texto:** Hanken Grotesk 400/500/600, 17 px, entrelinha 1,6. `text-lead` para o parágrafo de apoio.
+- **Números de destaque** (181, 124, 42, anos): algarismos tabulares (utilitário `num`; `font-mono` também aplica, por compatibilidade, e usa a fonte de texto).
+- **Rótulo** (`<Eyebrow>`): texto pequeno em caixa alta, sem bolinha nem pílula, e só em poucas seções.
 - Tudo via `next/font` (`--font-display-face`, `--font-body`, `--font-mono-face`), só os pesos usados.
 
 ## Superfícies e profundidade
-- **Cartão padrão:** classe `.card` (fundo `surface`, borda 1 px `line`, raio `--radius-card` 18 px, sombra difusa tingida de azul-marinho).
-- **Spotlight:** `.spotlight` no cartão; o brilho segue o cursor (posição em `--mx/--my`, posta por `SiteEffects`). Só com mouse.
+- **Cartão padrão:** classe `.card` (fundo `surface`, borda 1 px `line`, raio 12 px, sombra seca e curta).
 - **Hover:** `.lift` sobe 3 px e aumenta a sombra.
-- **Fundo:** `.bg-grid` (grid fino que some nas bordas) no hero e nos cabeçalhos de página; `.glow` (degradê azul, sem `filter: blur`) atrás do feed de aprovados. Nada pesado.
-- **Raios:** `rounded-card` (cartões) e `rounded-control` (botões, campos, chips). Não usar valores soltos.
+- **Fundo:** `.bg-grid` (grid fino e apagado) só no hero. Sem glow, sem brilho que segue o mouse.
+- **Raios:** 12 px em cartões e campos (`rounded-card`, `rounded-control`); 999 px (`rounded-full`) só em botões e na navbar.
 
 ## Componentes base
 - `Section` (tom, ritmo vertical `py-section`, `container-site`), `SectionHeader`, `Eyebrow`, `SectionTitle`, `ArrowLink`.
 - `PageHeader`: trilha (breadcrumb visível + JSON-LD), rótulo, título grande, apoio e ações. **Toda página interna usa.**
-- `Button`: `primary` (azul elétrico), `secondary` (contorno), `ghost`, `navy`, `accent` (ciano), `whatsapp`.
+- `Button`: `primary` (azul primário), `secondary` (contorno), `ghost`, `navy`, `accent` (fundo azul claro), `whatsapp`. Todos em pílula.
 - `Counter` (conta ao entrar na tela), `Marquee` (CSS puro), `ApprovedTile`, `TeacherCard`, `Testimonials` (aceita vídeo), `SpaceGallery` (next/image com desfoque), `FaqList`.
 - `Pending`: aviso `[PREENCHER]` para conteúdo que a escola ainda vai mandar. Nunca inventar dados.
 

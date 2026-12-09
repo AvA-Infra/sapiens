@@ -77,7 +77,7 @@ function BarLinks({ pathname }: { pathname: string }) {
           aria-hidden
           className={cn(
             "absolute left-0 top-1 bottom-1 rounded-full opacity-0 transition-[transform,width,background-color] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)]",
-            hovered && hovered !== active ? "bg-sky-50" : "bg-sky-100",
+            hovered && hovered !== active ? "bg-soft" : "bg-tint",
           )}
         />
         {nav.map((item) => {
@@ -93,7 +93,7 @@ function BarLinks({ pathname }: { pathname: string }) {
                 aria-current={isCurrent ? "page" : undefined}
                 className={cn(
                   "relative block whitespace-nowrap rounded-full px-3 py-1.5 text-[0.875rem] font-semibold transition-colors 2xl:px-3.5",
-                  isCurrent ? "text-sky-600" : "text-ink-soft hover:text-navy-900",
+                  isCurrent ? "text-brand" : "text-ink-soft hover:text-navy-900",
                 )}
               >
                 {item.label}
@@ -125,14 +125,14 @@ function OverlayLinks({ pathname, onNavigate }: { pathname: string; onNavigate: 
                 aria-current={active ? "page" : undefined}
                 className={cn(
                   "group flex min-h-16 items-center justify-between gap-4 font-display text-[2.1rem] font-bold leading-none sm:text-5xl",
-                  active ? "text-sky-600" : "text-navy-900",
+                  active ? "text-brand" : "text-navy-900",
                 )}
               >
                 {item.label}
                 <ArrowUpRight
                   className={cn(
                     "size-6 shrink-0 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5",
-                    active ? "text-sky-500" : "text-ink-soft",
+                    active ? "text-highlight" : "text-ink-soft",
                   )}
                   aria-hidden
                 />
@@ -254,7 +254,7 @@ export function Header() {
             <button
               ref={openerRef}
               type="button"
-              className="grid size-11 place-items-center rounded-control border border-line bg-surface text-navy-900 transition-colors hover:border-sky-500 xl:hidden"
+              className="grid size-11 place-items-center rounded-control border border-line bg-surface text-navy-900 transition-colors hover:border-highlight xl:hidden"
               aria-haspopup="dialog"
               aria-expanded={open}
               aria-controls="menu-principal"
@@ -280,7 +280,6 @@ export function Header() {
             data-lenis-prevent
           >
             <div aria-hidden className="bg-grid pointer-events-none absolute inset-0" />
-            <div aria-hidden className="glow pointer-events-none absolute -right-40 -top-40 h-96 w-[36rem] opacity-60" />
 
             <div className="container-site relative flex h-[4.75rem] shrink-0 items-center justify-between">
               <Link href="/" onClick={close} aria-label="SAPIENS Biomédicas, página inicial">
@@ -289,7 +288,7 @@ export function Header() {
               <button
                 ref={closeRef}
                 type="button"
-                className="grid size-11 place-items-center rounded-control border border-line bg-surface text-navy-900 hover:border-sky-500"
+                className="grid size-11 place-items-center rounded-control border border-line bg-surface text-navy-900 hover:border-highlight"
                 aria-label="Fechar menu"
                 onClick={close}
               >
@@ -316,7 +315,7 @@ export function Header() {
                     rel="noopener noreferrer"
                     className="flex min-h-11 items-center gap-2 font-semibold text-ink-soft hover:text-navy-900"
                   >
-                    <InstagramIcon className="size-5 text-sky-600" />
+                    <InstagramIcon className="size-5 text-brand" />
                     @sapiensvestibulares
                   </a>
                   <ThemeToggle withLabel />

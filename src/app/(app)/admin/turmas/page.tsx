@@ -23,7 +23,7 @@ export default async function TurmasPage() {
               <div>
                 <p className="font-display text-3xl font-bold text-navy-900">{c.name}</p>
                 {c.description && <p className="text-ink-soft">{c.description}</p>}
-                <p className={`text-sm font-semibold ${c.active ? "text-sky-600" : "text-ink-soft"}`}>{c.active ? "Ativa" : "Inativa"}</p>
+                <p className={`text-sm font-semibold ${c.active ? "text-brand" : "text-ink-soft"}`}>{c.active ? "Ativa" : "Inativa"}</p>
               </div>
               <ActionForm action={toggleClass} submitLabel={c.active ? "Desativar" : "Ativar"} variant="quiet" className="space-y-0">
                 <input type="hidden" name="id" value={c.id} />
@@ -33,7 +33,7 @@ export default async function TurmasPage() {
           ))}
         </ul>
 
-        <div className="rounded-card bg-sky-50 p-6">
+        <div className="rounded-card bg-soft p-6">
           <h2 className="text-3xl font-bold text-navy-900">Nova turma</h2>
           <ActionForm action={createClass} submitLabel="Criar turma" pendingLabel="Criando..." className="mt-4">
             <Field label="Nome">

@@ -21,14 +21,14 @@ export function Syllabus({ course, done, currentId }: { course: Course; done: Se
                     href={`/aluno/curso/${course.slug}/aula/${l.id}`}
                     aria-current={current ? "page" : undefined}
                     className={cn(
-                      "flex min-h-14 items-center gap-3 px-4 py-3 transition-colors hover:bg-sky-50",
-                      current && "bg-sky-100 font-semibold",
+                      "flex min-h-14 items-center gap-3 px-4 py-3 transition-colors hover:bg-soft",
+                      current && "bg-tint font-semibold",
                     )}
                   >
                     {current ? (
-                      <PlayCircle className="size-5 shrink-0 text-sky-600" aria-hidden />
+                      <PlayCircle className="size-5 shrink-0 text-brand" aria-hidden />
                     ) : isDone ? (
-                      <CheckCircle2 className="size-5 shrink-0 text-sky-500" aria-hidden />
+                      <CheckCircle2 className="size-5 shrink-0 text-highlight" aria-hidden />
                     ) : (
                       <Circle className="size-5 shrink-0 text-line" aria-hidden />
                     )}

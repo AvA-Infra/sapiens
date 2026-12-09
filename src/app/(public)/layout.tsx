@@ -14,7 +14,7 @@ export default function PublicLayout({ children }: LayoutProps<"/">) {
     <div className="flex min-h-dvh flex-1 flex-col bg-paper">
       <a
         href="#conteudo"
-        className="sr-only z-[80] rounded-control bg-accent px-4 py-2.5 font-semibold text-accent-fg shadow-pop focus:not-sr-only focus:fixed focus:left-3 focus:top-3"
+        className="sr-only z-[80] rounded-control bg-primary px-4 py-2.5 font-semibold text-on-primary shadow-pop focus:not-sr-only focus:fixed focus:left-3 focus:top-3"
       >
         Pular para o conteúdo
       </a>

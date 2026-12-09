@@ -18,8 +18,8 @@ function Choice({ active, onClick, children }: { active: boolean; onClick: () =>
       className={cn(
         "relative flex min-h-12 items-center justify-center gap-1.5 rounded-control border px-3 text-[0.95rem] font-semibold transition-[background-color,border-color,color,transform] duration-200 active:scale-[0.97]",
         active
-          ? "border-accent bg-accent text-accent-fg shadow-[0_8px_20px_-10px_rgb(20_88_230/0.8)]"
-          : "border-line-strong text-navy-900 hover:border-sky-500 hover:text-sky-600",
+          ? "border-primary bg-primary text-on-primary shadow-[0_8px_20px_-10px_rgb(20_88_230/0.8)]"
+          : "border-line-strong text-navy-900 hover:border-highlight hover:text-brand",
       )}
     >
       {active && <Check className="size-4" aria-hidden />}
@@ -31,7 +31,7 @@ function Choice({ active, onClick, children }: { active: boolean; onClick: () =>
 function Step({ n, children }: { n: string; children: React.ReactNode }) {
   return (
     <legend className="flex items-center gap-3 font-semibold text-navy-900">
-      <span className="font-mono text-xs text-sky-600">{n}</span>
+      <span className="font-mono text-xs text-brand">{n}</span>
       {children}
     </legend>
   );
@@ -65,7 +65,7 @@ export function VisitScheduler() {
     >
       <div className="mb-7 flex items-center justify-between gap-4 border-b border-line pb-5">
         <p className="flex items-center gap-3 font-display text-2xl font-bold text-navy-900">
-          <CalendarCheck className="size-6 text-sky-500" aria-hidden /> Agendar visita
+          <CalendarCheck className="size-6 text-highlight" aria-hidden /> Agendar visita
         </p>
         <p className="font-mono text-xs text-ink-soft" aria-hidden>
           {[day, period].filter(Boolean).length}/2
@@ -96,7 +96,7 @@ export function VisitScheduler() {
 
       <div className="mt-7">
         <label htmlFor="visita-nome" className="flex items-center gap-3 font-semibold text-navy-900">
-          <span className="font-mono text-xs text-sky-600">03</span>
+          <span className="font-mono text-xs text-brand">03</span>
           Seu nome <span className="font-normal text-ink-soft">(opcional)</span>
         </label>
         <input

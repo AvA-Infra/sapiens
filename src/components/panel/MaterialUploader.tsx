@@ -79,7 +79,7 @@ export function MaterialUploader({ lessonId, courseId }: { lessonId: string; cou
           {busy ? "Enviando..." : "Enviar material"}
         </button>
         {msg && (
-          <p role={msg.type === "error" ? "alert" : "status"} className={`text-sm font-medium ${msg.type === "error" ? "text-red-700" : "text-sky-600"}`}>
+          <p role={msg.type === "error" ? "alert" : "status"} className={`text-sm font-medium ${msg.type === "error" ? "text-red-700" : "text-brand"}`}>
             {msg.text}
           </p>
         )}

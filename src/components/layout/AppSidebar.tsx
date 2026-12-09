@@ -70,7 +70,7 @@ function SidebarContent({ nome, role, panel, onNavigate }: { nome: string; role:
         <Logo size="sm" />
       </Link>
 
-      <div className="mx-4 rounded-2xl bg-sky-50 px-4 py-3">
+      <div className="mx-4 rounded-2xl bg-soft px-4 py-3">
         <p className="truncate font-semibold text-navy-900">{nome}</p>
         <p className="text-sm text-ink-soft">{roleLabel[role]}</p>
       </div>
@@ -90,7 +90,7 @@ function SidebarContent({ nome, role, panel, onNavigate }: { nome: string; role:
                       aria-current={on ? "page" : undefined}
                       className={cn(
                         "flex min-h-12 items-center gap-3 rounded-xl px-3 font-semibold transition-colors",
-                        on ? "bg-navy-900 text-paper" : "text-ink hover:bg-sky-100 hover:text-navy-900",
+                        on ? "bg-navy-900 text-paper" : "text-ink hover:bg-tint hover:text-navy-900",
                       )}
                     >
                       <it.icon className="size-5 shrink-0" aria-hidden />
@@ -99,7 +99,7 @@ function SidebarContent({ nome, role, panel, onNavigate }: { nome: string; role:
                         <span
                           className={cn(
                             "rounded-[6px] px-2 py-0.5 text-sm font-bold",
-                            on ? "bg-paper text-navy-900" : "bg-sky-400 text-navy-950",
+                            on ? "bg-paper text-navy-900" : "bg-highlight text-navy-950",
                           )}
                         >
                           {it.badge}
@@ -119,7 +119,7 @@ function SidebarContent({ nome, role, panel, onNavigate }: { nome: string; role:
         <Link
           href="/"
           onClick={onNavigate}
-          className="flex min-h-12 items-center gap-3 rounded-xl px-3 font-semibold text-ink hover:bg-sky-100 hover:text-navy-900"
+          className="flex min-h-12 items-center gap-3 rounded-xl px-3 font-semibold text-ink hover:bg-tint hover:text-navy-900"
         >
           <Globe className="size-5 shrink-0" aria-hidden /> Voltar ao site
         </Link>
@@ -127,7 +127,7 @@ function SidebarContent({ nome, role, panel, onNavigate }: { nome: string; role:
           <form action={signOut} className="flex-1">
             <button
               type="submit"
-              className="flex min-h-12 w-full items-center gap-3 rounded-xl px-3 font-semibold text-ink hover:bg-sky-100 hover:text-navy-900"
+              className="flex min-h-12 w-full items-center gap-3 rounded-xl px-3 font-semibold text-ink hover:bg-tint hover:text-navy-900"
             >
               <LogOut className="size-5 shrink-0" aria-hidden /> Sair
             </button>
@@ -175,7 +175,7 @@ export function AppSidebar({ nome, role, panel }: { nome: string; role: Role; pa
           aria-haspopup="dialog"
           aria-expanded={open}
           aria-label="Abrir menu do painel"
-          className="grid size-11 place-items-center rounded-full border border-line text-navy-900 hover:bg-sky-100"
+          className="grid size-11 place-items-center rounded-full border border-line text-navy-900 hover:bg-tint"
         >
           <Menu className="size-6" aria-hidden />
         </button>
@@ -196,7 +196,7 @@ export function AppSidebar({ nome, role, panel }: { nome: string; role: Role; pa
               type="button"
               onClick={() => setOpen(false)}
               aria-label="Fechar menu"
-              className="absolute right-3 top-3 z-10 grid size-11 place-items-center rounded-full text-navy-900 hover:bg-sky-100"
+              className="absolute right-3 top-3 z-10 grid size-11 place-items-center rounded-full text-navy-900 hover:bg-tint"
             >
               <X className="size-6" aria-hidden />
             </button>

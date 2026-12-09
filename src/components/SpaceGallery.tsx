@@ -37,7 +37,7 @@ export function SpaceGallery({ photos, limit }: { photos: Photo[]; limit?: numbe
             >
               <div className="bg-grid absolute inset-0 [mask-image:none]" />
               <span className="relative flex flex-col items-center gap-2 text-ink-soft">
-                <ImageIcon className="size-6 text-sky-500/60" />
+                <ImageIcon className="size-6 text-highlight/60" />
                 <span className="font-mono text-[0.7rem] uppercase tracking-wider">Foto do espaço</span>
               </span>
             </li>
@@ -58,7 +58,7 @@ export function SpaceGallery({ photos, limit }: { photos: Photo[]; limit?: numbe
           key={p.src}
           data-reveal
           style={{ "--i": i } as CSSProperties}
-          className={cn("group relative overflow-hidden rounded-card border border-line bg-sky-50", spans[i % spans.length], i === 0 && "col-span-2")}
+          className={cn("group relative overflow-hidden rounded-card border border-line bg-soft", spans[i % spans.length], i === 0 && "col-span-2")}
         >
           <Image
             src={p.src}

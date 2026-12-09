@@ -23,7 +23,7 @@ const areaTag = { medicina: "Medicina", saude: "Saúde", outros: "Outros cursos"
 export function ApprovedTile({ a, className, children }: { a: Approved; className?: string; children?: ReactNode }) {
   const area = areaOf(a.course);
   return (
-    <article className={cn("card spotlight lift group flex h-full flex-col p-4 sm:p-5", className)}>
+    <article className={cn("card lift group flex h-full flex-col p-4 sm:p-5", className)}>
       <div className="flex items-start justify-between gap-3">
         {a.photo ? (
           <Image src={a.photo} alt={`Foto de ${a.name}`} width={48} height={48} className="size-12 rounded-full object-cover" />
@@ -32,7 +32,7 @@ export function ApprovedTile({ a, className, children }: { a: Approved; classNam
             aria-hidden
             className={cn(
               "grid size-12 place-items-center rounded-full font-mono text-sm",
-              area === "medicina" ? "bg-accent text-accent-fg" : "bg-sky-100 text-sky-600",
+              area === "medicina" ? "bg-primary text-on-primary" : "bg-tint text-brand",
             )}
           >
             {initialsOf(a.name)}
@@ -45,7 +45,7 @@ export function ApprovedTile({ a, className, children }: { a: Approved; classNam
       <h3 className="mt-5 text-[1.5rem] font-bold leading-none text-navy-900 sm:text-[1.85rem]">{a.name}</h3>
       <p className="mt-2 text-ink">{a.course}</p>
       <p className="mt-0.5 flex flex-wrap items-center gap-x-2 text-sm">
-        <span className="font-semibold text-sky-600">{a.university}</span>
+        <span className="font-semibold text-brand">{a.university}</span>
         <span aria-hidden className="text-line-strong">·</span>
         <span className="font-mono text-xs uppercase tracking-wider text-ink-soft">{areaTag[area]}</span>
       </p>

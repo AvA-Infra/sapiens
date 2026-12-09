@@ -31,9 +31,9 @@ export default async function AlunoPage() {
       ) : (
         <>
           {resume?.next && (
-            <div className="mt-10 flex flex-wrap items-center justify-between gap-5 rounded-card border-2 border-sky-400/60 bg-sky-50 p-7">
+            <div className="mt-10 flex flex-wrap items-center justify-between gap-5 rounded-card border-2 border-highlight/60 bg-soft p-7">
               <div>
-                <p className="text-sm font-bold uppercase tracking-[0.18em] text-sky-600">Continue de onde parou</p>
+                <p className="text-sm font-bold uppercase tracking-[0.18em] text-brand">Continue de onde parou</p>
                 <p className="mt-1 font-display text-3xl font-bold text-navy-900">{resume.next.title}</p>
                 <p className="text-ink-soft">{resume.course.title}</p>
               </div>
@@ -57,7 +57,7 @@ export default async function AlunoPage() {
                 </div>
                 <Link
                   href={next ? `/aluno/curso/${course.slug}/aula/${next.id}` : `/aluno/curso/${course.slug}`}
-                  className="mt-6 inline-flex items-center gap-2 font-semibold text-sky-600 hover:text-navy-900"
+                  className="mt-6 inline-flex items-center gap-2 font-semibold text-brand hover:text-navy-900"
                 >
                   {next ? (done > 0 ? "Continuar" : "Começar") : "Rever o curso"} <ArrowRight className="size-4" aria-hidden />
                 </Link>

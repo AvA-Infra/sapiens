@@ -29,7 +29,7 @@ export function ActionForm({
   const styles = {
     primary: "bg-navy-900 text-paper hover:bg-navy-700",
     danger: "bg-red-700 text-paper hover:bg-red-800",
-    quiet: "border border-navy-900/25 text-navy-900 hover:border-navy-900 hover:bg-sky-50",
+    quiet: "border border-navy-900/25 text-navy-900 hover:border-navy-900 hover:bg-soft",
   }[variant];
 
   return (
@@ -52,7 +52,7 @@ export function ActionForm({
           </p>
         )}
         {state.ok && !state.error && (
-          <p role="status" className="text-sm font-medium text-sky-600">
+          <p role="status" className="text-sm font-medium text-brand">
             {state.message ?? "Salvo."}
           </p>
         )}
@@ -62,7 +62,7 @@ export function ActionForm({
 }
 
 export const inputClass =
-  "mt-1.5 block min-h-11 w-full rounded-control border border-line-strong bg-surface px-3.5 py-2.5 text-ink focus:border-sky-500";
+  "mt-1.5 block min-h-11 w-full rounded-control border border-line-strong bg-surface px-3.5 py-2.5 text-ink focus:border-highlight";
 
 export function Field({ label, hint, children }: { label: string; hint?: string; children: ReactNode }) {
   return (

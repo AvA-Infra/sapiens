@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Barlow_Condensed, Figtree, Geist_Mono } from "next/font/google";
+import { Hanken_Grotesk, Schibsted_Grotesk } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { JsonLd } from "@/components/JsonLd";
 import { SiteEffects } from "@/components/motion/SiteEffects";
@@ -7,30 +7,20 @@ import { themeScript } from "@/components/theme/theme";
 import { site } from "@/config/site";
 import "./globals.css";
 
-// Títulos em Barlow Condensed: grotesca estreita, na mesma linha do "SAPIENS" da logo oficial.
-// O peso 800 é o dos títulos gigantes (hero e cabeçalhos de página). Só os pesos usados, para baixar menos arquivos.
-const display = Barlow_Condensed({
+// Títulos em Schibsted Grotesk: grotesca de jornal, firme e institucional. Só os pesos usados.
+const display = Schibsted_Grotesk({
   variable: "--font-display-face",
   subsets: ["latin"],
   weight: ["600", "700", "800"],
   display: "swap",
 });
 
-// Texto de leitura em Figtree.
-const body = Figtree({
+// Texto de leitura (e rótulos/números, com algarismos tabulares) em Hanken Grotesk.
+const body = Hanken_Grotesk({
   variable: "--font-body",
   subsets: ["latin"],
+  weight: ["400", "500", "600"],
   display: "swap",
-});
-
-// Rótulos técnicos (ano, faculdade, rótulos de seção): mono discreta para o ar "preciso".
-// Sem preload: aparece só em rótulos pequenos, então não disputa a banda com o título (LCP) no 4G.
-const mono = Geist_Mono({
-  variable: "--font-mono-face",
-  subsets: ["latin"],
-  weight: ["400"],
-  display: "swap",
-  preload: false,
 });
 
 export const metadata: Metadata = {
@@ -72,7 +62,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     // suppressHydrationWarning: o script do <head> adiciona classes ("dark", "js", "lite") antes da hidratação.
     <html
       lang="pt-BR"
-      className={`${display.variable} ${body.variable} ${mono.variable}`}
+      className={`${display.variable} ${body.variable}`}
       suppressHydrationWarning
     >
       <head>
@@ -81,7 +71,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="flex min-h-dvh flex-col">
         <JsonLd />
         {children}
-        {/* Entradas ao rolar, spotlight dos cartões e rolagem suave (Lenis), num único componente leve. */}
+        {/* Entradas ao rolar, dos cartões e rolagem suave (Lenis), num único componente leve. */}
         <SiteEffects />
         {/* Estatísticas de visita sem cookies e sem identificar a pessoa. Só existe no deploy da Vercel. */}
         {process.env.VERCEL ? <Analytics /> : null}

@@ -32,8 +32,7 @@ export default function DuvidasPage() {
             <FaqList items={faqs} />
           </div>
           <aside className="card relative overflow-hidden p-7 sm:p-8 lg:sticky lg:top-28 lg:self-start" data-reveal>
-            <div aria-hidden className="glow absolute -right-24 -top-24 h-64 w-80 opacity-60" />
-            <p className="relative text-eyebrow text-sky-600">Ainda com dúvida?</p>
+            <p className="relative text-eyebrow text-brand">Ainda com dúvida?</p>
             <p className="relative mt-3 font-display text-4xl font-bold leading-none text-navy-900">Pergunte direto para a escola.</p>
             <p className="relative mt-3 text-ink-soft">Mande sua pergunta pelo WhatsApp. A gente responde.</p>
             <Button href={whatsappLink("Olá! Vim pelo site da Sapiens e tenho uma dúvida.")} className="relative mt-7 w-full">

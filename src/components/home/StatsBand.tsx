@@ -45,7 +45,7 @@ export function StatsBand({ stats, universities }: { stats: Stat[]; universities
           items={universities.map((u) => (
             <span key={u.label} className="inline-flex items-baseline gap-2 whitespace-nowrap rounded-full border border-line bg-surface px-5 py-2.5 font-display text-xl font-bold uppercase tracking-wide text-navy-900">
               {u.label}
-              <span className="font-mono text-xs font-normal tracking-normal text-sky-600">{u.count}</span>
+              <span className="font-mono text-xs font-normal tracking-normal text-brand">{u.count}</span>
             </span>
           ))}
         />

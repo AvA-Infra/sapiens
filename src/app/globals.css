@@ -7,98 +7,96 @@
 /*
   Design system SAPIENS. Fonte da verdade: docs/brand.md
 
-  Tema CLARO (padrão): branco domina, azul-marinho nos títulos e em poucas faixas de impacto,
-  azul elétrico só em detalhes (botões, links, ícones, números).
-  Tema ESCURO: a mesma paleta com o peso invertido. O par fundo/texto troca de lugar:
+  Tema CLARO (padrão): base branca, tinta azul-marinho bem escura, azul primário só em ações
+  (botões, links, item ativo) e um azul claro de destaque só em detalhes pequenos.
+  O marinho da marca (--deep) aparece cheio só no rodapé e em 1 ou 2 faixas de impacto.
+  Tema ESCURO: a mesma paleta sobre um azul-noite. O par fundo/texto troca de lugar:
     --paper (fundo): branco -> azul-noite
-    --navy-900 (títulos/texto forte): azul-marinho -> quase branco
+    --navy-900 (títulos/texto forte): marinho -> quase branco
   Por isso `bg-paper` + `text-navy-900` funciona nos dois temas sem mudar o componente.
   Nada de cor solta nos componentes: use estes tokens.
+
+  Contraste (WCAG AA), tema claro:
+    tinta #0F1B2D / branco 17,3 · secundário #5A6A7E / branco 5,5 e / #F5F7FA 5,2
+    branco / primário #1F4FBF 7,2 · branco / hover #183E99 9,6 · primário como texto / branco 7,2
+    destaque #3E9BE0 / branco 3,0: NÃO usar como texto em fundo claro (só ícone, barra, sublinhado,
+    número grande). Sobre o marinho ele passa (5,1).
 */
 :root {
-  /* Azul-marinho: títulos, header, rodapé, faixas de impacto */
-  --navy-950: #050d24;
-  --navy-900: #0a1a3f;
-  --navy-800: #13285a;
-  --navy-700: #1d3a7a;
+  /* Marinho da marca: títulos e faixas escuras */
+  --navy-950: #061528;
+  --navy-900: #0b2545; /* títulos e texto forte */
+  --navy-800: #123158;
+  --navy-700: #1a3f6e; /* hover de botão marinho */
 
-  /* Azul elétrico: a ação. #1458e6 sobre branco = 5,9:1 (AA para qualquer tamanho). */
-  --accent: #1458e6;
-  --accent-hover: #0f47c2;
-  --accent-fg: #ffffff;
+  /* Azul primário: a ação (botões, links, item ativo) */
+  --primary: #1f4fbf;
+  --primary-hover: #183e99;
+  --on-primary: #ffffff;
 
-  --sky-600: #1458e6; /* links e texto de destaque */
-  --sky-500: #2f7bff; /* ícones, barras, bordas de destaque */
-  --sky-400: #22d3ee; /* ciano: brilho pontual, foco, selos */
-  --sky-200: #a5f0fb;
-  --sky-100: #e7eeff; /* chips e fundos de destaque suaves */
-  --sky-50: #f5f8fd; /* faixas de seção alternadas */
+  --brand: #1f4fbf; /* azul como TEXTO (links, rótulos): mesma cor do primário no claro */
+  --highlight: #3e9be0; /* destaque claro: ícones, barras, sublinhados, números grandes */
+  --highlight-soft: #bfddf5;
+  --tint: #eaf0fb; /* fundo suave de chips e ícones */
+  --soft: #f5f7fa; /* superfície alternada (faixas de seção) */
 
   --paper: #ffffff;
-  --ink: #0c1838; /* texto de leitura: azul-marinho, não preto */
-  --ink-soft: #4a5878; /* texto secundário: 7,1:1 sobre branco */
-  --line: #e2e8f2; /* bordas de cartão: bem claras */
-  --line-strong: #c3cee0; /* bordas de campo de formulário */
+  --ink: #0f1b2d; /* texto de leitura */
+  --ink-soft: #5a6a7e; /* texto secundário */
+  --line: #e4e9f0; /* bordas de cartão */
+  --line-strong: #c3ccd8; /* bordas de campo de formulário */
 
   --surface: #ffffff; /* cartões */
-  --deep: #0a1a3f; /* faixas azul-marinho (números, CTA final, rodapé) */
-  --deep-2: #13285a;
-  --on-deep: #f2f6ff;
-  --on-deep-soft: #a9b9da;
+  --deep: #0b2545; /* faixas marinho (números, CTA final, rodapé) */
+  --deep-2: #123158;
+  --on-deep: #f2f6fb;
+  --on-deep-soft: #a9b8cc;
 
-  --whatsapp: #0e7a3f; /* verde do WhatsApp escurecido: texto branco com contraste AA */
+  --whatsapp: #0e7a3f; /* verde do WhatsApp escurecido: texto branco com contraste AA (5,4) */
 
-  /* Profundidade: sombras difusas tingidas de azul-marinho (nunca cinza), grid e spotlight */
-  --shadow-rgb: 10 26 63;
-  --elev-card: 0 1px 2px rgb(var(--shadow-rgb) / 0.04), 0 10px 30px -14px rgb(var(--shadow-rgb) / 0.14);
-  --elev-pop: 0 2px 6px rgb(var(--shadow-rgb) / 0.06), 0 30px 60px -24px rgb(var(--shadow-rgb) / 0.28);
-  --elev-glow: 0 0 0 1px rgb(20 88 230 / 0.1), 0 24px 70px -24px rgb(20 88 230 / 0.45);
-  --grid-line: rgb(10 26 63 / 0.055);
-  --spot: rgb(47 123 255 / 0.09);
-  --glow-a: rgb(47 123 255 / 0.22);
-  --glow-b: rgb(34 211 238 / 0.16);
+  /* Profundidade: sombras secas e curtas, tingidas de marinho (nunca neon) */
+  --shadow-rgb: 11 37 69;
+  --elev-card: 0 1px 2px rgb(var(--shadow-rgb) / 0.05), 0 2px 8px -2px rgb(var(--shadow-rgb) / 0.06);
+  --elev-pop: 0 1px 3px rgb(var(--shadow-rgb) / 0.06), 0 12px 28px -12px rgb(var(--shadow-rgb) / 0.18);
+  --elev-glow: var(--elev-pop);
+  --grid-line: rgb(11 37 69 / 0.045);
 
   --background: var(--paper);
   --foreground: var(--ink);
-  --ring: var(--sky-500);
+  --ring: var(--primary);
   color-scheme: light;
 }
 
 .dark {
-  --navy-950: #030816;
-  --navy-900: #f3f7ff;
-  --navy-800: #e2ebff;
-  --navy-700: #c5d6ff;
+  --navy-950: #040c18;
+  --navy-900: #f4f7fb;
+  --navy-800: #e2e9f3;
+  --navy-700: #c8d4e4;
 
-  --accent: #2563ff;
-  --accent-hover: #3d75ff;
-  --accent-fg: #ffffff;
+  --primary: #2f62d6; /* branco sobre ele: 5,5 */
+  --primary-hover: #3a6ee0;
+  --on-primary: #ffffff;
 
-  --sky-600: #7aadff;
-  --sky-500: #5a95ff;
-  --sky-400: #22d3ee;
-  --sky-200: #a5f0fb;
-  --sky-100: #15264d;
-  --sky-50: #0a1531;
+  --brand: #8db2f5; /* 8,5 sobre o fundo */
+  --highlight: #5bb0ee;
+  --highlight-soft: #1d4569;
+  --tint: #132845;
+  --soft: #0d1a2d;
 
-  --paper: #060d24;
-  --ink: #e4ebfa;
-  --ink-soft: #a1b2d4;
-  --line: #1b2b52;
-  --line-strong: #2c4072;
+  --paper: #0a1626;
+  --ink: #e6ecf4;
+  --ink-soft: #9aabc0; /* 7,7 sobre o fundo */
+  --line: #1c2f49;
+  --line-strong: #2c4466;
 
-  --surface: #0c1838;
-  --deep: #0b1a42;
-  --deep-2: #13285a;
+  --surface: #0f1e33;
+  --deep: #0b2545;
+  --deep-2: #123158;
 
-  --shadow-rgb: 0 3 14;
-  --elev-card: 0 1px 2px rgb(var(--shadow-rgb) / 0.5), 0 12px 32px -16px rgb(var(--shadow-rgb) / 0.8);
-  --elev-pop: 0 2px 6px rgb(var(--shadow-rgb) / 0.5), 0 30px 60px -24px rgb(var(--shadow-rgb) / 0.9);
-  --elev-glow: 0 0 0 1px rgb(90 149 255 / 0.16), 0 24px 80px -24px rgb(37 99 255 / 0.55);
-  --grid-line: rgb(160 190 255 / 0.06);
-  --spot: rgb(90 149 255 / 0.14);
-  --glow-a: rgb(37 99 255 / 0.3);
-  --glow-b: rgb(34 211 238 / 0.14);
+  --shadow-rgb: 0 4 12;
+  --elev-card: 0 1px 2px rgb(var(--shadow-rgb) / 0.4), 0 2px 8px -2px rgb(var(--shadow-rgb) / 0.5);
+  --elev-pop: 0 1px 3px rgb(var(--shadow-rgb) / 0.5), 0 16px 32px -14px rgb(var(--shadow-rgb) / 0.8);
+  --grid-line: rgb(170 195 230 / 0.05);
   color-scheme: dark;
 }
 
@@ -107,15 +105,14 @@
   --color-navy-900: var(--navy-900);
   --color-navy-800: var(--navy-800);
   --color-navy-700: var(--navy-700);
-  --color-accent: var(--accent);
-  --color-accent-hover: var(--accent-hover);
-  --color-accent-fg: var(--accent-fg);
-  --color-sky-600: var(--sky-600);
-  --color-sky-500: var(--sky-500);
-  --color-sky-400: var(--sky-400);
-  --color-sky-200: var(--sky-200);
-  --color-sky-100: var(--sky-100);
-  --color-sky-50: var(--sky-50);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-on-primary: var(--on-primary);
+  --color-brand: var(--brand);
+  --color-highlight: var(--highlight);
+  --color-highlight-soft: var(--highlight-soft);
+  --color-tint: var(--tint);
+  --color-soft: var(--soft);
   --color-paper: var(--paper);
   --color-ink: var(--ink);
   --color-ink-soft: var(--ink-soft);
@@ -133,15 +130,18 @@
   --color-background: var(--background);
   --color-foreground: var(--foreground);
 
-  --font-display: var(--font-display-face), "Arial Narrow", system-ui, sans-serif;
+  --font-display: var(--font-display-face), "Helvetica Neue", Arial, system-ui, sans-serif;
   --font-sans: var(--font-body), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-mono-face), ui-monospace, "SFMono-Regular", monospace;
+  /* Sem fonte mono própria: rótulos e números usam a fonte de texto com algarismos tabulares. */
+  --font-mono: var(--font-body), ui-sans-serif, system-ui, sans-serif;
 
-  /* Raios: um para cartões, um para controles (botões, campos, chips). */
-  --radius-card: 1.125rem;
+  /* Raios: 12px em cartões e campos; 999px (rounded-full) só em botões e na navbar. */
+  --radius-card: 0.75rem;
   --radius-control: 0.75rem;
 
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  /* Mola suave em CSS (sem biblioteca): leve passada do alvo e assentamento. */
+  --ease-spring: linear(0, 0.009, 0.035 2.1%, 0.141 4.4%, 0.723 12.9%, 0.938 16.7%, 1.017 19.4%, 1.067, 1.099 24.3%, 1.108 26%, 1.1 27.8%, 1.077 30.2%, 1.006 36.6%, 0.984 40.3%, 0.977 43.8%, 0.98 47.7%, 0.999 59.3%, 1.003 66.3%, 1);
 }
 
 /* ---------- Layout: container e ritmo vertical ---------- */
@@ -158,35 +158,41 @@
   }
 }
 @utility py-section {
-  padding-block: clamp(4.5rem, 9vw, 8rem);
+  padding-block: clamp(4.5rem, 9vw, 7.5rem);
 }
 
-/* ---------- Tipografia ---------- */
+/* ---------- Tipografia (escala) ----------
+   Títulos em Schibsted Grotesk com tracking negativo; texto em Hanken Grotesk, 17px, entrelinha 1,6. */
 @utility text-display {
   font-family: var(--font-display);
   font-weight: 800;
-  font-size: clamp(3.1rem, 8.4vw, 6.25rem);
-  line-height: 0.9;
-  letter-spacing: -0.012em;
+  font-size: clamp(2.5rem, 6.4vw, 5rem);
+  line-height: 1;
+  letter-spacing: -0.035em;
 }
 @utility text-title {
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: clamp(2.5rem, 5.6vw, 4.5rem);
-  line-height: 0.95;
-  letter-spacing: -0.008em;
+  font-size: clamp(2rem, 4.2vw, 3.25rem);
+  line-height: 1.06;
+  letter-spacing: -0.03em;
 }
 @utility text-lead {
-  font-size: clamp(1.125rem, 1.6vw, 1.3rem);
-  line-height: 1.55;
+  font-size: clamp(1.0625rem, 1.4vw, 1.1875rem);
+  line-height: 1.6;
 }
-/* Rótulo técnico (mono, caixa alta) acima dos títulos */
+/* Rótulo pequeno em caixa alta (poucas seções; sem bolinha nem pílula) */
 @utility text-eyebrow {
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  font-weight: 500;
-  letter-spacing: 0.14em;
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
+}
+/* Números de destaque: algarismos de mesma largura (contadores não "pulam"). */
+@utility num {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
 }
 
 /* Regras base em @layer base: assim as utilidades do Tailwind (text-display, text-eyebrow...) vencem. */
@@ -211,8 +217,8 @@
   h3,
   h4 {
     font-family: var(--font-display);
-    letter-spacing: -0.005em;
-    line-height: 1.02;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
     text-wrap: balance;
   }
 
@@ -227,8 +233,8 @@
   }
 
   ::selection {
-    background: var(--sky-400);
-    color: #050d24;
+    background: var(--highlight-soft);
+    color: var(--navy-900);
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -270,33 +276,12 @@ html.lenis body {
   -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 0%, #000 40%, transparent 100%);
   mask-image: radial-gradient(ellipse 80% 70% at 50% 0%, #000 40%, transparent 100%);
 }
-/* Glow azul suave (aurora). Só degradês (sem filter: blur, que custa caro para pintar no celular).
-   Animação lenta; desligada em aparelho fraco (.lite) e com movimento reduzido. */
-.glow {
-  background:
-    radial-gradient(closest-side, var(--glow-a), rgb(0 0 0 / 0) 100%),
-    radial-gradient(closest-side at 70% 60%, var(--glow-b), rgb(0 0 0 / 0) 100%);
-  will-change: transform;
-}
-@keyframes drift {
-  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
-  50% { transform: translate3d(3%, -4%, 0) scale(1.06); }
-}
-.glow-animate {
-  animation: drift 14s ease-in-out infinite;
-}
-.lite .glow-animate {
-  animation: none;
-}
-
-/* Faixas azul-marinho: grid claro por cima do azul */
+/* Faixas marinho: grid claro bem discreto por cima do azul (sem brilho colorido). */
 .bg-deep-grid {
   background-image:
-    radial-gradient(ellipse 60% 80% at 85% 0%, rgb(47 123 255 / 0.28), transparent 70%),
-    radial-gradient(ellipse 50% 60% at 0% 100%, rgb(34 211 238 / 0.1), transparent 70%),
-    linear-gradient(to right, rgb(255 255 255 / 0.045) 1px, transparent 1px),
-    linear-gradient(to bottom, rgb(255 255 255 / 0.045) 1px, transparent 1px);
-  background-size: auto, auto, 56px 56px, 56px 56px;
+    linear-gradient(to right, rgb(255 255 255 / 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(255 255 255 / 0.035) 1px, transparent 1px);
+  background-size: 56px 56px;
 }
 
 /* ---------- Cartões ---------- */
@@ -308,49 +293,13 @@ html.lenis body {
   background: var(--surface);
   box-shadow: var(--elev-card);
 }
-/* Spotlight: brilho que segue o cursor (posição vem de SiteEffects via --mx/--my). Só com mouse. */
-.spotlight {
-  isolation: isolate;
-}
-.spotlight::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  border-radius: inherit;
-  pointer-events: none;
-  opacity: 0;
-  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 0%), var(--spot), transparent 60%);
-  transition: opacity 0.35s;
-}
-.spotlight::after {
-  content: "";
-  position: absolute;
-  inset: -1px;
-  border-radius: inherit;
-  pointer-events: none;
-  padding: 1px;
-  opacity: 0;
-  background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 0%), rgb(47 123 255 / 0.55), transparent 65%);
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
-  transition: opacity 0.35s;
-}
-@media (hover: hover) and (pointer: fine) {
-  .spotlight:hover::before,
-  .spotlight:hover::after {
-    opacity: 1;
-  }
-}
-
 /* Cartões e botões que reagem ao mouse. */
 .lift {
   transition: transform 0.35s var(--ease-out-expo), box-shadow 0.35s var(--ease-out-expo), border-color 0.25s;
 }
 @media (hover: hover) {
   .lift:hover {
-    transform: translateY(-3px);
+    transform: translateY(-2px);
     box-shadow: var(--elev-pop);
   }
 }
@@ -583,8 +532,8 @@ html.lenis body {
 }
 .field:focus {
   outline: none;
-  border-color: var(--sky-500);
-  box-shadow: 0 0 0 4px rgb(47 123 255 / 0.16);
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgb(31 79 191 / 0.15);
 }
 .field[aria-invalid="true"] {
   border-color: #c62828;
@@ -617,16 +566,16 @@ html.lenis body {
   line-height: 1.75;
 }
 .prose > * + * { margin-top: 1.25em; }
-.prose h2 { margin-top: 2em; font-size: 2.4rem; font-weight: 700; color: var(--navy-900); }
-.prose h3 { margin-top: 1.6em; font-size: 1.75rem; font-weight: 600; color: var(--navy-900); }
-.prose a { color: var(--sky-600); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.prose h2 { margin-top: 2em; font-size: 1.875rem; font-weight: 700; color: var(--navy-900); }
+.prose h3 { margin-top: 1.6em; font-size: 1.375rem; font-weight: 600; color: var(--navy-900); }
+.prose a { color: var(--brand); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
 .prose strong { color: var(--navy-900); }
 .prose ul { list-style: disc; padding-left: 1.4em; }
 .prose ol { list-style: decimal; padding-left: 1.4em; }
 .prose li + li { margin-top: 0.4em; }
-.prose li::marker { color: var(--sky-500); }
+.prose li::marker { color: var(--highlight); }
 .prose blockquote {
-  border-left: 3px solid var(--sky-500);
+  border-left: 3px solid var(--highlight);
   padding: 0.25em 0 0.25em 1.1em;
   color: var(--ink-soft);
 }
@@ -641,19 +590,24 @@ html.lenis body {
    então os componentes de sempre (Logo, links, títulos, cartões, botões) funcionam sem classes extras. */
 .tone-deep {
   --navy-900: #ffffff;
-  --navy-700: #d4e2ff;
+  --navy-700: #d6e2f2;
   --paper: var(--deep);
-  --ink: #e9effc;
-  --ink-soft: #aebfdf;
-  --sky-600: #8cc0ff;
-  --sky-500: #6aa6ff;
-  --sky-100: rgb(255 255 255 / 0.08);
-  --sky-50: rgb(255 255 255 / 0.04);
+  --ink: #e9eff7;
+  --ink-soft: #a9b8cc;
+  --brand: #8db2f5;
+  --highlight: #5bb0ee;
+  --tint: rgb(255 255 255 / 0.08);
+  --soft: rgb(255 255 255 / 0.04);
   --line: rgb(255 255 255 / 0.12);
   --line-strong: rgb(255 255 255 / 0.22);
   --surface: rgb(255 255 255 / 0.045);
-  --spot: rgb(120 170 255 / 0.12);
-  --elev-card: 0 1px 0 rgb(255 255 255 / 0.04) inset, 0 20px 50px -30px rgb(0 0 0 / 0.6);
+  --elev-card: none;
+  --elev-pop: 0 16px 32px -18px rgb(0 0 0 / 0.6);
   background-color: var(--deep);
   color: var(--ink);
+}
+
+/* Rótulos e números (antes em fonte mono): agora na fonte de texto, com algarismos tabulares. */
+.font-mono {
+  font-variant-numeric: tabular-nums;
 }

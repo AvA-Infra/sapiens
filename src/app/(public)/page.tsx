@@ -53,7 +53,7 @@ export default function HomePage() {
             years === null ? (
               <>
                 Perto de você, com resultado publicado e conversa olho no olho.{" "}
-                <span className="font-mono text-sm text-sky-600">[PREENCHER]</span> anos de curso.
+                <span className="font-mono text-sm text-brand">[PREENCHER]</span> anos de curso.
               </>
             ) : (
               <>Perto de você, com resultado publicado e conversa olho no olho. São {years} anos de curso.</>
@@ -182,10 +182,10 @@ export default function HomePage() {
               rel="noopener noreferrer"
               className="group mt-10 flex max-w-md items-start gap-3 border-t border-line pt-6 text-ink-soft hover:text-navy-900"
             >
-              <MapPin className="mt-0.5 size-5 shrink-0 text-sky-500" aria-hidden />
+              <MapPin className="mt-0.5 size-5 shrink-0 text-highlight" aria-hidden />
               <span>
                 {site.address.street}, {site.address.district}. {site.address.reference}.
-                <span className="mt-1 flex items-center gap-1 text-sm font-semibold text-sky-600">
+                <span className="mt-1 flex items-center gap-1 text-sm font-semibold text-brand">
                   Como chegar <ArrowUpRight className="size-3.5" aria-hidden />
                 </span>
               </span>

@@ -22,12 +22,12 @@ export async function CourseHeader({ id, tab }: { id: string; tab: Tab }) {
 
   return (
     <header>
-      <Link href="/admin/cursos" className="text-sm font-semibold text-sky-600 underline underline-offset-2 hover:text-navy-900">
+      <Link href="/admin/cursos" className="text-sm font-semibold text-brand underline underline-offset-2 hover:text-navy-900">
         Todos os cursos
       </Link>
       <h1 className="mt-3 text-4xl font-bold text-navy-900 sm:text-5xl">{course.title}</h1>
       <p className="mt-2 text-ink-soft">
-        <span className={course.published ? "font-semibold text-sky-600" : "font-semibold"}>
+        <span className={course.published ? "font-semibold text-brand" : "font-semibold"}>
           {course.published ? "Publicado" : "Rascunho"}
         </span>
         {" · "}

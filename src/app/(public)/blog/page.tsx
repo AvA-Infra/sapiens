@@ -16,7 +16,7 @@ export const metadata: Metadata = pageMetadata({
 function Meta({ topic, date, minutes }: { topic: string; date: string; minutes: number }) {
   return (
     <p className="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-xs uppercase tracking-wider text-ink-soft">
-      <span className="rounded-full bg-sky-100 px-2.5 py-1 text-sky-600">{topic}</span>
+      <span className="rounded-full bg-tint px-2.5 py-1 text-brand">{topic}</span>
       <time dateTime={date}>{formatDate(date)}</time>
       <span className="inline-flex items-center gap-1">
         <Clock className="size-3" aria-hidden /> {minutes} min
@@ -47,19 +47,18 @@ export default function BlogPage() {
             <Link
               href={`/blog/${first.slug}`}
               data-reveal
-              className="card spotlight lift group relative grid gap-8 overflow-hidden p-7 sm:p-10 lg:grid-cols-[1.4fr_1fr] lg:items-end"
+              className="card lift group relative grid gap-8 overflow-hidden p-7 sm:p-10 lg:grid-cols-[1.4fr_1fr] lg:items-end"
             >
-              <div aria-hidden className="glow absolute -right-32 -top-32 h-80 w-[32rem] opacity-60" />
               <div className="relative">
-                <p className="mb-5 text-eyebrow text-sky-600">Em destaque</p>
-                <h2 className="text-4xl font-bold text-navy-900 transition-colors group-hover:text-sky-600 sm:text-6xl">
+                <p className="mb-5 text-eyebrow text-brand">Em destaque</p>
+                <h2 className="text-4xl font-bold text-navy-900 transition-colors group-hover:text-brand sm:text-6xl">
                   {first.title}
                 </h2>
               </div>
               <div className="relative">
                 <Meta topic={first.topic} date={first.date} minutes={first.minutes} />
                 <p className="mt-4 text-lg text-ink-soft">{first.description}</p>
-                <span className="mt-6 inline-flex items-center gap-2 font-semibold text-sky-600">
+                <span className="mt-6 inline-flex items-center gap-2 font-semibold text-brand">
                   <span className="link-underline">Ler artigo</span>
                   <ArrowRight className="nudge size-4" aria-hidden />
                 </span>
@@ -70,11 +69,11 @@ export default function BlogPage() {
               <ul className="mt-4 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
                 {rest.map((p, i) => (
                   <li key={p.slug} data-reveal style={{ "--i": i % 3 } as CSSProperties}>
-                    <Link href={`/blog/${p.slug}`} className="card spotlight lift group flex h-full flex-col p-7">
+                    <Link href={`/blog/${p.slug}`} className="card lift group flex h-full flex-col p-7">
                       <Meta topic={p.topic} date={p.date} minutes={p.minutes} />
-                      <h2 className="mt-5 text-3xl font-bold text-navy-900 transition-colors group-hover:text-sky-600">{p.title}</h2>
+                      <h2 className="mt-5 text-3xl font-bold text-navy-900 transition-colors group-hover:text-brand">{p.title}</h2>
                       <p className="mt-3 text-ink-soft">{p.description}</p>
-                      <span className="mt-auto inline-flex items-center gap-2 pt-6 font-semibold text-sky-600">
+                      <span className="mt-auto inline-flex items-center gap-2 pt-6 font-semibold text-brand">
                         <span className="link-underline">Ler artigo</span>
                         <ArrowRight className="nudge size-4" aria-hidden />
                       </span>

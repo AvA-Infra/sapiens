@@ -64,7 +64,7 @@ function tally(values: string[]) {
 function AreaTabs({ value, onChange, counts }: { value: AreaId | null; onChange: (a: AreaId | null) => void; counts: Record<string, number> }) {
   const reduce = useReducedMotion();
   return (
-    <div role="group" aria-label="Filtrar por área" className="flex gap-1 overflow-x-auto rounded-control border border-line bg-sky-50 p-1 [scrollbar-width:none]">
+    <div role="group" aria-label="Filtrar por área" className="flex gap-1 overflow-x-auto rounded-control border border-line bg-soft p-1 [scrollbar-width:none]">
       {areaLabels.map((a) => {
         const active = value === a.id;
         return (
@@ -87,7 +87,7 @@ function AreaTabs({ value, onChange, counts }: { value: AreaId | null; onChange:
               />
             )}
             <span className="relative">{a.label}</span>
-            <span className={cn("relative font-mono text-xs", active ? "text-sky-600" : "text-ink-soft")}>
+            <span className={cn("relative font-mono text-xs", active ? "text-brand" : "text-ink-soft")}>
               {counts[a.id ?? "all"] ?? 0}
             </span>
           </button>
@@ -132,7 +132,7 @@ function InstagramPost({ a }: { a: Approved }) {
   const ig = a.instagram;
   if (!ig) return null;
   return open ? (
-    <div className="mt-4 h-[540px] overflow-hidden rounded-control border border-line bg-sky-50">
+    <div className="mt-4 h-[540px] overflow-hidden rounded-control border border-line bg-soft">
       <iframe
         title={`Publicação da aprovação de ${a.name} em ${a.course}, ${a.university}${ig.type === "reel" ? " (vídeo)" : ""}`}
         src={`https://www.instagram.com/${ig.type}/${ig.id}/embed/`}
@@ -144,7 +144,7 @@ function InstagramPost({ a }: { a: Approved }) {
     <button
       type="button"
       onClick={() => setOpen(true)}
-      className="mt-auto inline-flex min-h-11 items-center gap-2 self-start pt-4 text-sm font-semibold text-sky-600 hover:text-navy-900"
+      className="mt-auto inline-flex min-h-11 items-center gap-2 self-start pt-4 text-sm font-semibold text-brand hover:text-navy-900"
     >
       {ig.type === "reel" ? <Play className="size-4" aria-hidden /> : <InstagramIcon className="size-4" />}
       <span className="link-underline">Ver a publicação</span>
@@ -229,7 +229,7 @@ export function ApprovedWall({ items }: { items: Approved[] }) {
                 type="button"
                 onClick={() => update({ q: "" })}
                 aria-label="Limpar busca"
-                className="absolute right-2 top-1/2 grid size-8 -translate-y-1/2 place-items-center rounded-full text-ink-soft hover:bg-sky-100 hover:text-navy-900"
+                className="absolute right-2 top-1/2 grid size-8 -translate-y-1/2 place-items-center rounded-full text-ink-soft hover:bg-tint hover:text-navy-900"
               >
                 <X className="size-4" aria-hidden />
               </button>
@@ -273,7 +273,7 @@ export function ApprovedWall({ items }: { items: Approved[] }) {
               setLimit(PAGE);
               writeUrl(empty);
             }}
-            className="inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-sky-600 hover:text-navy-900"
+            className="inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-brand hover:text-navy-900"
           >
             <X className="size-4" aria-hidden /> Limpar filtros
           </button>
@@ -283,7 +283,7 @@ export function ApprovedWall({ items }: { items: Approved[] }) {
       <h2 className="sr-only">Lista de aprovados</h2>
       {sorted.length === 0 ? (
         <div className="mt-6 flex flex-col items-center rounded-card border border-dashed border-line-strong px-6 py-16 text-center">
-          <SearchX className="size-8 text-sky-500" aria-hidden />
+          <SearchX className="size-8 text-highlight" aria-hidden />
           <p className="mt-4 font-display text-2xl font-bold text-navy-900">Nenhuma aprovação encontrada</p>
           <p className="mt-1 text-ink-soft">Tente outro nome, outro ano ou limpe os filtros.</p>
         </div>
@@ -316,7 +316,7 @@ export function ApprovedWall({ items }: { items: Approved[] }) {
           <button
             type="button"
             onClick={() => setLimit((l) => l + PAGE)}
-            className="inline-flex min-h-12 items-center gap-2 rounded-control border border-line-strong bg-surface px-7 font-semibold text-navy-900 transition-[border-color,color,transform] hover:border-sky-500 hover:text-sky-600 active:scale-[0.97]"
+            className="inline-flex min-h-12 items-center gap-2 rounded-control border border-line-strong bg-surface px-7 font-semibold text-navy-900 transition-[border-color,color,transform] hover:border-highlight hover:text-brand active:scale-[0.97]"
           >
             Mostrar mais <ChevronDown className="size-4" aria-hidden />
           </button>

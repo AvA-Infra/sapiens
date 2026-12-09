@@ -40,7 +40,7 @@ export default async function CursosPage() {
                   {c.title}
                 </Link>
                 <p className="mt-1 text-ink-soft">
-                  <span className={c.published ? "font-semibold text-sky-600" : "font-semibold"}>{c.published ? "Publicado" : "Rascunho"}</span>
+                  <span className={c.published ? "font-semibold text-brand" : "font-semibold"}>{c.published ? "Publicado" : "Rascunho"}</span>
                   {` · ${lessons} ${lessons === 1 ? "aula" : "aulas"} · ${active} ${active === 1 ? "aluno" : "alunos"} com acesso`}
                   {pending > 0 && (
                     <>
@@ -57,7 +57,7 @@ export default async function CursosPage() {
         </ul>
       )}
 
-      <div className="mt-12 max-w-2xl rounded-card border border-line bg-sky-50 p-6">
+      <div className="mt-12 max-w-2xl rounded-card border border-line bg-soft p-6">
         <h2 className="text-2xl font-bold text-navy-900">Novo curso</h2>
         <ActionForm action={createCourse} submitLabel="Criar curso" pendingLabel="Criando..." className="mt-4">
           <Field label="Nome do curso">

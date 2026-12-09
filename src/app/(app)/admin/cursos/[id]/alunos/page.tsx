@@ -41,7 +41,7 @@ export default async function CursoAlunosPage({ params }: { params: Promise<{ id
     <Section className="max-w-4xl">
       <CourseHeader id={course.id} tab="alunos" />
 
-      <div className="mt-8 rounded-card border border-line bg-sky-50 p-5">
+      <div className="mt-8 rounded-card border border-line bg-soft p-5">
         <h2 className="text-2xl font-bold text-navy-900">Liberar acesso a um aluno</h2>
         <p className="mt-1 text-sm text-ink-soft">
           O aluno precisa ter criado a conta no site antes. Depois de liberar, o curso aparece na hora em &quot;Meus cursos&quot;.

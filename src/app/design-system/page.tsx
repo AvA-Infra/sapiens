@@ -9,19 +9,15 @@ export const metadata: Metadata = {
 };
 
 const colors = [
-  { name: "navy-950", hex: "#000d33", use: "Fundos mais profundos, rodapé" },
-  { name: "navy-900", hex: "#001650", use: "Cor base da logo: fundos, títulos, botão primário" },
-  { name: "navy-800", hex: "#032a6b", use: "Superfícies sobre navy" },
-  { name: "navy-700", hex: "#044e95", use: "Azul médio da logo; hover do botão primário" },
-  { name: "sky-600", hex: "#0a68a8", use: "Links e texto de destaque sobre branco (AA)" },
-  { name: "sky-500", hex: "#1b9be0", use: "Ícones, foco, elementos de UI" },
-  { name: "sky-400", hex: "#4fd8ff", use: "Ciano neon: destaque sobre navy, botão onDark" },
-  { name: "sky-200", hex: "#b5f3ff", use: "Texto secundário sobre navy" },
-  { name: "sky-100", hex: "#dff8ff", use: "Fundos de seção suaves" },
-  { name: "sky-50", hex: "#f0fcff", use: "Hover e áreas de apoio" },
-  { name: "ink", hex: "#0b1a33", use: "Texto principal" },
-  { name: "ink-soft", hex: "#425576", use: "Texto secundário" },
-  { name: "line", hex: "#d3e6f2", use: "Bordas e divisórias" },
+  { name: "navy-900", hex: "#0b2545", use: "Marinho da marca: títulos, rodapé, faixas de impacto" },
+  { name: "primary", hex: "#1f4fbf", use: "Botões, links, item ativo (hover #183e99)" },
+  { name: "brand", hex: "#1f4fbf", use: "Azul como texto (links, rótulos)" },
+  { name: "highlight", hex: "#3e9be0", use: "Detalhes: ícones, barras, números grandes (não como texto pequeno)" },
+  { name: "tint", hex: "#eaf0fb", use: "Fundo de chips e ícones" },
+  { name: "soft", hex: "#f5f7fa", use: "Superfície alternada" },
+  { name: "ink", hex: "#0f1b2d", use: "Texto principal" },
+  { name: "ink-soft", hex: "#5a6a7e", use: "Texto secundário" },
+  { name: "line", hex: "#e4e9f0", use: "Bordas e divisórias" },
 ];
 
 export default function DesignSystemPage() {
@@ -30,7 +26,7 @@ export default function DesignSystemPage() {
   return (
     <main className="mx-auto w-full max-w-5xl px-4 py-14 sm:px-6">
       <header className="mb-14 border-b border-line pb-8">
-        <p className="text-sm font-semibold uppercase tracking-widest text-sky-600">Interno</p>
+        <p className="text-sm font-semibold uppercase tracking-widest text-brand">Interno</p>
         <h1 className="mt-2 text-5xl font-bold text-navy-900 sm:text-6xl">Design system SAPIENS Biomédicas</h1>
         <p className="mt-3 max-w-xl text-ink-soft">
           Referência viva dos tokens e componentes. Regras completas em <code>docs/brand.md</code>.
@@ -72,7 +68,7 @@ export default function DesignSystemPage() {
 
       <section aria-labelledby="tipo" className="mb-16">
         <h2 id="tipo" className="mb-6 text-2xl font-bold text-navy-900">Tipografia</h2>
-        <p className="text-sm text-ink-soft">Display: Barlow Condensed (caixa alta nos títulos de destaque)</p>
+        <p className="text-sm text-ink-soft">Títulos: Schibsted Grotesk · Texto: Hanken Grotesk</p>
         <p className="font-display text-6xl font-bold text-navy-900">A VAGA NA ÁREA DA SAÚDE COMEÇA AQUI.</p>
         <p className="mt-6 text-sm text-ink-soft">Texto: Source Sans 3</p>
         <p className="max-w-prose">

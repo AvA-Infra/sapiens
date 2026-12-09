@@ -20,11 +20,11 @@ export function Testimonials({ items }: { items: Testimonial[] }) {
             style={{ "--i": i } as CSSProperties}
             className="hidden min-h-56 flex-col justify-between rounded-card border border-dashed border-line-strong p-7 md:flex"
           >
-            <Quote className="size-9 text-sky-500/40" />
+            <Quote className="size-9 text-highlight/40" />
             <div className="space-y-2">
-              <div className="h-2.5 w-4/5 rounded-full bg-sky-100" />
-              <div className="h-2.5 w-3/5 rounded-full bg-sky-100" />
-              <div className="mt-5 h-2.5 w-2/5 rounded-full bg-sky-100" />
+              <div className="h-2.5 w-4/5 rounded-full bg-tint" />
+              <div className="h-2.5 w-3/5 rounded-full bg-tint" />
+              <div className="mt-5 h-2.5 w-2/5 rounded-full bg-tint" />
             </div>
           </div>
         ))}
@@ -39,7 +39,7 @@ export function Testimonials({ items }: { items: Testimonial[] }) {
     <ul className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
       {items.map((t, i) => (
         <li key={t.id} data-reveal style={{ "--i": i } as CSSProperties}>
-          <figure className="card spotlight flex h-full flex-col overflow-hidden">
+          <figure className="card flex h-full flex-col overflow-hidden">
             {t.video && (
               <video
                 src={t.video}
@@ -51,7 +51,7 @@ export function Testimonials({ items }: { items: Testimonial[] }) {
               />
             )}
             <div className="flex flex-1 flex-col p-7">
-              <Quote className="size-9 text-sky-500" aria-hidden />
+              <Quote className="size-9 text-highlight" aria-hidden />
               <blockquote className="mt-4 flex-1 font-display text-[1.65rem] font-semibold leading-tight text-navy-900">
                 “{t.text}”
               </blockquote>

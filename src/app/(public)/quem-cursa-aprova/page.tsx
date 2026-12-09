@@ -57,10 +57,9 @@ export default function QuemCursaAprovaPage() {
         </div>
 
         <div className="card relative mt-20 overflow-hidden p-8 sm:p-12" data-reveal>
-          <div aria-hidden className="glow absolute -right-20 -top-24 -z-0 h-72 w-[30rem] opacity-70" />
           <div className="relative flex flex-wrap items-end justify-between gap-8">
             <div>
-              <p className="text-eyebrow text-sky-600">Próxima publicação</p>
+              <p className="text-eyebrow text-brand">Próxima publicação</p>
               <p className="mt-3 text-title text-navy-900">Quer ser o próximo da lista?</p>
             </div>
             <div className="flex flex-wrap gap-3">

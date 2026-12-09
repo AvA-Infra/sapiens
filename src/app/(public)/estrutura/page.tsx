@@ -42,7 +42,7 @@ export default function EstruturaPage() {
           <div className="card flex flex-col p-7 sm:p-8" data-reveal>
             <ul className="space-y-7">
               <li className="flex gap-4">
-                <span className="grid size-11 shrink-0 place-items-center rounded-control border border-line bg-sky-50 text-sky-600">
+                <span className="grid size-11 shrink-0 place-items-center rounded-control border border-line bg-soft text-brand">
                   <MapPin className="size-5" aria-hidden />
                 </span>
                 <div>
@@ -57,7 +57,7 @@ export default function EstruturaPage() {
                 </div>
               </li>
               <li className="flex gap-4">
-                <span className="grid size-11 shrink-0 place-items-center rounded-control border border-line bg-sky-50 text-sky-600">
+                <span className="grid size-11 shrink-0 place-items-center rounded-control border border-line bg-soft text-brand">
                   <Clock className="size-5" aria-hidden />
                 </span>
                 <div>
@@ -72,7 +72,7 @@ export default function EstruturaPage() {
                     </ul>
                   ) : (
                     <p className="mt-1 text-ink-soft">
-                      <span className="font-mono text-sm text-sky-600">[PREENCHER]</span> Horário de atendimento. Edite em{" "}
+                      <span className="font-mono text-sm text-brand">[PREENCHER]</span> Horário de atendimento. Edite em{" "}
                       <code>src/config/site.ts</code>.
                     </p>
                   )}

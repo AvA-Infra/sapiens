@@ -72,7 +72,7 @@ export function ContactForm() {
   if (status.kind === "ok") {
     return (
       <div role="status" className="card p-8 text-center sm:p-10">
-        <span className="success-badge mx-auto grid size-20 place-items-center rounded-full bg-sky-100 text-sky-600">
+        <span className="success-badge mx-auto grid size-20 place-items-center rounded-full bg-tint text-brand">
           <svg viewBox="0 0 24 24" className="size-10" fill="none" stroke="currentColor" strokeWidth={2.5} strokeLinecap="round" strokeLinejoin="round" aria-hidden>
             <path className="success-check" d="M5 12.5l4.5 4.5L19 7.5" />
           </svg>
@@ -137,10 +137,10 @@ export function ContactForm() {
 
       <div>
         <label className="flex items-start gap-3">
-          <input type="checkbox" name="consent" className="mt-1.5 size-5 accent-[var(--accent)]" {...aria("consent")} />
+          <input type="checkbox" name="consent" className="mt-1.5 size-5 accent-[var(--primary)]" {...aria("consent")} />
           <span>
             Concordo com o uso dos meus dados para retorno de contato, conforme a{" "}
-            <Link href="/privacidade" className="font-semibold text-sky-600 underline underline-offset-2">
+            <Link href="/privacidade" className="font-semibold text-brand underline underline-offset-2">
               política de privacidade
             </Link>
             .

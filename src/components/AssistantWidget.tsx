@@ -100,7 +100,7 @@ export function AssistantWidget() {
           aria-label="Assistente virtual da Sapiens"
           className="page-in fixed inset-x-3 bottom-[calc(max(1rem,env(safe-area-inset-bottom))+8.5rem)] z-[46] flex max-h-[min(34rem,calc(100dvh-13rem))] flex-col overflow-hidden rounded-3xl border border-line bg-surface shadow-pop sm:inset-x-auto sm:right-6 sm:w-[24rem]"
         >
-          <header className="border-b border-line bg-sky-50 px-5 py-3.5">
+          <header className="border-b border-line bg-soft px-5 py-3.5">
             <p className="font-display text-2xl font-bold leading-tight text-navy-900">Tire uma dúvida</p>
             <p className="text-sm text-ink-soft">
               Assistente de inteligência artificial. Pode errar: para matrícula e valores, fale com a equipe.
@@ -116,7 +116,7 @@ export function AssistantWidget() {
                     key={s}
                     type="button"
                     onClick={() => ask(s)}
-                    className="block min-h-11 w-full rounded-2xl border border-line px-4 text-left font-semibold text-navy-900 transition-colors hover:border-sky-500 hover:bg-sky-50"
+                    className="block min-h-11 w-full rounded-2xl border border-line px-4 text-left font-semibold text-navy-900 transition-colors hover:border-highlight hover:bg-soft"
                   >
                     {s}
                   </button>
@@ -128,13 +128,13 @@ export function AssistantWidget() {
                 key={i}
                 className={cn(
                   "w-fit max-w-[88%] whitespace-pre-wrap rounded-2xl px-4 py-2.5",
-                  m.role === "user" ? "ml-auto bg-navy-900 text-paper" : "bg-sky-50 text-ink",
+                  m.role === "user" ? "ml-auto bg-navy-900 text-paper" : "bg-soft text-ink",
                 )}
               >
                 {m.content || (
                   <span className="inline-flex gap-1" aria-label="Escrevendo">
                     {[0, 1, 2].map((d) => (
-                      <span key={d} className="size-1.5 animate-pulse rounded-full bg-sky-500" style={{ animationDelay: `${d * 0.15}s` }} />
+                      <span key={d} className="size-1.5 animate-pulse rounded-full bg-highlight" style={{ animationDelay: `${d * 0.15}s` }} />
                     ))}
                   </span>
                 )}
@@ -181,7 +181,7 @@ export function AssistantWidget() {
                 href={whatsappLink()}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-11 items-center gap-1.5 font-semibold text-sky-600 hover:text-navy-900"
+                className="inline-flex min-h-11 items-center gap-1.5 font-semibold text-brand hover:text-navy-900"
               >
                 <MessageCircle className="size-4" aria-hidden /> Falar com a equipe
               </a>

@@ -28,19 +28,19 @@ export function AreaCards({ areas }: { areas: AreaSummary[] }) {
             key={area.id}
             data-reveal
             style={{ "--i": i } as CSSProperties}
-            className={cn("card spotlight lift group flex flex-col p-7 sm:p-8", featured && "border-sky-500/40 shadow-glow")}
+            className={cn("card lift group flex flex-col p-7 sm:p-8", featured && "border-highlight/40 shadow-glow")}
           >
             <div className="flex items-start justify-between gap-4">
               <span
                 className={cn(
                   "grid size-12 place-items-center rounded-control",
-                  featured ? "bg-accent text-accent-fg" : "border border-line bg-sky-50 text-sky-600",
+                  featured ? "bg-primary text-on-primary" : "border border-line bg-soft text-brand",
                 )}
               >
                 <Icon className="size-5" aria-hidden />
               </span>
               {featured && (
-                <span className="rounded-full bg-sky-100 px-2.5 py-1 font-mono text-[0.7rem] uppercase tracking-wider text-sky-600">
+                <span className="rounded-full bg-tint px-2.5 py-1 font-mono text-[0.7rem] uppercase tracking-wider text-brand">
                   Foco da casa
                 </span>
               )}
@@ -60,8 +60,8 @@ export function AreaCards({ areas }: { areas: AreaSummary[] }) {
                 {area.top.map((t) => (
                   <li key={t.label} className="grid grid-cols-[minmax(0,8.5rem)_1fr_1.75rem] items-center gap-3 text-sm">
                     <span className="truncate text-ink">{t.label}</span>
-                    <span className="h-1.5 overflow-hidden rounded-full bg-sky-100" aria-hidden>
-                      <span className="block h-full rounded-full bg-sky-500" style={{ width: `${(t.count / max) * 100}%` }} />
+                    <span className="h-1.5 overflow-hidden rounded-full bg-tint" aria-hidden>
+                      <span className="block h-full rounded-full bg-highlight" style={{ width: `${(t.count / max) * 100}%` }} />
                     </span>
                     <span className="text-right font-mono text-xs text-navy-900">{t.count}</span>
                   </li>
@@ -71,7 +71,7 @@ export function AreaCards({ areas }: { areas: AreaSummary[] }) {
 
             <Link
               href={`/quem-cursa-aprova?area=${area.id}`}
-              className="mt-auto inline-flex min-h-11 items-center gap-2 pt-7 font-semibold text-sky-600 hover:text-navy-900"
+              className="mt-auto inline-flex min-h-11 items-center gap-2 pt-7 font-semibold text-brand hover:text-navy-900"
             >
               <span className="link-underline">Ver as {area.total} aprovações</span>
               <ArrowRight className="nudge size-4" aria-hidden />

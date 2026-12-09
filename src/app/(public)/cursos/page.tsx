@@ -53,9 +53,9 @@ export default function CursosPage() {
               key={c.id}
               data-reveal
               style={{ "--i": i } as CSSProperties}
-              className="card spotlight lift flex flex-col p-7 sm:p-9"
+              className="card lift flex flex-col p-7 sm:p-9"
             >
-              <p className="font-mono text-xs uppercase tracking-wider text-sky-600">Turma {String(i + 1).padStart(2, "0")}</p>
+              <p className="font-mono text-xs uppercase tracking-wider text-brand">Turma {String(i + 1).padStart(2, "0")}</p>
               <h2 className="mt-3 text-4xl font-bold text-navy-900">{c.name}</h2>
               <dl className="mt-7 divide-y divide-line border-y border-line">
                 {[
@@ -89,15 +89,15 @@ export default function CursosPage() {
               href={n.href}
               data-reveal
               style={{ "--i": i } as CSSProperties}
-              className="card spotlight lift group flex items-start gap-5 p-7"
+              className="card lift group flex items-start gap-5 p-7"
             >
-              <span className="grid size-11 shrink-0 place-items-center rounded-control border border-line bg-sky-50 text-sky-600">
+              <span className="grid size-11 shrink-0 place-items-center rounded-control border border-line bg-soft text-brand">
                 <n.icon className="size-5" aria-hidden />
               </span>
               <span>
                 <span className="block font-display text-3xl font-bold text-navy-900">{n.title}</span>
                 <span className="mt-1 block text-ink-soft">{n.text}</span>
-                <span className="mt-4 inline-flex items-center gap-2 font-semibold text-sky-600">
+                <span className="mt-4 inline-flex items-center gap-2 font-semibold text-brand">
                   <span className="link-underline">{n.cta}</span>
                   <ArrowRight className="nudge size-4" aria-hidden />
                 </span>

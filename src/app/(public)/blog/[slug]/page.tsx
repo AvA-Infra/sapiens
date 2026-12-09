@@ -43,11 +43,11 @@ export default function PostPage({ params }: PageProps<"/blog/[slug]">) {
     <Suspense
       fallback={
         <div className="container-site max-w-3xl pb-24 pt-12" aria-busy="true">
-          <div className="h-5 w-32 rounded-full bg-sky-100" />
-          <div className="mt-8 h-14 w-full rounded-xl bg-sky-100" />
-          <div className="mt-3 h-14 w-2/3 rounded-xl bg-sky-100" />
-          <div className="mt-8 h-5 w-full rounded-full bg-sky-50" />
-          <div className="mt-3 h-5 w-5/6 rounded-full bg-sky-50" />
+          <div className="h-5 w-32 rounded-full bg-tint" />
+          <div className="mt-8 h-14 w-full rounded-xl bg-tint" />
+          <div className="mt-3 h-14 w-2/3 rounded-xl bg-tint" />
+          <div className="mt-8 h-5 w-full rounded-full bg-soft" />
+          <div className="mt-3 h-5 w-5/6 rounded-full bg-soft" />
         </div>
       }
     >
@@ -69,15 +69,14 @@ async function PostContent({ params }: { params: PageProps<"/blog/[slug]">["para
       <ArticleJsonLd title={post.title} description={post.description} path={path} date={post.date} />
 
       {/* Barra de progresso de leitura: animação ligada à rolagem, em CSS puro */}
-      <div aria-hidden className="read-progress fixed inset-x-0 top-0 z-[55] h-0.5 bg-gradient-to-r from-sky-500 to-sky-400" />
+      <div aria-hidden className="read-progress fixed inset-x-0 top-0 z-[55] h-0.5 bg-gradient-to-r from-highlight to-highlight" />
 
       <header className="relative isolate overflow-hidden border-b border-line">
         <div aria-hidden className="bg-grid absolute inset-0 -z-10" />
-        <div aria-hidden className="glow absolute -top-40 right-[-10%] -z-10 h-[26rem] w-[38rem] opacity-60" />
         <div className="container-site max-w-4xl pb-12 pt-8 sm:pb-16 sm:pt-10">
           <Breadcrumb items={[{ label: "Blog", href: "/blog" }, { label: post.title, href: path }]} />
           <p className="rise mt-10 inline-flex items-center gap-3 font-mono text-xs uppercase tracking-wider text-ink-soft sm:mt-14">
-            <span className="rounded-full bg-sky-100 px-2.5 py-1 text-sky-600">{post.topic}</span>
+            <span className="rounded-full bg-tint px-2.5 py-1 text-brand">{post.topic}</span>
             <span className="inline-flex items-center gap-1">
               <Clock className="size-3" aria-hidden /> {post.minutes} min de leitura
             </span>
@@ -89,7 +88,7 @@ async function PostContent({ params }: { params: PageProps<"/blog/[slug]">["para
             {post.description}
           </p>
           <p className="rise mt-8 flex items-center gap-3 border-t border-line pt-5 text-sm text-ink-soft" style={{ "--d": "180ms" } as CSSProperties}>
-            <span className="grid size-8 place-items-center rounded-full bg-accent font-mono text-[0.65rem] text-accent-fg" aria-hidden>
+            <span className="grid size-8 place-items-center rounded-full bg-primary font-mono text-[0.65rem] text-on-primary" aria-hidden>
               S
             </span>
             <span>
@@ -103,8 +102,7 @@ async function PostContent({ params }: { params: PageProps<"/blog/[slug]">["para
         <div className="prose" dangerouslySetInnerHTML={{ __html: post.html }} />
 
         <aside className="card relative mt-16 overflow-hidden p-7 sm:p-9">
-          <div aria-hidden className="glow absolute -right-24 -top-24 h-64 w-96 opacity-60" />
-          <p className="relative text-eyebrow text-sky-600">Sapiens Biomédicas</p>
+          <p className="relative text-eyebrow text-brand">Sapiens Biomédicas</p>
           <p className="relative mt-3 font-display text-4xl font-bold text-navy-900">Quer estudar com a gente?</p>
           <p className="relative mt-2 max-w-md text-ink-soft">
             A Sapiens fica no Shopping Avenida 28, no Centro de Campos. Chame no WhatsApp e a gente explica as turmas.
@@ -120,10 +118,10 @@ async function PostContent({ params }: { params: PageProps<"/blog/[slug]">["para
             <ul className="mt-5 grid gap-4 sm:grid-cols-2">
               {others.map((p) => (
                 <li key={p.slug}>
-                  <Link href={`/blog/${p.slug}`} className="card spotlight lift group flex h-full flex-col p-6">
-                    <p className="font-display text-2xl font-semibold text-navy-900 transition-colors group-hover:text-sky-600">{p.title}</p>
+                  <Link href={`/blog/${p.slug}`} className="card lift group flex h-full flex-col p-6">
+                    <p className="font-display text-2xl font-semibold text-navy-900 transition-colors group-hover:text-brand">{p.title}</p>
                     <p className="mt-2 text-ink-soft">{p.description}</p>
-                    <span className="mt-auto inline-flex items-center gap-2 pt-4 text-sm font-semibold text-sky-600">
+                    <span className="mt-auto inline-flex items-center gap-2 pt-4 text-sm font-semibold text-brand">
                       Ler artigo <ArrowRight className="nudge size-4" aria-hidden />
                     </span>
                   </Link>

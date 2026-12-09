@@ -8,8 +8,7 @@ import { setLenis } from "@/lib/lenis";
  * 1) Entrada ao rolar: todo elemento com `data-reveal` ganha a classe `.is-in` ao entrar na tela
  *    (o CSS faz o fade + subida; `style={{ "--i": n }}` cria o escalonamento). Funciona em
  *    componentes de servidor, sem precisar de um wrapper cliente em cada seção.
- * 2) Spotlight: os cartões `.spotlight` recebem a posição do cursor em --mx/--my (só com mouse).
- * 3) Rolagem suave (Lenis): só em desktop com mouse, sem "reduzir movimento" e fora de aparelho fraco.
+ * 2) Rolagem suave (Lenis): só em desktop com mouse, sem "reduzir movimento" e fora de aparelho fraco.
  */
 export function SiteEffects() {
   useEffect(() => {
@@ -42,17 +41,7 @@ export function SiteEffects() {
     });
     mo.observe(document.body, { childList: true, subtree: true });
 
-    // 2) Spotlight
-    const onMove = (e: PointerEvent) => {
-      const el = (e.target as Element | null)?.closest?.<HTMLElement>(".spotlight");
-      if (!el) return;
-      const r = el.getBoundingClientRect();
-      el.style.setProperty("--mx", `${e.clientX - r.left}px`);
-      el.style.setProperty("--my", `${e.clientY - r.top}px`);
-    };
-    if (finePointer) document.addEventListener("pointermove", onMove, { passive: true });
-
-    // 3) Rolagem suave (carregada sob demanda: não pesa no celular)
+    // 2) Rolagem suave (carregada sob demanda: não pesa no celular)
     let destroyed = false;
     let lenis: { destroy: () => void } | null = null;
     if (finePointer && !reduce && !lite) {
@@ -68,7 +57,6 @@ export function SiteEffects() {
       destroyed = true;
       io.disconnect();
       mo.disconnect();
-      document.removeEventListener("pointermove", onMove);
       lenis?.destroy();
       setLenis(null);
     };

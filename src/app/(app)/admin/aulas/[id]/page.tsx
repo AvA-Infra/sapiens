@@ -36,13 +36,13 @@ export default async function AulaEditPage({ params }: { params: Promise<{ id: s
 
   return (
     <Section>
-      <Link href={`/admin/cursos/${course.id}`} className="text-sm font-semibold text-sky-600 underline underline-offset-2 hover:text-navy-900">
+      <Link href={`/admin/cursos/${course.id}`} className="text-sm font-semibold text-brand underline underline-offset-2 hover:text-navy-900">
         {course.title}
       </Link>
       <h1 className="mt-3 text-4xl font-bold text-navy-900 sm:text-5xl">{lesson.title}</h1>
 
       <div className="mt-10 grid gap-12 lg:grid-cols-[1.3fr_1fr]">
-        <section aria-labelledby="aula" className="rounded-card bg-sky-50 p-6">
+        <section aria-labelledby="aula" className="rounded-card bg-soft p-6">
           <h2 id="aula" className="text-3xl font-bold text-navy-900">Dados da aula</h2>
           <ActionForm action={updateLesson} submitLabel="Salvar aula" className="mt-4">
             <input type="hidden" name="id" value={lesson.id} />
@@ -83,7 +83,7 @@ export default async function AulaEditPage({ params }: { params: Promise<{ id: s
             </label>
           </ActionForm>
           <p className="mt-4 text-sm">
-            <Link href={`/aluno/curso/${course.slug}/aula/${lesson.id}`} className="font-semibold text-sky-600 underline underline-offset-2">
+            <Link href={`/aluno/curso/${course.slug}/aula/${lesson.id}`} className="font-semibold text-brand underline underline-offset-2">
               Ver como aluno
             </Link>
           </p>
@@ -105,7 +105,7 @@ export default async function AulaEditPage({ params }: { params: Promise<{ id: s
             {(materials ?? []).map((m) => (
               <li key={m.id as string} className="flex flex-wrap items-center justify-between gap-3 rounded-card border border-line p-3">
                 <span className="inline-flex items-center gap-2 font-semibold text-navy-900">
-                  <FileText className="size-5 text-sky-500" aria-hidden /> {m.title as string}
+                  <FileText className="size-5 text-highlight" aria-hidden /> {m.title as string}
                 </span>
                 <ActionForm action={deleteMaterial} submitLabel="Remover" pendingLabel="Removendo..." variant="quiet" className="space-y-0">
                   <input type="hidden" name="id" value={m.id as string} />

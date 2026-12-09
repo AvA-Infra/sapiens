@@ -36,7 +36,7 @@ export function ThemeToggle({ className, withLabel = false }: { className?: stri
       aria-label={label}
       title={label}
       className={cn(
-        "group inline-flex min-h-11 items-center justify-center gap-2 rounded-control border border-line bg-surface px-3 text-navy-900 transition-colors hover:border-sky-500 hover:text-sky-600",
+        "group inline-flex min-h-11 items-center justify-center gap-2 rounded-control border border-line bg-surface px-3 text-navy-900 transition-colors hover:border-highlight hover:text-brand",
         !withLabel && "size-11 px-0",
         className,
       )}

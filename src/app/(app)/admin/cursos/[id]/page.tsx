@@ -11,7 +11,7 @@ type Lesson = { id: string; title: string; position: number; published: boolean;
 type Module = { id: string; title: string; position: number; lessons: Lesson[] };
 
 function Mover({ action, id, courseId }: { action: (fd: FormData) => Promise<void>; id: string; courseId: string }) {
-  const btn = "grid size-9 place-items-center rounded-[8px] border border-line text-navy-900 hover:border-navy-900 hover:bg-sky-50";
+  const btn = "grid size-9 place-items-center rounded-[8px] border border-line text-navy-900 hover:border-navy-900 hover:bg-soft";
   return (
     <div className="flex gap-1">
       {(["up", "down"] as const).map((dir) => (
@@ -72,7 +72,7 @@ export default async function CursoAulasPage({ params }: { params: Promise<{ id:
                   <div>
                     <p className="font-semibold text-navy-900">{l.title}</p>
                     <p className="text-sm text-ink-soft">
-                      <span className={l.published ? "font-semibold text-sky-600" : ""}>{l.published ? "Publicada" : "Rascunho"}</span>
+                      <span className={l.published ? "font-semibold text-brand" : ""}>{l.published ? "Publicada" : "Rascunho"}</span>
                       {" · "}
                       {l.video_id || l.video_url ? "com vídeo" : "sem vídeo"}
                     </p>
@@ -90,7 +90,7 @@ export default async function CursoAulasPage({ params }: { params: Promise<{ id:
               ))}
             </ul>
 
-            <div className="space-y-3 border-t border-line bg-sky-50 p-4">
+            <div className="space-y-3 border-t border-line bg-soft p-4">
               <ActionForm action={createLesson} submitLabel="Adicionar aula" pendingLabel="Criando..." variant="quiet" className="flex flex-wrap items-end gap-3 space-y-0">
                 <input type="hidden" name="module_id" value={m.id} />
                 <label className="block min-w-0 flex-1">
@@ -110,7 +110,7 @@ export default async function CursoAulasPage({ params }: { params: Promise<{ id:
           </div>
         ))}
 
-        <div className="rounded-card border border-dashed border-sky-500/60 p-5">
+        <div className="rounded-card border border-dashed border-highlight/60 p-5">
           <ActionForm action={createModule} submitLabel="Criar módulo" pendingLabel="Criando...">
             <input type="hidden" name="course_id" value={course.id} />
             <Field label="Novo módulo">

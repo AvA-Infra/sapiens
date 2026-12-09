@@ -21,7 +21,7 @@ export default async function CursoPage({ params }: { params: Promise<{ slug: st
 
   return (
     <Section>
-      <Link href="/aluno" className="text-sm font-semibold text-sky-600 hover:text-navy-900">
+      <Link href="/aluno" className="text-sm font-semibold text-brand hover:text-navy-900">
         ← Meus cursos
       </Link>
       <div className="mt-4 grid gap-10 lg:grid-cols-[1.4fr_1fr]">

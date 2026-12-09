@@ -10,7 +10,7 @@ const d = (ms: number) => ({ "--d": `${ms}ms` }) as CSSProperties;
 /**
  * Primeira dobra: promessa à esquerda, prova à direita (o feed com as aprovações reais).
  * Entrada em CSS puro (.rise), sem esperar o JavaScript: o título é o LCP da página.
- * Fundo: grid fino + glow azul suave atrás do feed. A ação principal é o WhatsApp.
+ * Fundo: grid fino e bem apagado. A ação principal é o WhatsApp.
  */
 export function Hero({ recent, total }: { recent: FeedItem[]; total: number }) {
   const rating = site.googleRating.toFixed(1).replace(".", ",");
@@ -24,14 +24,14 @@ export function Hero({ recent, total }: { recent: FeedItem[]; total: number }) {
             className="rise inline-flex items-center gap-2 rounded-full border border-line bg-surface/80 py-1.5 pl-2 pr-3.5 text-[0.8rem] text-ink-soft sm:text-sm shadow-card backdrop-blur"
             style={d(0)}
           >
-            <span className="grid size-6 place-items-center rounded-full bg-sky-100 text-sky-600">
+            <span className="grid size-6 place-items-center rounded-full bg-tint text-brand">
               <MapPin className="size-3.5" aria-hidden />
             </span>
             {site.address.reference}, Centro de Campos
           </p>
 
           <h1 id="hero-title" className="rise-text mt-7 text-display text-navy-900" style={d(0)}>
-            A vaga na área da saúde <span className="text-sky-600">começa em Campos.</span>
+            A vaga na área da saúde <span className="text-brand">começa em Campos.</span>
           </h1>
 
           <p className="rise-text mt-7 max-w-xl text-lead text-ink-soft" style={d(40)}>
@@ -50,7 +50,7 @@ export function Hero({ recent, total }: { recent: FeedItem[]; total: number }) {
 
           <div className="rise mt-10 flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-line pt-6" style={d(240)}>
             <p className="flex items-center gap-3">
-              <span className="flex gap-0.5 text-sky-500" aria-hidden>
+              <span className="flex gap-0.5 text-highlight" aria-hidden>
                 {[0, 1, 2, 3, 4].map((i) => (
                   <Star key={i} className="size-4 fill-current" />
                 ))}
@@ -67,7 +67,6 @@ export function Hero({ recent, total }: { recent: FeedItem[]; total: number }) {
         </div>
 
         <div className="rise relative" style={d(200)}>
-          <div aria-hidden className="glow glow-animate absolute -inset-x-10 -inset-y-14 -z-10 opacity-90" />
           <ApprovedFeed items={recent} total={total} />
         </div>
       </div>

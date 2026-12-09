@@ -17,8 +17,8 @@ export default function PrivacidadePage() {
       <PageHeader eyebrow="LGPD" title="Política de privacidade" crumbs={[{ label: "Privacidade", href: "/privacidade" }]} />
       <Section compactTop>
         <div className="max-w-3xl space-y-5 text-lg">
-          <p className="rounded-card border border-dashed border-sky-500/50 bg-sky-50 p-4 text-base text-ink-soft">
-            <strong className="font-mono text-sm text-sky-600">[PREENCHER]</strong> Rascunho técnico. Revise com a escola (e, de preferência, com um
+          <p className="rounded-card border border-dashed border-highlight/50 bg-soft p-4 text-base text-ink-soft">
+            <strong className="font-mono text-sm text-brand">[PREENCHER]</strong> Rascunho técnico. Revise com a escola (e, de preferência, com um
             advogado) antes de publicar: razão social, CNPJ e canal do encarregado de dados.
           </p>
 

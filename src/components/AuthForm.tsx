@@ -6,8 +6,8 @@ import { Button } from "@/components/ui/Button";
 import { requestPasswordReset, signIn, signUp, updatePassword, type AuthState } from "@/lib/auth-actions";
 
 const field =
-  "mt-1.5 block min-h-12 w-full rounded-control border border-line-strong bg-surface px-4 py-3 text-ink focus:border-sky-500";
-const link = "font-semibold text-sky-600 underline underline-offset-2";
+  "mt-1.5 block min-h-12 w-full rounded-control border border-line-strong bg-surface px-4 py-3 text-ink focus:border-highlight";
+const link = "font-semibold text-brand underline underline-offset-2";
 const initial: AuthState = {};
 
 function FieldError({ id, text }: { id: string; text?: string }) {
@@ -41,7 +41,7 @@ export function LoginForm({ next }: { next: string }) {
       <div>
         <div className="flex items-baseline justify-between gap-3">
           <label htmlFor="password" className="font-semibold text-navy-900">Senha</label>
-          <Link href="/esqueci-senha" className="text-sm font-semibold text-sky-600 underline underline-offset-2">
+          <Link href="/esqueci-senha" className="text-sm font-semibold text-brand underline underline-offset-2">
             Esqueci minha senha
           </Link>
         </div>
@@ -81,7 +81,7 @@ export function SignupForm() {
 
   if (state.message) {
     return (
-      <div role="status" className="rounded-card bg-sky-100 p-6 text-navy-900">
+      <div role="status" className="rounded-card bg-tint p-6 text-navy-900">
         <p className="font-display text-3xl font-bold">Quase lá.</p>
         <p className="mt-1">{state.message}</p>
         <Link href="/entrar" className={`mt-4 inline-block ${link}`}>
@@ -139,7 +139,7 @@ export function SignupForm() {
       </div>
       <div>
         <label className="flex items-start gap-3">
-          <input type="checkbox" name="consent" className="mt-1.5 size-5 accent-[var(--accent)]" />
+          <input type="checkbox" name="consent" className="mt-1.5 size-5 accent-[var(--primary)]" />
           <span>
             Concordo com a{" "}
             <Link href="/privacidade" className={link}>
@@ -179,7 +179,7 @@ export function ResetRequestForm({ linkError }: { linkError?: boolean }) {
 
   if (state.message) {
     return (
-      <div role="status" className="rounded-card bg-sky-100 p-6 text-navy-900">
+      <div role="status" className="rounded-card bg-tint p-6 text-navy-900">
         <p className="font-display text-3xl font-bold">Confira seu e-mail.</p>
         <p className="mt-1">{state.message}</p>
         <Link href="/entrar" className={`mt-4 inline-block ${link}`}>

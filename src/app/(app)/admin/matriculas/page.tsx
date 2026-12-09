@@ -41,7 +41,7 @@ export default async function MatriculasPage() {
         O aluno só vê um curso depois que o acesso é liberado. Cancelar tira o acesso, mas guarda o progresso dele.
       </p>
 
-      <div className="mt-8 rounded-card border border-line bg-sky-50 p-5">
+      <div className="mt-8 rounded-card border border-line bg-soft p-5">
         <h2 className="text-2xl font-bold text-navy-900">Liberar um curso para um aluno</h2>
         <ActionForm action={enrollStudent} submitLabel="Liberar acesso" pendingLabel="Liberando..." className="mt-4 grid gap-4 space-y-0 sm:grid-cols-3">
           <Field label="Aluno">

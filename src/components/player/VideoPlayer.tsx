@@ -5,7 +5,7 @@
 export function VideoPlayer({ src, title }: { src: string | null; title: string }) {
   if (!src) {
     return (
-      <div className="grid aspect-video w-full place-items-center rounded-card bg-navy-950 p-6 text-center text-sky-200">
+      <div className="grid aspect-video w-full place-items-center rounded-card bg-navy-950 p-6 text-center text-highlight-soft">
         <div>
           <p className="font-display text-3xl font-bold text-white">Vídeo ainda não disponível</p>
           <p className="mt-2 max-w-sm text-sm">

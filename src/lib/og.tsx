@@ -14,8 +14,8 @@ export const ogSize = { width: 1200, height: 630 };
 async function loadAssets() {
   "use cache";
   const [extraBold, medium, brain] = await Promise.all([
-    readFile(join(process.cwd(), "src/assets/og/BarlowCondensed-ExtraBold.ttf")),
-    readFile(join(process.cwd(), "src/assets/og/BarlowCondensed-Medium.ttf")),
+    readFile(join(process.cwd(), "src/assets/og/SchibstedGrotesk-ExtraBold.woff")),
+    readFile(join(process.cwd(), "src/assets/og/HankenGrotesk-Medium.woff")),
     readFile(join(process.cwd(), "public/marca/cerebro-2x.png")),
   ]);
   return {
@@ -27,7 +27,7 @@ async function loadAssets() {
 
 /**
  * Prévia de compartilhamento gerada no build (next/og), no visual do site:
- * azul-marinho com grid, cérebro da logo, título em Barlow Condensed e os números reais.
+ * azul-marinho com grid, cérebro da logo, título em Schibsted Grotesk e os números reais.
  */
 export async function renderOg({ eyebrow, title }: { eyebrow: string; title: string }) {
   const assets = await loadAssets();
@@ -50,30 +50,30 @@ export async function renderOg({ eyebrow, title }: { eyebrow: string; title: str
           flexDirection: "column",
           justifyContent: "space-between",
           padding: "64px 72px",
-          backgroundColor: "#0a1a3f",
+          backgroundColor: "#0b2545",
           backgroundImage:
-            "radial-gradient(ellipse 60% 80% at 90% 0%, rgba(47,123,255,0.45), transparent 70%), linear-gradient(to right, rgba(255,255,255,0.05) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.05) 1px, transparent 1px)",
-          backgroundSize: "100% 100%, 56px 56px, 56px 56px",
+            "linear-gradient(to right, rgba(255,255,255,0.04) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.04) 1px, transparent 1px)",
+          backgroundSize: "56px 56px, 56px 56px",
           color: "#ffffff",
-          fontFamily: "Barlow Condensed",
+          fontFamily: "Schibsted Grotesk",
         }}
       >
         <div style={{ display: "flex", alignItems: "center", gap: 20 }}>
           {/* eslint-disable-next-line @next/next/no-img-element -- ImageResponse só aceita <img> */}
           <img src={logo} width={58} height={73} alt="" />
           <div style={{ display: "flex", flexDirection: "column" }}>
-            <span style={{ fontSize: 40, fontWeight: 800, letterSpacing: 2, lineHeight: 1 }}>SAPIENS</span>
-            <span style={{ fontSize: 18, fontWeight: 500, letterSpacing: 5, color: "#8cc0ff", marginTop: 4 }}>
+            <span style={{ fontSize: 34, fontWeight: 800, letterSpacing: 1, lineHeight: 1 }}>SAPIENS</span>
+            <span style={{ fontSize: 16, fontWeight: 500, letterSpacing: 4, color: "#8db2f5", marginTop: 6, fontFamily: "Hanken Grotesk" }}>
               CURSO DE BIOMÉDICAS
             </span>
           </div>
         </div>
 
         <div style={{ display: "flex", flexDirection: "column" }}>
-          <span style={{ fontSize: 26, fontWeight: 500, letterSpacing: 4, color: "#8cc0ff", textTransform: "uppercase" }}>
+          <span style={{ fontSize: 22, fontWeight: 500, letterSpacing: 3, color: "#8db2f5", textTransform: "uppercase", fontFamily: "Hanken Grotesk" }}>
             {eyebrow}
           </span>
-          <span style={{ fontSize: title.length > 48 ? 76 : 96, fontWeight: 800, lineHeight: 0.95, marginTop: 14, maxWidth: 1000 }}>
+          <span style={{ fontSize: title.length > 48 ? 60 : 76, fontWeight: 800, lineHeight: 1.04, letterSpacing: -2, marginTop: 14, maxWidth: 1000 }}>
             {title}
           </span>
         </div>
@@ -82,12 +82,12 @@ export async function renderOg({ eyebrow, title }: { eyebrow: string; title: str
           <div style={{ display: "flex", gap: 48 }}>
             {stats.map(([n, label]) => (
               <div key={label} style={{ display: "flex", flexDirection: "column" }}>
-                <span style={{ fontSize: 64, fontWeight: 800, lineHeight: 1 }}>{n}</span>
-                <span style={{ fontSize: 22, fontWeight: 500, color: "#aebfdf" }}>{label}</span>
+                <span style={{ fontSize: 56, fontWeight: 800, lineHeight: 1, letterSpacing: -1.5 }}>{n}</span>
+                <span style={{ fontSize: 20, fontWeight: 500, color: "#a9b8cc", fontFamily: "Hanken Grotesk" }}>{label}</span>
               </div>
             ))}
           </div>
-          <span style={{ fontSize: 22, fontWeight: 500, color: "#aebfdf" }}>
+          <span style={{ fontSize: 20, fontWeight: 500, color: "#a9b8cc", fontFamily: "Hanken Grotesk" }}>
             {site.address.reference} · Campos dos Goytacazes
           </span>
         </div>
@@ -96,8 +96,8 @@ export async function renderOg({ eyebrow, title }: { eyebrow: string; title: str
     {
       ...ogSize,
       fonts: [
-        { name: "Barlow Condensed", data: extraBold, weight: 800, style: "normal" },
-        { name: "Barlow Condensed", data: medium, weight: 500, style: "normal" },
+        { name: "Schibsted Grotesk", data: extraBold, weight: 800, style: "normal" },
+        { name: "Hanken Grotesk", data: medium, weight: 500, style: "normal" },
       ],
     },
   );

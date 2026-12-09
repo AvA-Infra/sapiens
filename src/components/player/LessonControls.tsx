@@ -24,7 +24,7 @@ export function CompleteButton({ lessonId, completed, path }: { lessonId: string
         }
         className={cn(
           "inline-flex min-h-12 items-center gap-2 rounded-full px-6 font-semibold transition-colors disabled:opacity-60",
-          completed ? "bg-sky-100 text-navy-900 hover:bg-sky-50" : "bg-navy-900 text-paper hover:bg-navy-700",
+          completed ? "bg-tint text-navy-900 hover:bg-soft" : "bg-navy-900 text-paper hover:bg-navy-700",
         )}
       >
         <Check className="size-5" aria-hidden />
@@ -63,7 +63,7 @@ export function CommentForm({ lessonId, path }: { lessonId: string; path: string
         rows={3}
         required
         maxLength={2000}
-        className="block w-full rounded-control border border-line-strong bg-surface px-4 py-3 text-ink focus:border-sky-500"
+        className="block w-full rounded-control border border-line-strong bg-surface px-4 py-3 text-ink focus:border-highlight"
         placeholder="Escreva sua dúvida sobre esta aula"
       />
       {state.error && (

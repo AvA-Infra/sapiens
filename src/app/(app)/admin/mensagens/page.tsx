@@ -29,7 +29,7 @@ export default async function MensagensPage() {
               </span>
             </p>
             <p className="text-sm">
-              <a href={`mailto:${m.email}`} className="font-semibold text-sky-600 underline underline-offset-2">{m.email}</a>
+              <a href={`mailto:${m.email}`} className="font-semibold text-brand underline underline-offset-2">{m.email}</a>
               {m.phone && <span className="text-ink-soft"> · {m.phone}</span>}
             </p>
             <p className="mt-3 whitespace-pre-wrap">{m.message}</p>

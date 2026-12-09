@@ -12,7 +12,7 @@ type Tone = "light" | "soft" | "deep";
 
 const tones: Record<Tone, string> = {
   light: "bg-paper text-ink",
-  soft: "bg-sky-50 text-ink",
+  soft: "bg-soft text-ink",
   deep: "tone-deep bg-deep-grid",
 };
 
@@ -46,14 +46,9 @@ export function Section({
   );
 }
 
-/** Rótulo técnico acima do título: mono, caixa alta, com um ponto azul. */
+/** Rótulo pequeno acima do título. Usado em poucas seções (não em todas), como texto simples. */
 export function Eyebrow({ children, className }: { children: ReactNode; className?: string }) {
-  return (
-    <p className={cn("mb-5 inline-flex items-center gap-2.5 text-eyebrow text-sky-600", className)}>
-      <span aria-hidden className="size-1.5 rounded-full bg-sky-500 shadow-[0_0_0_4px_var(--sky-100)]" />
-      {children}
-    </p>
-  );
+  return <p className={cn("mb-4 text-eyebrow text-brand", className)}>{children}</p>;
 }
 
 /** Título de seção no tamanho padrão do site. */
@@ -70,7 +65,7 @@ export function ArrowLink({ href, children, className }: { href: string; childre
   return (
     <Link
       href={href}
-      className={cn("group inline-flex min-h-11 items-center gap-2 font-semibold text-sky-600 hover:text-navy-900", className)}
+      className={cn("group inline-flex min-h-11 items-center gap-2 font-semibold text-brand hover:text-navy-900", className)}
     >
       <span className="link-underline">{children}</span>
       <ArrowRight className="nudge size-4" aria-hidden />
@@ -120,7 +115,7 @@ export function Breadcrumb({ items }: { items: Crumb[] }) {
       <nav aria-label="Trilha de navegação" className="text-sm">
         <ol className="flex flex-wrap items-center gap-1.5 text-ink-soft">
           <li>
-            <Link href="/" className="hover:text-sky-600">
+            <Link href="/" className="hover:text-brand">
               Início
             </Link>
           </li>
@@ -134,7 +129,7 @@ export function Breadcrumb({ items }: { items: Crumb[] }) {
                     {c.label}
                   </span>
                 ) : (
-                  <Link href={c.href} className="hover:text-sky-600">
+                  <Link href={c.href} className="hover:text-brand">
                     {c.label}
                   </Link>
                 )}
@@ -149,7 +144,7 @@ export function Breadcrumb({ items }: { items: Crumb[] }) {
 
 /**
  * Cabeçalho padrão das páginas internas: trilha, rótulo, título grande e frase de apoio,
- * sobre o mesmo grid fino e glow azul do hero. Todas as páginas usam este componente.
+ * sobre o mesmo grid fino do hero. Todas as páginas usam este componente.
  */
 export function PageHeader({
   eyebrow,
@@ -169,7 +164,6 @@ export function PageHeader({
   return (
     <header className="relative isolate overflow-hidden border-b border-line bg-paper">
       <div aria-hidden className="bg-grid absolute inset-0 -z-10" />
-      <div aria-hidden className="glow absolute -top-40 right-[-10%] -z-10 h-[28rem] w-[40rem] opacity-70" />
       <div className="container-site pb-14 pt-8 sm:pb-20 sm:pt-10">
         {crumbs && <Breadcrumb items={crumbs} />}
         <div className={crumbs ? "mt-10 sm:mt-14" : "mt-6"}>
@@ -196,8 +190,8 @@ export function PageHeader({
 /** Aviso visível de conteúdo que a escola ainda precisa fornecer. */
 export function Pending({ children, className }: { children: ReactNode; className?: string }) {
   return (
-    <p className={cn("min-w-0 rounded-card border border-dashed border-sky-500/50 bg-sky-50 p-5 text-ink-soft [overflow-wrap:anywhere]", className)}>
-      <span className="mr-2 font-mono text-sm text-sky-600">[PREENCHER]</span>
+    <p className={cn("min-w-0 rounded-card border border-dashed border-highlight/50 bg-soft p-5 text-ink-soft [overflow-wrap:anywhere]", className)}>
+      <span className="mr-2 font-mono text-sm text-brand">[PREENCHER]</span>
       {children}
     </p>
   );
