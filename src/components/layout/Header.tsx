@@ -1,311 +1,314 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
-import { Suspense, useEffect, useLayoutEffect, useRef, useState } from "react";
-import {
-  BookOpen,
-  Building2,
-  House,
-  Layers,
-  MessageCircle,
-  Newspaper,
-  Trophy,
-  Users,
-  type LucideIcon,
-} from "lucide-react";
+import { usePathname, useRouter } from "next/navigation";
+import { useEffect, useId, useRef, useState, type CSSProperties } from "react";
+import { ArrowUpRight, ChevronDown, LogIn, Menu, MessageCircle, UserRound, X } from "lucide-react";
 import { Logo } from "@/components/brand/Logo";
-import { AccountLink } from "@/components/demo/AccountLink";
-import { ThemeToggle } from "@/components/theme/ThemeToggle";
 import { Button } from "@/components/ui/Button";
-import { nav } from "@/config/nav";
+import { courses, getCourse, type CourseId } from "@/config/courses";
 import { whatsappLink } from "@/config/site";
 import { cn } from "@/lib/cn";
+import { chooseCourse, courseFromPath, useChosenCourse } from "@/lib/school/choice";
+import { currentEnrollment, useSchool } from "@/lib/school/store";
+import { firstName } from "@/lib/demo/store";
 
-/** Cada página é uma "ferramenta" da barra, como no editor de fotos do celular. */
-const icons: Record<string, LucideIcon> = {
-  "/": House,
-  "/sobre": Users,
-  "/cursos": BookOpen,
-  "/planos": Layers,
-  "/estrutura": Building2,
-  "/quem-cursa-aprova": Trophy,
-  "/blog": Newspaper,
-  "/contato": MessageCircle,
-};
+/** Links fixos do menu (os cursos ficam no seletor). */
+const links = [
+  { href: "/quem-cursa-aprova", label: "Aprovados" },
+  { href: "/blog", label: "Blog" },
+  { href: "/sobre", label: "Sobre" },
+  { href: "/contato", label: "Contato" },
+];
 
-const isActive = (pathname: string, href: string) =>
-  href === "/" ? pathname === "/" : pathname !== "" && pathname.startsWith(href);
+const isActive = (pathname: string, href: string) => pathname === href || pathname.startsWith(`${href}/`);
 
-/** Distância de rolagem a partir da qual a navbar encolhe. */
-const SHRINK_AT = 80;
-
-function useCompact() {
-  const [compact, setCompact] = useState(false);
+function useScrolled(at = 8) {
+  const [scrolled, setScrolled] = useState(false);
   useEffect(() => {
-    const onScroll = () => setCompact(window.scrollY > SHRINK_AT);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-  return compact;
+    const on = () => setScrolled(window.scrollY > at);
+    on();
+    window.addEventListener("scroll", on, { passive: true });
+    return () => window.removeEventListener("scroll", on);
+  }, [at]);
+  return scrolled;
+}
+
+/** Bolinha com a cor do curso (data-course define a cor). */
+function Dot({ id, className }: { id: CourseId; className?: string }) {
+  return <span data-course={id} aria-hidden className={cn("inline-block size-2.5 shrink-0 rounded-full bg-primary", className)} />;
 }
 
 /**
- * A barra de ferramentas (usada no topo, no desktop, e no dock de baixo, no celular).
- *
- * - Item ativo: "levanta" 4px e fica sobre o indicador azul, que desliza entre os itens com uma curva de mola
- *   (CSS `linear()`, sem biblioteca). A posição do indicador é medida no navegador (offsetLeft/offsetWidth do link)
- *   e acompanha o tamanho dos itens enquanto a barra encolhe (ResizeObserver).
- * - Encolhida (só no topo): os rótulos recolhem e ficam só os ícones, com dica (tooltip) no hover e no foco.
- *   O rótulo continua no HTML, só recortado, então o nome acessível do link não muda; a dica é visual (aria-hidden)
- *   e some com Esc (WCAG 1.4.13).
- * - Com "reduzir movimento" as transições viram troca de estado (regra global em globals.css).
+ * Seletor de curso, sempre visível no menu. Mostra o curso escolhido com a cor dele;
+ * ao escolher outro, guarda a escolha e abre a página do curso.
  */
-function Toolbar({ pathname, variant, compact = false }: { pathname: string; variant: "top" | "dock"; compact?: boolean }) {
-  const listRef = useRef<HTMLUListElement>(null);
-  const indicatorRef = useRef<HTMLSpanElement>(null);
-  const [tipsOff, setTipsOff] = useState(false);
-  const active = nav.find((i) => isActive(pathname, i.href))?.href ?? null;
-  const activeRef = useRef(active);
-  const dock = variant === "dock";
-
-  // "instant" = sem transição: primeira medida e ajustes de tamanho (fonte carregando, barra encolhendo).
-  const place = (instant: boolean) => {
-    const ind = indicatorRef.current;
-    const el = activeRef.current
-      ? listRef.current?.querySelector<HTMLElement>(`[data-href="${activeRef.current}"]`)
-      : null;
-    if (!ind) return;
-    if (!el) {
-      ind.style.opacity = "0";
-      return;
-    }
-    ind.style.transition = instant || ind.style.opacity !== "1" ? "none" : "";
-    ind.style.width = `${el.offsetWidth}px`;
-    ind.style.height = `${el.offsetHeight}px`;
-    ind.style.transform = `translate(${el.offsetLeft}px, ${el.offsetTop}px)`;
-    ind.style.opacity = "1";
-  };
-  const placeRef = useRef(place);
-
-  useLayoutEffect(() => {
-    activeRef.current = active;
-    placeRef.current = place;
-    place(false);
-  });
+function CourseSelect({ current }: { current: CourseId | null }) {
+  const [open, setOpen] = useState(false);
+  const ref = useRef<HTMLDivElement>(null);
+  const listId = useId();
+  const router = useRouter();
+  const course = getCourse(current);
 
   useEffect(() => {
-    const list = listRef.current;
-    if (!list) return;
-    const ro = new ResizeObserver(() => placeRef.current(true));
-    list.querySelectorAll("a").forEach((a) => ro.observe(a));
-    document.fonts?.ready.then(() => placeRef.current(true));
-    return () => ro.disconnect();
-  }, []);
-
-  // No dock (rolagem lateral), mantém a ferramenta ativa visível.
-  useEffect(() => {
-    if (!dock) return;
-    const list = listRef.current;
-    const el = active ? list?.querySelector<HTMLElement>(`[data-href="${active}"]`) : null;
-    if (!list || !el) return;
-    list.scrollTo({ left: el.offsetLeft - (list.clientWidth - el.offsetWidth) / 2 });
-  }, [dock, active]);
-
-  // Esc esconde as dicas até o ponteiro ou o foco se mover de novo.
-  useEffect(() => {
-    if (!compact) return;
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setTipsOff(true);
+    if (!open) return;
+    const onDown = (e: PointerEvent) => !ref.current?.contains(e.target as Node) && setOpen(false);
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    document.addEventListener("pointerdown", onDown);
     document.addEventListener("keydown", onKey);
-    return () => document.removeEventListener("keydown", onKey);
-  }, [compact]);
-
-  const showTips = compact && !tipsOff;
+    return () => {
+      document.removeEventListener("pointerdown", onDown);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [open]);
 
   return (
-    <ul
-      ref={listRef}
-      onPointerMove={tipsOff ? () => setTipsOff(false) : undefined}
-      onFocus={tipsOff ? () => setTipsOff(false) : undefined}
-      className={cn(
-        "relative flex items-center",
-        dock
-          ? "h-[4.5rem] gap-1 overflow-x-auto overscroll-x-contain pl-3 pr-10 [scrollbar-width:none] md:justify-center md:px-3 [&::-webkit-scrollbar]:hidden"
-          : "gap-0.5",
-      )}
-    >
-      <span
-        ref={indicatorRef}
-        aria-hidden
-        className="absolute left-0 top-0 rounded-full bg-primary opacity-0 shadow-[0_6px_14px_-8px_rgb(var(--shadow-rgb)/0.7)] [translate:0_-4px] transition-[transform,width,height] duration-500 ease-[var(--ease-spring)]"
-      />
-      {nav.map((item) => {
-        const Icon = icons[item.href];
-        const on = item.href === active;
-        return (
-          <li key={item.href} className="shrink-0">
-            <Link
-              href={item.href}
-              data-href={item.href}
-              aria-current={on ? "page" : undefined}
-              className={cn(
-                "group/tool relative z-10 flex flex-col items-center justify-center rounded-full font-semibold",
-                "transition-[transform,color,height,padding] duration-500 ease-[var(--ease-spring)]",
-                "focus-visible:outline-offset-2",
-                on ? "-translate-y-1 text-on-primary" : "text-ink-soft hover:-translate-y-0.5 hover:text-navy-900",
-                dock ? "h-14 min-w-[4.25rem] px-2" : compact ? "h-10 px-2.5" : "h-14 px-3",
-              )}
-            >
-              <Icon
-                className="size-5 shrink-0 transition-transform duration-300 group-hover/tool:scale-105"
-               
-                aria-hidden
-              />
-              <span
-                className={cn(
-                  "grid text-[0.6875rem] leading-none tracking-[0.01em] transition-[grid-template-rows,grid-template-columns,opacity,margin] duration-500 ease-[var(--ease-spring)]",
-                  compact ? "mt-0 grid-cols-[0fr] grid-rows-[0fr] opacity-0" : "mt-1.5 grid-cols-[1fr] grid-rows-[1fr] opacity-100",
-                )}
+    <div ref={ref} className="relative" data-course={current ?? undefined}>
+      <button
+        type="button"
+        aria-expanded={open}
+        aria-controls={listId}
+        onClick={() => setOpen((o) => !o)}
+        className={cn(
+          "btn-press flex h-10 items-center gap-2.5 rounded-full border px-4 text-[0.95rem] font-semibold",
+          course ? "border-primary/40 bg-primary/10 text-navy-900 hover:border-primary" : "border-line-strong text-navy-900 hover:border-primary",
+        )}
+      >
+        {course ? <Dot id={course.id} /> : null}
+        <span>{course ? course.name : "Escolha o curso"}</span>
+        <ChevronDown className={cn("size-4 transition-transform duration-300", open && "rotate-180")} aria-hidden />
+      </button>
+      <div
+        id={listId}
+        hidden={!open}
+        className="absolute left-1/2 top-[calc(100%+0.75rem)] w-[22rem] -translate-x-1/2 rounded-2xl border border-line bg-surface p-2 shadow-pop"
+      >
+        <ul>
+          {courses.map((c) => (
+            <li key={c.id} data-course={c.id}>
+              <Link
+                href={`/${c.id}`}
+                onClick={() => {
+                  chooseCourse(c.id);
+                  setOpen(false);
+                  router.prefetch(`/${c.id}`);
+                }}
+                aria-current={c.id === current ? "true" : undefined}
+                className="group flex items-start gap-3 rounded-xl px-3 py-3 hover:bg-tint"
               >
-                <span className="min-h-0 min-w-0 overflow-hidden whitespace-nowrap py-px">{item.label}</span>
-              </span>
-              {!dock && (
-                <span
-                  aria-hidden
-                  className={cn(
-                    "pointer-events-none absolute left-1/2 top-[calc(100%+0.625rem)] -translate-x-1/2 whitespace-nowrap rounded-full bg-navy-900 px-2.5 py-1 text-xs font-semibold text-paper opacity-0 shadow-pop",
-                    "translate-y-1 transition-[opacity,translate] duration-200",
-                    showTips && "group-hover/tool:translate-y-0 group-hover/tool:opacity-100 group-focus-visible/tool:translate-y-0 group-focus-visible/tool:opacity-100",
-                  )}
-                >
-                  {item.label}
+                <Dot id={c.id} className="mt-2" />
+                <span className="min-w-0 flex-1">
+                  <span className="flex items-center justify-between font-display text-lg font-bold text-navy-900 group-hover:text-primary">
+                    {c.name}
+                    <ArrowUpRight className="nudge size-4 text-ink-soft" aria-hidden />
+                  </span>
+                  <span className="block text-sm text-ink-soft">{c.promise}</span>
                 </span>
-              )}
-            </Link>
-          </li>
-        );
-      })}
-    </ul>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
   );
 }
 
-function CurrentToolbar(props: { variant: "top" | "dock"; compact?: boolean }) {
-  return <Toolbar pathname={usePathname()} {...props} />;
-}
-
-function NavToolbar(props: { variant: "top" | "dock"; compact?: boolean }) {
+function AccountAction({ compact = false }: { compact?: boolean }) {
+  const { ready, user, data } = useSchool();
+  const active = user ? currentEnrollment(data)?.status === "ativa" : false;
+  if (ready && user) {
+    return (
+      <Button href={active ? "/aluno" : "/matricula"} variant="ghost" size="sm" className="whitespace-nowrap px-4">
+        <UserRound className="size-4 text-primary" aria-hidden />
+        <span className={cn(compact && "max-sm:sr-only")}>{active ? "Área do aluno" : firstName(user.nome)}</span>
+      </Button>
+    );
+  }
   return (
-    <Suspense fallback={<Toolbar pathname="" {...props} />}>
-      <CurrentToolbar {...props} />
-    </Suspense>
+    <Button href="/entrar" variant="ghost" size="sm" className="whitespace-nowrap px-4">
+      <LogIn className="size-4" aria-hidden />
+      <span className={cn(compact && "max-sm:sr-only")}>Entrar</span>
+    </Button>
   );
 }
 
 /**
- * Navegação do site público.
- *
- * Desktop (a partir de 1024px): logo à esquerda, a barra de ferramentas em pílula no centro e
- * Área do aluno + WhatsApp à direita. Depois de 80px de rolagem tudo encolhe com mola: a pílula fica só
- * com ícones, o logo vira só o símbolo e a sombra aumenta. A barra é fixa e o conteúdo tem um espaço
- * reservado de altura constante, então encolher não mexe no layout da página.
- *
- * Celular e tablet: header fino no topo (logo, Área do aluno, WhatsApp), que também encolhe, e a barra de
- * ferramentas fixa embaixo, como num app de edição de foto, respeitando a área segura do iPhone.
- * A altura do dock fica em --dock (globals.css), usada pelo botão flutuante, pelo aviso de cookies e pelo rodapé.
+ * Menu do site público.
+ * Fixo, 56px no celular e 64px no desktop. No topo é transparente; ao rolar ganha fundo com desfoque e um fio.
+ * Desktop: logo, seletor de curso (na cor do curso), links com o ativo destacado, Entrar e "Matricule-se".
+ * Celular: logo, curso escolhido e o botão que abre o menu em tela cheia (animado, fecha com Esc).
  */
 export function Header() {
-  const compact = useCompact();
+  const pathname = usePathname() ?? "";
+  const scrolled = useScrolled();
+  const chosen = useChosenCourse();
+  const current = courseFromPath(pathname) ?? chosen;
+  const [open, setOpen] = useState(false);
+  const sheetRef = useRef<HTMLDivElement>(null);
+  const course = getCourse(current);
+  const enrollHref = current ? `/matricula?curso=${current}` : "/matricula";
+
+  // Fecha o menu ao trocar de página (ajuste de estado durante o render, sem efeito).
+  const [lastPath, setLastPath] = useState(pathname);
+  if (lastPath !== pathname) {
+    setLastPath(pathname);
+    setOpen(false);
+  }
+  // Trava a rolagem do fundo enquanto o menu está aberto.
+  useEffect(() => {
+    if (!open) return;
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    document.addEventListener("keydown", onKey);
+    sheetRef.current?.querySelector<HTMLElement>("a,button")?.focus();
+    return () => {
+      document.body.style.overflow = prev;
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [open]);
 
   return (
-    <>
-      <header className="pointer-events-none fixed inset-x-0 top-0 z-50" style={{ viewTransitionName: "site-header" }}>
-        {/* Desktop */}
-        {/* Ao rolar, uma faixa clara atrás de tudo (logo e botões não ficam soltos sobre o conteúdo). */}
-        <div
-          aria-hidden
-          className={cn(
-            "absolute inset-x-0 top-0 hidden h-[4.5rem] border-b border-line bg-paper/85 backdrop-blur-md transition-opacity duration-300 lg:block",
-            compact ? "opacity-100" : "opacity-0",
-          )}
-        />
-        <div
-          className={cn(
-            "relative mx-auto hidden w-full max-w-[90rem] grid-cols-[1fr_auto_1fr] items-center gap-6 px-8 transition-[height] duration-500 ease-[var(--ease-spring)] lg:grid",
-            compact ? "h-[4.5rem]" : "h-[5.5rem]",
-          )}
-        >
-          <Link href="/" aria-label="SAPIENS Biomédicas, página inicial" className="pointer-events-auto justify-self-start rounded-full">
-            <span className="hidden xl:inline-flex">
-              <Logo size="sm" priority compact={compact} />
-            </span>
-            <span className="inline-flex xl:hidden">
-              <Logo size="sm" compact />
-            </span>
+    <header
+      className="fixed inset-x-0 top-0 z-50"
+      style={{ viewTransitionName: "site-header" }}
+      data-course={current ?? undefined}
+    >
+      <div
+        className={cn(
+          "border-b transition-[background-color,border-color,backdrop-filter] duration-300",
+          scrolled || open ? "border-line bg-paper/80 backdrop-blur-xl" : "border-transparent bg-transparent",
+        )}
+      >
+        <div className="mx-auto flex h-[var(--nav-h)] max-w-[90rem] items-center gap-4 px-4 sm:px-6 lg:px-8">
+          <Link href="/" aria-label="SAPIENS, página inicial" className="shrink-0 rounded-full">
+            <Logo size="sm" priority tag={course ? course.name : "Cursos preparatórios"} className="[&_.logo-word_span:first-child]:text-[1.2rem]" />
           </Link>
 
-          <nav
-            aria-label="Principal"
-            className={cn(
-              "pointer-events-auto rounded-full border border-line bg-paper/85 backdrop-blur-md transition-[padding,box-shadow] duration-500 ease-[var(--ease-spring)]",
-              compact ? "p-1 shadow-pop" : "p-1.5 shadow-card",
-            )}
-          >
-            <NavToolbar variant="top" compact={compact} />
+          <nav aria-label="Principal" className="ml-6 hidden flex-1 items-center gap-1 lg:flex">
+            <CourseSelect current={current} />
+            <ul className="ml-3 flex items-center">
+              {links.map((l) => {
+                const on = isActive(pathname, l.href);
+                return (
+                  <li key={l.href}>
+                    <Link
+                      href={l.href}
+                      aria-current={on ? "page" : undefined}
+                      className={cn(
+                        "relative flex h-10 items-center rounded-full px-3.5 text-[0.95rem] font-semibold transition-colors",
+                        on ? "text-navy-900" : "text-ink-soft hover:text-navy-900",
+                      )}
+                    >
+                      {l.label}
+                      <span
+                        aria-hidden
+                        className={cn(
+                          "absolute inset-x-3.5 -bottom-0.5 h-0.5 origin-left rounded-full bg-primary transition-transform duration-300",
+                          on ? "scale-x-100" : "scale-x-0",
+                        )}
+                      />
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
           </nav>
 
-          <div className="pointer-events-auto flex items-center gap-2 justify-self-end">
-            <span className="hidden xl:block">
-              <ThemeToggle />
-            </span>
-            <AccountLink variant="desktop" />
-            <Button href={whatsappLink()} size="sm" className="whitespace-nowrap">
-              <MessageCircle className="size-4" aria-hidden /> WhatsApp
+          <div className="ml-auto hidden items-center gap-2 lg:flex">
+            <AccountAction />
+            <Button href={enrollHref} size="sm" className="whitespace-nowrap">
+              Matricule-se
             </Button>
           </div>
-        </div>
 
-        {/* Celular e tablet: header fino */}
-        <div
-          className={cn(
-            "pointer-events-auto border-b bg-paper/90 backdrop-blur-md transition-[border-color,box-shadow] duration-300 lg:hidden",
-            compact ? "border-line shadow-card" : "border-transparent",
-          )}
-        >
-          <div
-            className={cn(
-              // Fundo de ponta a ponta; o conteúdo respeita o entalhe do iPhone deitado.
-              "container-site flex items-center justify-between gap-3 pl-[max(1rem,env(safe-area-inset-left))]! pr-[max(1rem,env(safe-area-inset-right))]! sm:pl-[max(1.5rem,env(safe-area-inset-left))]! sm:pr-[max(1.5rem,env(safe-area-inset-right))]! transition-[height] duration-500 ease-[var(--ease-spring)]",
-              compact ? "h-12" : "h-14",
-            )}
-          >
-            <Link href="/" aria-label="SAPIENS Biomédicas, página inicial" className="rounded-full">
-              <Logo size="sm" compact={compact} />
-            </Link>
-            <div className="flex items-center gap-2">
-              <AccountLink variant="mobile" />
-              <Button href={whatsappLink()} size="sm" className="min-h-10! whitespace-nowrap px-4!">
-                <MessageCircle className="size-4" aria-hidden /> WhatsApp
-              </Button>
-            </div>
+          {/* Celular */}
+          <div className="ml-auto flex items-center gap-1.5 lg:hidden">
+            {course ? (
+              <Link
+                href={`/${course.id}`}
+                className="flex h-10 items-center gap-2 rounded-full border border-primary/40 bg-primary/10 px-3 text-sm font-semibold text-navy-900 max-[359px]:hidden"
+              >
+                <Dot id={course.id} /> {course.short}
+              </Link>
+            ) : null}
+            <button
+              type="button"
+              aria-expanded={open}
+              aria-controls="menu-celular"
+              aria-label={open ? "Fechar menu" : "Abrir menu"}
+              onClick={() => setOpen((o) => !o)}
+              className="btn-press grid size-12 place-items-center rounded-full text-navy-900 hover:bg-tint"
+            >
+              {open ? <X className="size-6" aria-hidden /> : <Menu className="size-6" aria-hidden />}
+            </button>
           </div>
         </div>
-      </header>
+      </div>
 
-      {/* Celular e tablet: a barra de ferramentas fixa embaixo */}
-      <nav
-        aria-label="Principal"
-        className="fixed inset-x-0 bottom-0 z-50 border-t border-line bg-paper pb-[env(safe-area-inset-bottom)] pl-[env(safe-area-inset-left)] pr-[env(safe-area-inset-right)] shadow-[0_-8px_24px_-18px_rgb(var(--shadow-rgb)/0.35)] lg:hidden"
-        style={{ viewTransitionName: "site-dock" }}
+      {/* Menu em tela cheia (celular e tablet) */}
+      <div
+        id="menu-celular"
+        ref={sheetRef}
+        data-open={open}
+        hidden={!open}
+        className="menu-sheet fixed inset-x-0 bottom-0 top-[var(--nav-h)] overflow-y-auto bg-paper px-4 pb-10 pt-6 sm:px-6 lg:hidden"
       >
-        <NavToolbar variant="dock" />
-        {/* Indica que a barra rola para o lado. Fica fora da lista (sem mask-image no contêiner de rolagem,
-            que no Safari atrapalha toque e rolagem) e não intercepta toques. */}
-        <span
-          aria-hidden
-          className="pointer-events-none absolute right-0 top-0 h-[4.5rem] w-10 bg-gradient-to-l from-paper to-transparent md:hidden"
-        />
-      </nav>
-    </>
+        <p className="menu-item text-sm font-semibold text-ink-soft" style={{ "--i": 0 } as CSSProperties}>
+          Cursos
+        </p>
+        <ul className="mt-3 grid gap-2">
+          {courses.map((c, i) => (
+            <li key={c.id} data-course={c.id} className="menu-item" style={{ "--i": i + 1 } as CSSProperties}>
+              <Link
+                href={`/${c.id}`}
+                onClick={() => chooseCourse(c.id)}
+                aria-current={c.id === current ? "true" : undefined}
+                className={cn(
+                  "flex items-center gap-4 rounded-2xl px-4 py-4",
+                  c.id === current ? "bg-primary text-on-primary" : "bg-surface text-navy-900",
+                )}
+              >
+                <span className={cn("size-3 rounded-full", c.id === current ? "bg-on-primary" : "bg-primary")} aria-hidden />
+                <span className="flex-1">
+                  <span className="block font-display text-2xl font-bold">{c.name}</span>
+                  <span className={cn("block text-sm", c.id === current ? "text-on-primary/80" : "text-ink-soft")}>{c.promise}</span>
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+        <ul className="mt-8 grid">
+          {[{ href: "/", label: "Início" }, ...links].map((l, i) => {
+            const on = l.href === "/" ? pathname === "/" : isActive(pathname, l.href);
+            return (
+              <li key={l.href} className="menu-item" style={{ "--i": i + 4 } as CSSProperties}>
+                <Link
+                  href={l.href}
+                  aria-current={on ? "page" : undefined}
+                  className={cn(
+                    "flex min-h-14 items-center justify-between border-b border-line font-display text-3xl font-bold",
+                    on ? "text-primary" : "text-navy-900",
+                  )}
+                >
+                  {l.label}
+                </Link>
+              </li>
+            );
+          })}
+        </ul>
+        <div className="menu-item mt-8 grid gap-3 sm:grid-cols-2" style={{ "--i": 10 } as CSSProperties}>
+          <Button href={enrollHref} size="lg">
+            Quero me matricular
+          </Button>
+          <Button href="/entrar" variant="secondary" size="lg">
+            <LogIn className="size-5" aria-hidden /> Já sou aluno
+          </Button>
+          <Button href={whatsappLink(course?.whatsapp)} variant="ghost" size="lg" className="sm:col-span-2">
+            <MessageCircle className="size-5" aria-hidden /> Falar no WhatsApp
+          </Button>
+        </div>
+      </div>
+    </header>
   );
 }

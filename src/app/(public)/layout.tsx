@@ -13,7 +13,7 @@ import { WhatsAppFab } from "@/components/WhatsAppFab";
  */
 export default function PublicLayout({ children }: LayoutProps<"/">) {
   return (
-    <div className="flex min-h-dvh flex-1 flex-col bg-paper pb-[var(--dock)]">
+    <div className="flex min-h-dvh flex-1 flex-col">
       <a
         href="#conteudo"
         className="sr-only z-[80] rounded-control bg-primary px-4 py-2.5 font-semibold text-on-primary shadow-pop focus:not-sr-only focus:fixed focus:left-3 focus:top-3"
@@ -21,7 +21,7 @@ export default function PublicLayout({ children }: LayoutProps<"/">) {
         Pular para o conteúdo
       </a>
       <Header />
-      <main id="conteudo" tabIndex={-1} className="flex-1 pt-14 outline-none lg:pt-[5.5rem]">
+      <main id="conteudo" tabIndex={-1} className="flex-1 pt-[var(--nav-h)] outline-none">
         {children}
       </main>
       <Footer />

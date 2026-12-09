@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Hanken_Grotesk, Schibsted_Grotesk } from "next/font/google";
+import { Manrope, Syne } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { JsonLd } from "@/components/JsonLd";
 import { SiteEffects } from "@/components/motion/SiteEffects";
@@ -7,19 +7,19 @@ import { themeScript } from "@/components/theme/theme";
 import { site } from "@/config/site";
 import "./globals.css";
 
-// Títulos em Schibsted Grotesk: grotesca de jornal, firme e institucional. Só os pesos usados.
-const display = Schibsted_Grotesk({
+// Títulos em Syne: display larga e marcante (nada de Inter/Roboto). Só os pesos usados.
+const display = Syne({
   variable: "--font-display-face",
   subsets: ["latin"],
   weight: ["600", "700", "800"],
   display: "swap",
 });
 
-// Texto de leitura (e rótulos/números, com algarismos tabulares) em Hanken Grotesk.
-const body = Hanken_Grotesk({
+// Texto de leitura (e números, com algarismos tabulares) em Manrope.
+const body = Manrope({
   variable: "--font-body",
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
+  weight: ["400", "500", "600", "700"],
   display: "swap",
 });
 
@@ -54,7 +54,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#ffffff",
+  themeColor: "#0a1a1f",
   // Sem viewportFit "cover" de propósito: com ele o Safari do iPhone estende a página por trás da própria
   // barra inferior (flutuante nas versões novas do iOS) e o dock de navegação fica embaixo dela, onde o
   // Safari captura os toques. Sem "cover", o Safari mantém a página acima das barras dele. Os paddings com
@@ -66,7 +66,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     // suppressHydrationWarning: o script do <head> adiciona classes ("dark", "js", "lite") antes da hidratação.
     <html
       lang="pt-BR"
-      className={`${display.variable} ${body.variable}`}
+      className={`${display.variable} ${body.variable} dark`}
       suppressHydrationWarning
     >
       <head>

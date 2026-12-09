@@ -5,24 +5,28 @@ import { cn } from "@/lib/cn";
 type Variant = "primary" | "secondary" | "ghost" | "accent" | "navy" | "whatsapp";
 type Size = "default" | "sm" | "lg";
 
-// Alvo de toque mínimo de 44 px; leve "afundar" ao pressionar. Botões são sempre pílula (999px).
+// Altura mínima de 48 px em todos os tamanhos; "afunda" ao pressionar; foco com anel na cor do curso.
+// Botões são sempre pílula (999px).
 const base =
-  "relative inline-flex select-none items-center justify-center gap-2 rounded-full font-semibold " +
+  "relative inline-flex select-none items-center justify-center gap-2 rounded-full font-semibold tracking-[-0.005em] " +
   "transition-[background-color,color,box-shadow,transform,border-color] duration-200 ease-out " +
-  "active:scale-[0.97] disabled:pointer-events-none disabled:opacity-50";
+  "active:scale-[0.965] focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-primary " +
+  "disabled:pointer-events-none disabled:opacity-50";
 
 const sizes: Record<Size, string> = {
-  sm: "min-h-11 px-4 text-[0.95rem]",
+  sm: "min-h-12 px-5 text-[0.95rem]",
   default: "min-h-12 px-6 text-base",
-  lg: "min-h-14 px-7 text-[1.05rem]",
+  lg: "min-h-14 px-8 text-[1.05rem]",
 };
 
 const variants: Record<Variant, string> = {
   // Ação principal: azul primário chapado, sem brilho.
-  primary: "bg-primary text-on-primary hover:bg-primary-hover",
-  // Contorno: funciona sobre branco e sobre azul-marinho (.tone-deep).
-  secondary: "border border-line-strong bg-surface text-navy-900 hover:border-navy-900 hover:text-navy-900",
-  ghost: "text-navy-900 hover:bg-tint",
+  // Ação principal: cor do curso chapada, texto escuro (contraste AA).
+  primary: "bg-primary text-on-primary hover:bg-primary-hover active:bg-primary",
+  // Secundário: contorno claro sobre o fundo escuro.
+  secondary: "border border-line-strong bg-transparent text-navy-900 hover:border-primary hover:text-primary active:bg-tint",
+  // Fantasma: só texto, ganha fundo suave no hover.
+  ghost: "text-navy-900 hover:bg-tint active:bg-line",
   // Azul-marinho cheio (inverte no tema escuro).
   navy: "bg-navy-900 text-paper hover:bg-navy-700",
   // Destaque suave (fundo azul bem claro, texto azul): ações secundárias dentro de cartões.

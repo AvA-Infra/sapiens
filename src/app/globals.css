@@ -22,97 +22,101 @@
     destaque #3E9BE0 / branco 3,0: NÃO usar como texto em fundo claro (só ícone, barra, sublinhado,
     número grande). Sobre o marinho ele passa (5,1).
 */
-:root {
-  /* Marinho da marca: títulos e faixas escuras */
-  --navy-950: #061528;
-  --navy-900: #0b2545; /* títulos e texto forte */
-  --navy-800: #123158;
-  --navy-700: #1a3f6e; /* hover de botão marinho */
+:root,
+.dark {
+  /* Base escura profunda: azul-petróleo, nunca preto puro. Os nomes dos tokens continuam os mesmos
+     (navy-900 = texto forte, paper = fundo...) para que todas as páginas antigas herdem a paleta nova. */
+  --navy-950: #051115;
+  --navy-900: #f2f7f6; /* títulos e texto forte */
+  --navy-800: #dde8e6;
+  --navy-700: #bfd0cd;
 
-  /* Azul primário: a ação (botões, links, item ativo) */
-  --primary: #1f4fbf;
-  --primary-hover: #183e99;
-  --on-primary: #ffffff;
+  /* Ação: a cor do curso. Fora de uma página de curso, o verde-ciano da marca (o neon do cérebro). */
+  --primary: #4fd8c4;
+  --primary-hover: #7ce5d5;
+  --on-primary: #03201b;
 
-  --brand: #1f4fbf; /* azul como TEXTO (links, rótulos): mesma cor do primário no claro */
-  --highlight: #3e9be0; /* destaque claro: ícones, barras, sublinhados, números grandes */
-  --highlight-soft: #bfddf5;
-  --tint: #eaf0fb; /* fundo suave de chips e ícones */
-  --soft: #f5f7fa; /* superfície alternada (faixas de seção) */
+  --brand: #7fe3d3; /* cor como TEXTO (links): 10+ sobre o fundo */
+  --highlight: #4fd8c4;
+  --highlight-soft: #14423d;
+  --tint: rgb(255 255 255 / 0.06);
+  --soft: #0d2127; /* superfície alternada */
 
-  --paper: #ffffff;
-  --ink: #0f1b2d; /* texto de leitura */
-  --ink-soft: #5a6a7e; /* texto secundário */
-  --line: #e4e9f0; /* bordas de cartão */
-  --line-strong: #c3ccd8; /* bordas de campo de formulário */
+  --paper: #0a1a1f; /* fundo */
+  --ink: #e3ecea; /* texto de leitura: 14,8 sobre o fundo */
+  --ink-soft: #a3b6b5; /* secundário: 8,4 sobre o fundo */
+  --line: rgb(220 240 236 / 0.09);
+  --line-strong: rgb(220 240 236 / 0.18);
 
-  --surface: #ffffff; /* cartões */
-  --deep: #0b2545; /* faixas marinho (números, CTA final, rodapé) */
-  --deep-2: #123158;
-  --on-deep: #f2f6fb;
-  --on-deep-soft: #a9b8cc;
+  --surface: #10262c; /* cartões: um degrau acima do fundo */
+  --surface-2: #163139;
+  --deep: #06141a;
+  --deep-2: #0b1e24;
+  --on-deep: #eef4f3;
+  --on-deep-soft: #a3b6b5;
 
-  --whatsapp: #0e7a3f; /* verde do WhatsApp escurecido: texto branco com contraste AA (5,4) */
+  --whatsapp: #0e7a3f; /* texto branco com contraste AA (5,4) */
 
-  /* Profundidade: sombras secas e curtas, tingidas de marinho (nunca neon) */
-  --shadow-rgb: 11 37 69;
-  --elev-card: 0 1px 2px rgb(var(--shadow-rgb) / 0.05), 0 2px 8px -2px rgb(var(--shadow-rgb) / 0.06);
-  --elev-pop: 0 1px 3px rgb(var(--shadow-rgb) / 0.06), 0 12px 28px -12px rgb(var(--shadow-rgb) / 0.18);
+  --shadow-rgb: 1 8 10;
+  --elev-card: none;
+  --elev-pop: 0 24px 48px -20px rgb(var(--shadow-rgb) / 0.85);
   --elev-glow: var(--elev-pop);
-  --grid-line: rgb(11 37 69 / 0.045);
+  --grid-line: rgb(200 235 230 / 0.05);
 
   --background: var(--paper);
   --foreground: var(--ink);
-  --ring: var(--primary);
-  color-scheme: light;
+  --ring: #4fd8c4;
+  color-scheme: dark;
 
-  /* Altura do dock de navegação (celular/tablet), com a área segura do iPhone. Zero no desktop.
-     Usada para nada ficar embaixo dele: botão do WhatsApp, aviso de cookies, fim do rodapé. */
-  --dock: calc(4.5rem + 1px + env(safe-area-inset-bottom));
+  /* Menu: 56px no celular, 64px no desktop. Sem dock embaixo. */
+  --nav-h: 3.5rem;
+  --dock: 0px;
 }
 @media (width >= 64rem) {
   :root {
-    --dock: 0px;
+    --nav-h: 4rem;
   }
 }
-/* Página de curso no celular: barra fixa de compra acima do dock (BuyBar). */
+/* Página de curso no celular: barra fixa de compra (BuyBar). */
 @media (width < 64rem) {
   .has-buybar {
     --buybar: 4.75rem;
   }
 }
 
-.dark {
-  --navy-950: #040c18;
-  --navy-900: #f4f7fb;
-  --navy-800: #e2e9f3;
-  --navy-700: #c8d4e4;
-
-  --primary: #2f62d6; /* branco sobre ele: 5,5 */
-  --primary-hover: #3a6ee0;
-  --on-primary: #ffffff;
-
-  --brand: #8db2f5; /* 8,5 sobre o fundo */
-  --highlight: #5bb0ee;
-  --highlight-soft: #1d4569;
-  --tint: #132845;
-  --soft: #0d1a2d;
-
-  --paper: #0a1626;
-  --ink: #e6ecf4;
-  --ink-soft: #9aabc0; /* 7,7 sobre o fundo */
-  --line: #1c2f49;
-  --line-strong: #2c4466;
-
-  --surface: #0f1e33;
-  --deep: #0b2545;
-  --deep-2: #123158;
-
-  --shadow-rgb: 0 4 12;
-  --elev-card: 0 1px 2px rgb(var(--shadow-rgb) / 0.4), 0 2px 8px -2px rgb(var(--shadow-rgb) / 0.5);
-  --elev-pop: 0 1px 3px rgb(var(--shadow-rgb) / 0.5), 0 16px 32px -14px rgb(var(--shadow-rgb) / 0.8);
-  --grid-line: rgb(170 195 230 / 0.05);
-  color-scheme: dark;
+/* ---------- Cores dos cursos ----------
+   Cada curso tem a sua cor e a sua matéria-prima visual. Tudo que estiver dentro de [data-course] herda.
+   A configuração dos cursos (src/config/courses.ts) aponta para um destes nomes. */
+[data-course="biomedicas"] {
+  --course: #4fd8c4;
+  --course-hover: #7ce5d5;
+  --course-text: #7fe3d3;
+  --on-course: #03201b;
+  --course-deep: #0c2f2c;
+}
+[data-course="exatas"] {
+  --course: #ffb547;
+  --course-hover: #ffc979;
+  --course-text: #ffc66f;
+  --on-course: #2a1700;
+  --course-deep: #33240c;
+}
+[data-course="humanas"] {
+  --course: #ff8a72;
+  --course-hover: #ffa996;
+  --course-text: #ffa592;
+  --on-course: #2d0c05;
+  --course-deep: #3a1912;
+}
+/* Variáveis que dependem de --course precisam ser declaradas de novo aqui: o var() é resolvido onde é declarado. */
+[data-course] {
+  --primary: var(--course);
+  --primary-hover: var(--course-hover);
+  --on-primary: var(--on-course);
+  --brand: var(--course-text);
+  --highlight: var(--course);
+  --highlight-soft: var(--course-deep);
+  --ring: var(--course);
 }
 
 @theme inline {
@@ -139,6 +143,9 @@
   --color-on-deep: var(--on-deep);
   --color-on-deep-soft: var(--on-deep-soft);
   --color-whatsapp: var(--whatsapp);
+  --color-surface-2: var(--surface-2);
+  --color-course: var(--primary);
+  --color-on-course: var(--on-primary);
   --shadow-card: var(--elev-card);
   --shadow-pop: var(--elev-pop);
   --shadow-glow: var(--elev-glow);
@@ -180,17 +187,17 @@
    Títulos em Schibsted Grotesk com tracking negativo; texto em Hanken Grotesk, 17px, entrelinha 1,6. */
 @utility text-display {
   font-family: var(--font-display);
-  font-weight: 800;
-  font-size: clamp(2.5rem, 6.4vw, 5rem);
-  line-height: 1;
-  letter-spacing: -0.035em;
+  font-weight: 700;
+  font-size: clamp(2.5rem, 6.6vw, 5.5rem);
+  line-height: 0.98;
+  letter-spacing: -0.03em;
 }
 @utility text-title {
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: clamp(2rem, 4.2vw, 3.25rem);
-  line-height: 1.06;
-  letter-spacing: -0.03em;
+  font-size: clamp(2rem, 4.4vw, 3.5rem);
+  line-height: 1.02;
+  letter-spacing: -0.025em;
 }
 @utility text-lead {
   font-size: clamp(1.0625rem, 1.4vw, 1.1875rem);
@@ -637,4 +644,124 @@ html.lenis body {
   .card-3d-inner {
     transition: none;
   }
+}
+
+/* =====================================================================
+   Identidade 2027: base petróleo com textura (grão + luz difusa), cores por curso
+   ===================================================================== */
+
+/* Grão fixo sobre a página inteira (ruído em SVG, ~1 KB) e uma luz difusa no alto, na cor do curso.
+   Fica atrás de tudo e não recebe cliques. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(70rem 40rem at 85% -10%, color-mix(in oklab, var(--glow, #4fd8c4) 9%, transparent), transparent 70%),
+    radial-gradient(50rem 36rem at -10% 110%, rgb(40 120 130 / 0.10), transparent 70%);
+}
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  pointer-events: none;
+  opacity: 0.06;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+html[data-glow="biomedicas"] { --glow: #4fd8c4; }
+html[data-glow="exatas"] { --glow: #ffb547; }
+html[data-glow="humanas"] { --glow: #ff8a72; }
+
+/* Matéria-prima de cada curso, como textura de fundo de seção (desenhada em CSS, sem imagem). */
+.tex-biomedicas {
+  background-image:
+    radial-gradient(circle at 20% 30%, color-mix(in oklab, var(--course) 14%, transparent) 0 2px, transparent 3px),
+    radial-gradient(circle at 70% 60%, color-mix(in oklab, var(--course) 10%, transparent) 0 1.5px, transparent 2.5px);
+  background-size: 46px 46px, 31px 31px;
+}
+.tex-exatas {
+  background-image:
+    linear-gradient(to right, color-mix(in oklab, var(--course) 9%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in oklab, var(--course) 9%, transparent) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+.tex-humanas {
+  background-image:
+    repeating-linear-gradient(0deg, color-mix(in oklab, var(--course) 7%, transparent) 0 1px, transparent 1px 30px);
+}
+
+/* Skeleton: nunca área em branco enquanto carrega. */
+@keyframes shimmer {
+  from { background-position: 150% 0; }
+  to { background-position: -50% 0; }
+}
+.skeleton {
+  border-radius: 0.75rem;
+  background: linear-gradient(100deg, var(--surface) 30%, var(--surface-2) 50%, var(--surface) 70%) 0 0 / 200% 100%;
+  animation: shimmer 1.4s linear infinite;
+}
+
+/* Botões: resposta ao toque (afunda), foco visível com a cor do curso. */
+.btn-press {
+  transition: transform 0.18s var(--ease-out-expo), background-color 0.2s, color 0.2s, border-color 0.2s, box-shadow 0.2s;
+}
+.btn-press:active {
+  transform: scale(0.965);
+}
+
+/* Confete discreto (acerto de exercício): partículas pequenas que caem e somem. */
+@keyframes confetti {
+  0% { transform: translate(0, 0) rotate(0); opacity: 1; }
+  100% { transform: translate(var(--x), var(--y)) rotate(var(--r)); opacity: 0; }
+}
+.confetti-bit {
+  position: absolute;
+  width: 6px;
+  height: 10px;
+  border-radius: 2px;
+  animation: confetti 0.9s var(--ease-out-expo) forwards;
+}
+
+/* Menu em tela cheia no celular */
+@keyframes menu-in {
+  from { clip-path: circle(0% at calc(100% - 2rem) 1.75rem); }
+  to { clip-path: circle(150% at calc(100% - 2rem) 1.75rem); }
+}
+.menu-sheet[data-open="true"] {
+  animation: menu-in 0.55s var(--ease-out-expo) both;
+}
+@keyframes item-in {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: none; }
+}
+.menu-sheet[data-open="true"] .menu-item {
+  animation: item-in 0.5s var(--ease-out-expo) both;
+  animation-delay: calc(0.12s + var(--i, 0) * 45ms);
+}
+
+/* Formulários escuros */
+.input {
+  display: block;
+  width: 100%;
+  min-height: 3rem;
+  border-radius: 0.75rem;
+  border: 1px solid var(--line-strong);
+  background: var(--deep);
+  padding: 0.75rem 1rem;
+  color: var(--ink);
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.input::placeholder { color: color-mix(in oklab, var(--ink-soft) 70%, transparent); }
+.input:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--primary) 25%, transparent);
+}
+.input[aria-invalid="true"] {
+  border-color: #ff6b6b;
+  box-shadow: 0 0 0 3px rgb(255 107 107 / 0.18);
 }

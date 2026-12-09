@@ -8,4 +8,7 @@ export const THEME_STORAGE_KEY = "sapiens-theme";
  * 3) Classe "lite": aparelho fraco (pouca memória ou poucos núcleos) ou economia de dados.
  *    Desliga os efeitos pesados (aurora animada, rolagem suave, feed animado).
  */
-export const themeScript = `(function(){var d=document.documentElement;d.classList.add("js");var t=null;try{t=localStorage.getItem(${JSON.stringify(THEME_STORAGE_KEY)})}catch(e){}d.classList.toggle("dark",t==="dark");var n=navigator,c=n.connection;if((n.deviceMemory&&n.deviceMemory<4)||(n.hardwareConcurrency&&n.hardwareConcurrency<4)||(c&&c.saveData))d.classList.add("lite")})();`;
+/** Curso escolhido na entrada (biomedicas | exatas | humanas). A luz difusa do fundo toma a cor dele. */
+export const COURSE_STORAGE_KEY = "sapiens-curso";
+
+export const themeScript = `(function(){var d=document.documentElement;d.classList.add("js");var t=null;try{t=localStorage.getItem(${JSON.stringify(COURSE_STORAGE_KEY)})}catch(e){}if(t)d.setAttribute("data-glow",t);var n=navigator,c=n.connection;if((n.deviceMemory&&n.deviceMemory<4)||(n.hardwareConcurrency&&n.hardwareConcurrency<4)||(c&&c.saveData))d.classList.add("lite")})();`;
