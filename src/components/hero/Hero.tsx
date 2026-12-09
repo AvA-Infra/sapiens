@@ -18,19 +18,14 @@ export function Hero({ recent, total }: { recent: FeedItem[]; total: number }) {
   return (
     <section className="relative isolate overflow-hidden bg-paper" aria-labelledby="hero-title">
       <div aria-hidden className="bg-grid absolute inset-0 -z-10" />
-      <div className="container-site grid items-center gap-14 pb-20 pt-10 sm:pt-16 lg:grid-cols-[1.15fr_1fr] lg:gap-16 lg:pb-28 lg:pt-20">
-        <div>
-          <p
-            className="rise inline-flex items-center gap-2 rounded-full border border-line bg-surface/80 py-1.5 pl-2 pr-3.5 text-[0.8rem] text-ink-soft sm:text-sm shadow-card backdrop-blur"
-            style={d(0)}
-          >
-            <span className="grid size-6 place-items-center rounded-full bg-tint text-brand">
-              <MapPin className="size-3.5" aria-hidden />
-            </span>
+      <div className="container-site grid items-center gap-14 pb-20 pt-10 sm:pt-16 lg:grid-cols-12 lg:gap-10 lg:pb-28 lg:pt-20">
+        <div className="lg:col-span-7">
+          <p className="rise flex items-center gap-2 text-sm font-medium text-ink-soft" style={d(0)}>
+            <MapPin className="size-4 text-brand" aria-hidden />
             {site.address.reference}, Centro de Campos
           </p>
 
-          <h1 id="hero-title" className="rise-text mt-7 text-display text-navy-900" style={d(0)}>
+          <h1 id="hero-title" className="rise-text mt-6 text-display text-navy-900" style={d(0)}>
             A vaga na área da saúde <span className="text-brand">começa em Campos.</span>
           </h1>
 
@@ -66,7 +61,7 @@ export function Hero({ recent, total }: { recent: FeedItem[]; total: number }) {
           </div>
         </div>
 
-        <div className="rise relative" style={d(200)}>
+        <div className="rise relative lg:col-span-5" style={d(200)}>
           <ApprovedFeed items={recent} total={total} />
         </div>
       </div>

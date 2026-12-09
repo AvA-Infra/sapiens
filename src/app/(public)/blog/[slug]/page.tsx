@@ -69,13 +69,13 @@ async function PostContent({ params }: { params: PageProps<"/blog/[slug]">["para
       <ArticleJsonLd title={post.title} description={post.description} path={path} date={post.date} />
 
       {/* Barra de progresso de leitura: animação ligada à rolagem, em CSS puro */}
-      <div aria-hidden className="read-progress fixed inset-x-0 top-0 z-[55] h-0.5 bg-gradient-to-r from-highlight to-highlight" />
+      <div aria-hidden className="read-progress fixed inset-x-0 top-0 z-[55] h-0.5 bg-highlight" />
 
       <header className="relative isolate overflow-hidden border-b border-line">
         <div aria-hidden className="bg-grid absolute inset-0 -z-10" />
         <div className="container-site max-w-4xl pb-12 pt-8 sm:pb-16 sm:pt-10">
           <Breadcrumb items={[{ label: "Blog", href: "/blog" }, { label: post.title, href: path }]} />
-          <p className="rise mt-10 inline-flex items-center gap-3 font-mono text-xs uppercase tracking-wider text-ink-soft sm:mt-14">
+          <p className="rise mt-10 inline-flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.08em] text-ink-soft sm:mt-14">
             <span className="rounded-full bg-tint px-2.5 py-1 text-brand">{post.topic}</span>
             <span className="inline-flex items-center gap-1">
               <Clock className="size-3" aria-hidden /> {post.minutes} min de leitura

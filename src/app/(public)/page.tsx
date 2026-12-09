@@ -10,7 +10,7 @@ import { SpaceGallery } from "@/components/SpaceGallery";
 import { Testimonials } from "@/components/Testimonials";
 import { VisitScheduler } from "@/components/VisitScheduler";
 import { Button } from "@/components/ui/Button";
-import { ArrowLink, Eyebrow, Pending, Section, SectionHeader, SectionTitle } from "@/components/ui/Section";
+import { ArrowLink, Eyebrow, Pending, Section, SectionHeader, SectionTitle, SplitLayout } from "@/components/ui/Section";
 import { TeacherCard } from "@/components/ui/TeacherCard";
 import { spacePhotos, teachers, testimonials } from "@/config/content";
 import { faqs } from "@/config/faq";
@@ -47,7 +47,6 @@ export default function HomePage() {
       <Section labelledBy="porque">
         <SectionHeader
           id="porque"
-          eyebrow="Por que a Sapiens"
           title="Curso de Biomédicas num endereço que você já conhece."
           intro={
             years === null ? (
@@ -65,23 +64,21 @@ export default function HomePage() {
 
       {/* 4. Áreas */}
       <Section tone="soft" labelledBy="areas">
-        <SectionHeader
+        <SplitLayout
           id="areas"
-          eyebrow="Áreas"
           title="Medicina na frente, e espaço para toda a área da saúde."
           intro="Os números de cada área vêm das aprovações publicadas. Toque em uma para ver o mural já filtrado."
-          className="mb-14"
-        />
-        <Suspense>
-          <AreaCards areas={areas} />
-        </Suspense>
+        >
+          <Suspense>
+            <AreaCards areas={areas} />
+          </Suspense>
+        </SplitLayout>
       </Section>
 
       {/* 5. Quem passou */}
       <Section labelledBy="aprovados">
         <SectionHeader
           id="aprovados"
-          eyebrow="Mural"
           title="Quem passou"
           intro="As aprovações mais recentes. O mural completo tem filtros por área, faculdade e ano."
           action={{ href: "/quem-cursa-aprova", label: "Ver mural completo" }}
@@ -104,23 +101,18 @@ export default function HomePage() {
 
       {/* 6. Equipe */}
       <Section tone="soft" labelledBy="professores">
-        <SectionHeader
-          id="professores"
-          eyebrow="Equipe"
-          title="Quem dá aula"
-          action={{ href: "/sobre", label: "Conhecer a equipe" }}
-          className="mb-14"
-        />
-        <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-          {teachers.slice(0, 3).map((t, i) => (
-            <TeacherCard key={t.id} teacher={t} index={i} />
-          ))}
-        </div>
+        <SplitLayout id="professores" title="Quem dá aula" action={{ href: "/sobre", label: "Conhecer a equipe" }}>
+          <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+            {teachers.slice(0, 3).map((t, i) => (
+              <TeacherCard key={t.id} teacher={t} index={i} />
+            ))}
+          </div>
+        </SplitLayout>
       </Section>
 
       {/* 7. Depoimentos */}
       <Section labelledBy="depoimentos">
-        <SectionHeader id="depoimentos" eyebrow="Depoimentos" title="O que dizem os alunos" className="mb-14" />
+        <SectionHeader id="depoimentos" title="O que dizem os alunos" className="mb-14" />
         <Testimonials items={testimonials} />
       </Section>
 
@@ -128,7 +120,6 @@ export default function HomePage() {
       <Section tone="soft" labelledBy="espaco">
         <SectionHeader
           id="espaco"
-          eyebrow="Estrutura"
           title="Conheça o espaço"
           intro="Salas, ambiente de estudo e como chegar até a gente."
           action={{ href: "/estrutura", label: "Ver a estrutura" }}
@@ -139,16 +130,15 @@ export default function HomePage() {
 
       {/* 9. Dúvidas */}
       <Section labelledBy="duvidas">
-        <div className="grid gap-12 lg:grid-cols-[1fr_1.45fr] lg:gap-16">
-          <div className="lg:sticky lg:top-28 lg:self-start" data-reveal>
-            <Eyebrow>Dúvidas</Eyebrow>
+        <div className="grid gap-12 lg:grid-cols-12 lg:gap-10">
+          <div className="lg:sticky lg:top-28 lg:col-span-4 lg:self-start" data-reveal>
             <SectionTitle id="duvidas">O que mais perguntam para a gente</SectionTitle>
             <p className="mt-5 max-w-md text-lead text-ink-soft">Se a sua não estiver aqui, pergunte pelo WhatsApp.</p>
             <ArrowLink href="/duvidas" className="mt-4">
               Ver todas as perguntas
             </ArrowLink>
           </div>
-          <div data-reveal style={{ "--i": 1 } as CSSProperties}>
+          <div className="lg:col-span-8" data-reveal style={{ "--i": 1 } as CSSProperties}>
             <Suspense>
               <FaqList items={faqs.slice(0, 6)} />
             </Suspense>
@@ -158,10 +148,10 @@ export default function HomePage() {
 
       {/* 10. CTA final: agendar visita */}
       <Section tone="deep" labelledBy="visita" id="agendar-visita">
-        <div className="grid items-center gap-12 lg:grid-cols-[1fr_1.05fr] lg:gap-20">
-          <div data-reveal>
+        <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-10">
+          <div className="lg:col-span-5" data-reveal>
             <Eyebrow>Agende sua visita</Eyebrow>
-            <h2 id="visita" className="text-display text-navy-900 [font-size:clamp(3rem,7vw,5.5rem)]">
+            <h2 id="visita" className="text-display text-navy-900 [font-size:clamp(2.25rem,4.6vw,3.75rem)]">
               Vamos conversar sobre a sua prova?
             </h2>
             <p className="mt-6 max-w-md text-lead text-ink-soft">
@@ -191,7 +181,7 @@ export default function HomePage() {
               </span>
             </a>
           </div>
-          <div data-reveal style={{ "--i": 1 } as CSSProperties}>
+          <div className="lg:col-span-6 lg:col-start-7" data-reveal style={{ "--i": 1 } as CSSProperties}>
             <Suspense>
               <VisitScheduler />
             </Suspense>

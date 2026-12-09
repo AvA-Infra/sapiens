@@ -20,20 +20,19 @@ export default function DuvidasPage() {
     <>
       <FaqJsonLd />
       <PageHeader
-        eyebrow="Dúvidas"
         title="Perguntas de quem está escolhendo o curso."
         intro="Se a sua não estiver aqui, pergunte pelo WhatsApp. A gente responde."
         crumbs={[{ label: "Dúvidas frequentes", href: "/duvidas" }]}
       />
       <Section compactTop>
-        <div className="grid gap-10 lg:grid-cols-[1.6fr_1fr] lg:gap-12">
-          <div data-reveal>
+        <div className="grid gap-10 lg:grid-cols-12 lg:gap-10">
+          <div className="lg:col-span-8" data-reveal>
             <h2 className="sr-only">Perguntas frequentes</h2>
             <FaqList items={faqs} />
           </div>
-          <aside className="card relative overflow-hidden p-7 sm:p-8 lg:sticky lg:top-28 lg:self-start" data-reveal>
+          <aside className="card relative overflow-hidden p-7 sm:p-8 lg:sticky lg:top-28 lg:col-span-4 lg:self-start" data-reveal>
             <p className="relative text-eyebrow text-brand">Ainda com dúvida?</p>
-            <p className="relative mt-3 font-display text-4xl font-bold leading-none text-navy-900">Pergunte direto para a escola.</p>
+            <p className="relative mt-3 font-display text-2xl font-bold leading-tight text-navy-900">Pergunte direto para a escola.</p>
             <p className="relative mt-3 text-ink-soft">Mande sua pergunta pelo WhatsApp. A gente responde.</p>
             <Button href={whatsappLink("Olá! Vim pelo site da Sapiens e tenho uma dúvida.")} className="relative mt-7 w-full">
               <MessageCircle className="size-5" aria-hidden /> Perguntar no WhatsApp

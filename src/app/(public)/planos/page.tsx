@@ -16,7 +16,6 @@ export default function PlanosPage() {
   return (
     <>
       <PageHeader
-        eyebrow="Planos"
         title="Planos para cada fase da sua preparação."
         intro="Escolha o tempo que cabe na sua rotina. A matrícula e o pagamento, por enquanto, são combinados direto com a escola pelo WhatsApp."
         crumbs={[{ label: "Planos", href: "/planos" }]}

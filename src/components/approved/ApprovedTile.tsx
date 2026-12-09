@@ -47,7 +47,7 @@ export function ApprovedTile({ a, className, children }: { a: Approved; classNam
       <p className="mt-0.5 flex flex-wrap items-center gap-x-2 text-sm">
         <span className="font-semibold text-brand">{a.university}</span>
         <span aria-hidden className="text-line-strong">·</span>
-        <span className="font-mono text-xs uppercase tracking-wider text-ink-soft">{areaTag[area]}</span>
+        <span className="text-xs font-semibold uppercase tracking-[0.08em] text-ink-soft">{areaTag[area]}</span>
       </p>
       {a.quote && <p className="mt-3 italic text-ink-soft">“{a.quote}”</p>}
       {children}

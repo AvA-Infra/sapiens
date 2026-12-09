@@ -28,22 +28,22 @@ export default function QuemCursaAprovaPage() {
   return (
     <>
       <PageHeader
-        eyebrow="Aprovados"
         title="Quem cursa, aprova."
         intro="Cada aprovação abaixo foi publicada no Instagram da Sapiens. Busque pelo nome, filtre por área, faculdade e ano, e abra a publicação original em cada cartão."
         crumbs={[{ label: "Quem cursa, aprova", href: "/quem-cursa-aprova" }]}
-      >
-        <dl className="grid w-full max-w-2xl grid-cols-3 divide-x divide-line rounded-card border border-line bg-surface shadow-card">
-          {stats.map((s, i) => (
-            <div key={s.label} className="flex flex-col-reverse px-4 py-4 sm:px-6 sm:py-5" style={{ "--i": i } as CSSProperties}>
-              <dt className="mt-1.5 text-xs text-ink-soft sm:text-sm">{s.label}</dt>
-              <dd className="font-display text-4xl font-extrabold leading-none text-navy-900 sm:text-5xl">
-                <Counter value={s.value} />
-              </dd>
-            </div>
-          ))}
-        </dl>
-      </PageHeader>
+        below={
+          <dl className="grid grid-cols-3 border-t-2 border-navy-900 lg:max-w-3xl">
+            {stats.map((s, i) => (
+              <div key={s.label} className="flex flex-col-reverse pr-4 pt-5" style={{ "--i": i } as CSSProperties}>
+                <dt className="mt-1.5 text-sm text-ink-soft">{s.label}</dt>
+                <dd className="num font-display text-4xl font-extrabold leading-none tracking-[-0.04em] text-navy-900 sm:text-5xl">
+                  <Counter value={s.value} />
+                </dd>
+              </div>
+            ))}
+          </dl>
+        }
+      />
 
       <Section compactTop>
         <div>

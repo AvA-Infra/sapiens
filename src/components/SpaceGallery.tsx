@@ -38,7 +38,7 @@ export function SpaceGallery({ photos, limit }: { photos: Photo[]; limit?: numbe
               <div className="bg-grid absolute inset-0 [mask-image:none]" />
               <span className="relative flex flex-col items-center gap-2 text-ink-soft">
                 <ImageIcon className="size-6 text-highlight/60" />
-                <span className="font-mono text-[0.7rem] uppercase tracking-wider">Foto do espaço</span>
+                <span className="text-xs font-semibold uppercase tracking-[0.08em]">Foto do espaço</span>
               </span>
             </li>
           ))}

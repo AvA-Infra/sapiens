@@ -8,7 +8,7 @@ export const metadata: Metadata = { title: "Nova senha", robots: { index: false 
 export default function NovaSenhaPage() {
   return (
     <>
-      <PageHeader eyebrow="Área do aluno" title="Crie uma senha nova" crumbs={[{ label: "Nova senha", href: "/nova-senha" }]} />
+      <PageHeader title="Crie uma senha nova" crumbs={[{ label: "Nova senha", href: "/nova-senha" }]} />
       <Section compactTop>
         <div className="card max-w-lg p-6 sm:p-8">
           <NewPasswordForm />

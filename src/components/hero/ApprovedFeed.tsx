@@ -78,7 +78,7 @@ export function ApprovedFeed({ items, total }: { items: FeedItem[]; total: numbe
   return (
     <div
       ref={box}
-      className="card relative overflow-hidden shadow-glow"
+      className="card relative overflow-hidden shadow-pop"
       onPointerEnter={() => setHover(true)}
       onPointerLeave={() => setHover(false)}
       onFocusCapture={() => setHover(true)}

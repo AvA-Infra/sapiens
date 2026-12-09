@@ -35,27 +35,25 @@ export default function ContatoPage() {
   return (
     <>
       <PageHeader
-        eyebrow="Contato"
         title="Fale com a gente."
         intro="O jeito mais rápido é o WhatsApp. Se preferir, mande uma mensagem pelo formulário."
         crumbs={[{ label: "Contato", href: "/contato" }]}
       />
       <Section compactTop>
-        <div className="grid gap-4 lg:grid-cols-[1fr_1.25fr]">
-          <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-1 lg:content-start">
+        {/* Canais em lista (5 colunas) e formulário (6 colunas), no grid de 12. */}
+        <div className="grid gap-10 lg:grid-cols-12 lg:gap-10">
+          <ul className="divide-y divide-line border-y border-line lg:col-span-5 lg:self-start">
             {channels.map((c, i) => (
               <li key={c.label} data-reveal style={{ "--i": i } as CSSProperties}>
                 <a
                   href={c.href}
                   {...(c.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                  className="card lift group flex h-full items-start gap-4 p-5"
+                  className="group flex items-start gap-4 py-5"
                 >
-                  <span className="grid size-11 shrink-0 place-items-center rounded-control border border-line bg-soft text-brand">
-                    <c.icon className="size-5" aria-hidden />
-                  </span>
+                  <c.icon className="mt-0.5 size-5 shrink-0 text-brand" aria-hidden />
                   <span className="min-w-0 flex-1">
-                    <span className="block font-mono text-xs uppercase tracking-wider text-ink-soft">{c.label}</span>
-                    <span className="mt-1 block font-semibold text-navy-900">{c.value}</span>
+                    <span className="block text-xs font-semibold uppercase tracking-[0.08em] text-ink-soft">{c.label}</span>
+                    <span className="mt-1 block font-semibold text-navy-900 transition-colors group-hover:text-brand">{c.value}</span>
                     <span className="block text-sm text-ink-soft">{c.note}</span>
                   </span>
                   <ArrowUpRight
@@ -66,12 +64,12 @@ export default function ContatoPage() {
               </li>
             ))}
           </ul>
-          <div data-reveal style={{ "--i": 1 } as CSSProperties}>
+          <div className="lg:col-span-7 xl:col-span-6 xl:col-start-7" data-reveal style={{ "--i": 1 } as CSSProperties}>
             <ContactForm />
           </div>
         </div>
 
-        <div data-reveal className="mt-4">
+        <div data-reveal className="mt-12">
           <MapEmbed className="h-80 sm:h-96" />
         </div>
       </Section>

@@ -17,7 +17,7 @@ async function Form({ searchParams }: { searchParams: Promise<{ next?: string }>
 export default function EntrarPage({ searchParams }: PageProps<"/entrar">) {
   return (
     <>
-      <PageHeader eyebrow="Área do aluno" title="Entrar" crumbs={[{ label: "Entrar", href: "/entrar" }]} />
+      <PageHeader title="Entrar" crumbs={[{ label: "Entrar", href: "/entrar" }]} />
       <Section compactTop>
         <div className="card max-w-lg p-6 sm:p-8">
           {!isSupabaseConfigured && (

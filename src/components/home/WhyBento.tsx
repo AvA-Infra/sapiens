@@ -31,7 +31,7 @@ export function WhyBento({ medicine, total }: { medicine: number; total: number 
   const share = Math.round((medicine / Math.max(total, 1)) * 100);
 
   return (
-    <ul className="mt-14 grid gap-4 md:grid-cols-2 lg:grid-cols-6">
+    <ul className="mt-12 grid gap-4 md:grid-cols-2 lg:grid-cols-6">
       {/* Localização: o cartão grande */}
       <Tile i={0} className="relative min-h-[22rem] md:col-span-2 lg:col-span-4">
         {/* "Mapa" abstrato: grid + ruas + pino pulsando */}
@@ -43,15 +43,14 @@ export function WhyBento({ medicine, total }: { medicine: number; total: number 
             <path d="M120 -20 L 210 320" stroke="currentColor" strokeWidth="4" strokeLinecap="round" opacity=".35" />
           </svg>
           <span className="absolute left-[68%] top-[44%] -translate-x-1/2 -translate-y-1/2">
-            <span className="ping absolute inset-0 rounded-full bg-highlight/40" />
-            <span className="relative grid size-12 place-items-center rounded-full bg-primary text-on-primary shadow-glow">
+            <span className="relative grid size-12 place-items-center rounded-full bg-primary text-on-primary shadow-pop">
               <MapPin className="size-5" />
             </span>
           </span>
         </div>
         <div className="relative mt-auto max-w-sm">
           <p className="text-eyebrow text-brand">Localização</p>
-          <h3 className="mt-3 text-4xl font-bold text-navy-900 sm:text-5xl">No Centro, dentro do Shopping Avenida 28</h3>
+          <h3 className="mt-3 text-3xl font-bold text-navy-900 sm:text-4xl">No Centro, dentro do Shopping Avenida 28</h3>
           <p className="mt-3 text-ink-soft">
             {site.address.street}. Você passa, conhece o espaço e conversa pessoalmente antes de decidir.
           </p>
@@ -72,7 +71,7 @@ export function WhyBento({ medicine, total }: { medicine: number; total: number 
         <Icon>
           <Star className="size-5" aria-hidden />
         </Icon>
-        <p className="mt-auto pt-10 font-display text-[6.5rem] font-extrabold leading-[0.8] text-navy-900">{rating}</p>
+        <p className="num mt-auto pt-10 font-display text-[4.5rem] font-extrabold leading-none tracking-[-0.04em] text-navy-900">{rating}</p>
         <p className="mt-3 flex gap-0.5 text-highlight" aria-hidden>
           {[0, 1, 2, 3, 4].map((i) => (
             <Star key={i} className="size-4 fill-current" />
@@ -92,12 +91,12 @@ export function WhyBento({ medicine, total }: { medicine: number; total: number 
           {medicine} das {total} aprovações publicadas são em Medicina.
         </p>
         <div className="mt-auto pt-8">
-          <div className="flex items-baseline justify-between font-mono text-xs text-ink-soft">
+          <div className="num flex items-baseline justify-between text-sm text-ink-soft">
             <span>Medicina</span>
-            <span className="text-brand">{share}%</span>
+            <span className="font-semibold text-brand">{share}%</span>
           </div>
           <div className="mt-2 h-2 overflow-hidden rounded-full bg-tint" aria-hidden>
-            <div className="h-full rounded-full bg-gradient-to-r from-highlight to-highlight" style={{ width: `${share}%` }} />
+            <div className="h-full rounded-full bg-highlight" style={{ width: `${share}%` }} />
           </div>
         </div>
       </Tile>
@@ -108,9 +107,7 @@ export function WhyBento({ medicine, total }: { medicine: number; total: number 
           <Icon>
             <MonitorPlay className="size-5" aria-hidden />
           </Icon>
-          <span className="rounded-full border border-highlight/30 bg-tint px-2.5 py-1 font-mono text-[0.7rem] uppercase tracking-wider text-brand">
-            Em breve
-          </span>
+          <span className="text-eyebrow text-brand">Em breve</span>
         </div>
         <h3 className="mt-8 text-2xl font-bold text-navy-900">Plataforma online a caminho</h3>
         <p className="mt-1.5 text-ink-soft">

@@ -83,12 +83,12 @@ export default function PricingSection() {
               key={plan.id}
               data-reveal
               style={{ "--i": index } as CSSProperties}
-              className={cn("card lift flex min-w-0 flex-col p-7 sm:p-8", plan.popular && "border-highlight/50 shadow-glow")}
+              className={cn("card lift flex min-w-0 flex-col p-7 sm:p-8", plan.popular && "border-primary shadow-pop")}
             >
               <div className="flex items-start justify-between gap-3">
                 <h2 className="font-display text-3xl font-bold leading-none text-navy-900">{plan.name}</h2>
                 {plan.popular && (
-                  <span className="rounded-full bg-primary px-3 py-1 font-mono text-[0.7rem] uppercase tracking-wider text-on-primary">
+                  <span className="rounded-full bg-primary px-3 py-1 text-xs font-semibold uppercase tracking-[0.08em] text-on-primary">
                     Mais escolhido
                   </span>
                 )}
@@ -149,7 +149,7 @@ export default function PricingSection() {
               </ul>
 
               {plansAreExamples && (
-                <p className="mt-auto pt-6 font-mono text-[0.7rem] uppercase tracking-wider text-brand">Plano de exemplo</p>
+                <p className="mt-auto pt-6 text-xs font-semibold uppercase tracking-[0.08em] text-brand">Plano de exemplo</p>
               )}
             </li>
           );

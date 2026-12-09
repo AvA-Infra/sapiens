@@ -12,7 +12,7 @@ export const metadata: Metadata = pageMetadata({
 export default function TermosPage() {
   return (
     <>
-      <PageHeader eyebrow="Legal" title="Termos de uso" crumbs={[{ label: "Termos de uso", href: "/termos" }]} />
+      <PageHeader title="Termos de uso" crumbs={[{ label: "Termos de uso", href: "/termos" }]} />
       <Section compactTop>
         <div className="max-w-3xl space-y-5 text-lg">
           <p className="rounded-card border border-dashed border-highlight/50 bg-soft p-4 text-base text-ink-soft">

@@ -14,7 +14,7 @@ const h2 = "text-3xl font-bold text-navy-900";
 export default function PrivacidadePage() {
   return (
     <>
-      <PageHeader eyebrow="LGPD" title="Política de privacidade" crumbs={[{ label: "Privacidade", href: "/privacidade" }]} />
+      <PageHeader title="Política de privacidade" crumbs={[{ label: "Privacidade", href: "/privacidade" }]} />
       <Section compactTop>
         <div className="max-w-3xl space-y-5 text-lg">
           <p className="rounded-card border border-dashed border-highlight/50 bg-soft p-4 text-base text-ink-soft">

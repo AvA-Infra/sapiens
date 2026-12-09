@@ -9,7 +9,6 @@ export default function CadastrarPage() {
   return (
     <>
       <PageHeader
-        eyebrow="Área do aluno"
         title="Criar conta"
         intro="O acesso às aulas é liberado pela escola depois da matrícula."
         crumbs={[{ label: "Criar conta", href: "/cadastrar" }]}

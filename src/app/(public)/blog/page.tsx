@@ -15,7 +15,7 @@ export const metadata: Metadata = pageMetadata({
 
 function Meta({ topic, date, minutes }: { topic: string; date: string; minutes: number }) {
   return (
-    <p className="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-xs uppercase tracking-wider text-ink-soft">
+    <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-semibold uppercase tracking-[0.08em] text-ink-soft">
       <span className="rounded-full bg-tint px-2.5 py-1 text-brand">{topic}</span>
       <time dateTime={date}>{formatDate(date)}</time>
       <span className="inline-flex items-center gap-1">
@@ -32,7 +32,6 @@ export default function BlogPage() {
   return (
     <>
       <PageHeader
-        eyebrow="Blog"
         title="Para estudar sabendo como a prova funciona."
         intro="Guias diretos sobre ENEM, redação e a rotina de quem quer Medicina."
         crumbs={[{ label: "Blog", href: "/blog" }]}
