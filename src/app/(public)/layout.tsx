@@ -2,6 +2,7 @@ import { AssistantWidget } from "@/components/AssistantWidget";
 import { CookieBanner } from "@/components/layout/CookieBanner";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
+import { RouteCurtain } from "@/components/intro/RouteCurtain";
 import { WhatsAppFab } from "@/components/WhatsAppFab";
 
 /**
@@ -20,6 +21,8 @@ export default function PublicLayout({ children }: LayoutProps<"/">) {
         Pular para o conteúdo
       </a>
       <Header />
+      {/* Cortina de transição (núcleo da entrada que cresce e vira a página do curso). */}
+      <RouteCurtain />
       <main id="conteudo" tabIndex={-1} className="flex-1 pt-[var(--nav-h)] outline-none">
         {children}
       </main>

@@ -64,6 +64,10 @@ export type Course = {
   name: string;
   /** Nome curto, no seletor e nos núcleos da entrada. */
   short: string;
+  /** Cor do curso (a mesma de [data-course] em globals.css), para o canvas da entrada animada. */
+  color: string;
+  /** Tom escuro da cor do curso: fundo da transição para a página do curso. */
+  deep: string;
   /** Uma linha: para quem é. */
   promise: string;
   heroTitle: string;
@@ -117,6 +121,8 @@ const biomedicas: Course = {
   id: "biomedicas",
   name: "Biomédicas",
   short: "Biomédicas",
+  color: "#4fd8c4",
+  deep: "#0c2f2c",
   promise: "Medicina, Odontologia, Enfermagem e toda a área da saúde.",
   heroTitle: "A vaga em Medicina começa na célula.",
   heroLead:
@@ -506,6 +512,8 @@ const exatas: Course = {
   id: "exatas",
   name: "Exatas",
   short: "Exatas",
+  color: "#ffb547",
+  deep: "#33240c",
   promise: "Engenharias, Arquitetura, Computação e Economia.",
   heroTitle: "Matemática com trajetória, não decoreba.",
   heroLead:
@@ -781,6 +789,8 @@ const humanas: Course = {
   id: "humanas",
   name: "Humanas",
   short: "Humanas",
+  color: "#ff8a72",
+  deep: "#3a1912",
   promise: "Direito, Psicologia, Jornalismo, Relações Internacionais.",
   heroTitle: "Ler o mundo antes de escrever sobre ele.",
   heroLead:
