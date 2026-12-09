@@ -55,9 +55,10 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: "#ffffff",
-  // A página ocupa a tela toda do iPhone (inclusive atrás da barra de início); quem precisa de margem
-  // usa env(safe-area-inset-*): o dock de navegação embaixo, o header e o botão do WhatsApp nas laterais.
-  viewportFit: "cover",
+  // Sem viewportFit "cover" de propósito: com ele o Safari do iPhone estende a página por trás da própria
+  // barra inferior (flutuante nas versões novas do iOS) e o dock de navegação fica embaixo dela, onde o
+  // Safari captura os toques. Sem "cover", o Safari mantém a página acima das barras dele. Os paddings com
+  // env(safe-area-inset-*) continuam no dock e no header e só fazem efeito se o site rodar como app (PWA).
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

@@ -131,7 +131,7 @@ function Toolbar({ pathname, variant, compact = false }: { pathname: string; var
       className={cn(
         "relative flex items-center",
         dock
-          ? "h-[4.5rem] gap-1 overflow-x-auto overscroll-x-contain pl-3 pr-10 [mask-image:linear-gradient(90deg,#000_calc(100%-2.5rem),transparent)] [scrollbar-width:none] md:justify-center md:px-3 md:[mask-image:none] [&::-webkit-scrollbar]:hidden"
+          ? "h-[4.5rem] gap-1 overflow-x-auto overscroll-x-contain pl-3 pr-10 [scrollbar-width:none] md:justify-center md:px-3 [&::-webkit-scrollbar]:hidden"
           : "gap-0.5",
       )}
     >
@@ -305,10 +305,16 @@ export function Header() {
       {/* Celular e tablet: a barra de ferramentas fixa embaixo */}
       <nav
         aria-label="Principal"
-        className="fixed inset-x-0 bottom-0 z-50 border-t border-line bg-paper/92 pb-[env(safe-area-inset-bottom)] pl-[env(safe-area-inset-left)] pr-[env(safe-area-inset-right)] shadow-[0_-8px_24px_-18px_rgb(var(--shadow-rgb)/0.35)] backdrop-blur-md lg:hidden"
+        className="fixed inset-x-0 bottom-0 z-50 border-t border-line bg-paper pb-[env(safe-area-inset-bottom)] pl-[env(safe-area-inset-left)] pr-[env(safe-area-inset-right)] shadow-[0_-8px_24px_-18px_rgb(var(--shadow-rgb)/0.35)] lg:hidden"
         style={{ viewTransitionName: "site-dock" }}
       >
         <NavToolbar variant="dock" />
+        {/* Indica que a barra rola para o lado. Fica fora da lista (sem mask-image no contêiner de rolagem,
+            que no Safari atrapalha toque e rolagem) e não intercepta toques. */}
+        <span
+          aria-hidden
+          className="pointer-events-none absolute right-0 top-0 h-[4.5rem] w-10 bg-gradient-to-l from-paper to-transparent md:hidden"
+        />
       </nav>
     </>
   );
