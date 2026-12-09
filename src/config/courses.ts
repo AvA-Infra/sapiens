@@ -73,8 +73,8 @@ export type Course = {
   /** Fotografias do mundo do curso (em /public/fotos). */
   images: { hero: string; heroAlt: string; second: string; secondAlt: string; third: string; thirdAlt: string };
   video: { src: string; poster: string };
-  /** Cursos do mural de aprovados que pertencem a este curso. */
-  approvedCourses: (course: string) => boolean;
+  /** Cursos do mural de aprovados que pertencem a este curso: nomes exatos e prefixos (ex.: "Engenharia"). */
+  approvedMatch: { exact: string[]; prefix?: string[] };
   method: { title: string; text: string }[];
   subjects: Subject[];
   teachers: Teacher[];
@@ -131,8 +131,8 @@ const biomedicas: Course = {
     thirdAlt: "Modelo anatômico de coração com vasos em vermelho e azul",
   },
   video: { src: "/videos/mitose.mp4", poster: "/videos/mitose.jpg" },
-  approvedCourses: (c) =>
-    [
+  approvedMatch: {
+    exact: [
       "Medicina",
       "Odontologia",
       "Enfermagem",
@@ -144,7 +144,8 @@ const biomedicas: Course = {
       "Psicologia",
       "Nutrição",
       "Ciências da Natureza",
-    ].includes(c),
+    ],
+  },
   method: [
     {
       title: "Teoria curta, exercício logo depois",
@@ -519,9 +520,7 @@ const exatas: Course = {
     thirdAlt: "Esferas equilibradas sobre uma gangorra em pedestal de mármore",
   },
   video: { src: "/videos/pendulo.mp4", poster: "/videos/pendulo.jpg" },
-  approvedCourses: (c) =>
-    c.startsWith("Engenharia") ||
-    ["Arquitetura", "Arquitetura e Urbanismo", "Química", "Ciências Econômicas"].includes(c),
+  approvedMatch: { exact: ["Arquitetura", "Arquitetura e Urbanismo", "Química", "Ciências Econômicas"], prefix: ["Engenharia"] },
   method: [
     {
       title: "Resolução no quadro, sem pular etapa",
@@ -796,7 +795,7 @@ const humanas: Course = {
     thirdAlt: "Busto de mármore de um jovem da Antiguidade clássica",
   },
   video: { src: "/videos/terra.mp4", poster: "/videos/terra.jpg" },
-  approvedCourses: (c) => ["Direito", "História", "Jornalismo", "Ciências Sociais", "Gastronomia"].includes(c),
+  approvedMatch: { exact: ["Direito", "História", "Jornalismo", "Ciências Sociais", "Gastronomia"] },
   method: [
     {
       title: "Fato, mapa e manchete",
@@ -1051,5 +1050,14 @@ export const courseIds = courses.map((c) => c.id);
 export function getCourse(id: string | null | undefined): Course | undefined {
   return courses.find((c) => c.id === id);
 }
+
+/** O curso de graduação (como publicado no Instagram) pertence a este curso preparatório? */
+export function belongsTo(course: Course, graduation: string): boolean {
+  const { exact, prefix = [] } = course.approvedMatch;
+  return exact.includes(graduation) || prefix.some((p) => graduation.startsWith(p));
+}
+
+/** Curso preparatório de uma aprovação (Biomédicas, Exatas ou Humanas). */
+export const courseOfApproval = (graduation: string): CourseId | null => courses.find((c) => belongsTo(c, graduation))?.id ?? null;
 
 export const isCourseId = (id: unknown): id is CourseId => typeof id === "string" && courseIds.includes(id as CourseId);

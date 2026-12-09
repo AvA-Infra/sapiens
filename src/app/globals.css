@@ -600,19 +600,16 @@ html.lenis body {
    então os componentes de sempre (Logo, links, títulos, cartões, botões) funcionam sem classes extras. */
 .tone-deep {
   --navy-900: #ffffff;
-  --navy-700: #d6e2f2;
+  --navy-700: #d7e4e1;
   --paper: var(--deep);
-  --ink: #e9eff7;
-  --ink-soft: #a9b8cc;
-  --brand: #8db2f5;
-  --highlight: #5bb0ee;
-  --tint: rgb(255 255 255 / 0.08);
+  --ink: #e3ecea;
+  --ink-soft: #a3b6b5;
+  --tint: rgb(255 255 255 / 0.07);
   --soft: rgb(255 255 255 / 0.04);
-  --line: rgb(255 255 255 / 0.12);
-  --line-strong: rgb(255 255 255 / 0.22);
-  --surface: rgb(255 255 255 / 0.045);
+  --line: rgb(220 240 236 / 0.1);
+  --line-strong: rgb(220 240 236 / 0.2);
+  --surface: rgb(255 255 255 / 0.04);
   --elev-card: none;
-  --elev-pop: 0 16px 32px -18px rgb(0 0 0 / 0.6);
   background-color: var(--deep);
   color: var(--ink);
 }
@@ -764,4 +761,24 @@ html[data-glow="humanas"] { --glow: #ff8a72; }
 .input[aria-invalid="true"] {
   border-color: #ff6b6b;
   box-shadow: 0 0 0 3px rgb(255 107 107 / 0.18);
+}
+
+/* Foto do hero: deriva lenta (zoom de 6% em 24s, vai e volta). */
+@keyframes drift {
+  from { transform: scale(1.02); }
+  to { transform: scale(1.08) translate3d(-1%, -1%, 0); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hero-drift {
+    animation: drift 24s ease-in-out infinite alternate;
+  }
+}
+/* Páginas de curso no celular: espaço para a barra fixa de matrícula no fim do rodapé e acima do WhatsApp. */
+@media (width < 64rem) {
+  body:has(.has-buybar) footer {
+    padding-bottom: 4.5rem;
+  }
+  body:has(.has-buybar) {
+    --buybar: 4.75rem;
+  }
 }
