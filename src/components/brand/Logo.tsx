@@ -62,7 +62,7 @@ export function Logo({
       <LogoMark priority={priority} className={s.brain} />
       <span className="flex flex-col leading-none">
         <span className={cn("font-display font-bold uppercase tracking-[0.04em]", s.name)}>Sapiens</span>
-        <span className={cn("mt-1 font-semibold uppercase tracking-[0.18em] text-sky-600", s.tag)}>
+        <span className={cn("mt-1 whitespace-nowrap font-semibold uppercase tracking-[0.18em] text-sky-600", s.tag)}>
           Curso de Biomédicas
         </span>
       </span>

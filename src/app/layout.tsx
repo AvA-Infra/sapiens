@@ -1,23 +1,33 @@
 import type { Metadata, Viewport } from "next";
-import { Barlow_Condensed, Figtree } from "next/font/google";
+import { Barlow_Condensed, Figtree, Geist_Mono } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { JsonLd } from "@/components/JsonLd";
+import { SiteEffects } from "@/components/motion/SiteEffects";
 import { themeScript } from "@/components/theme/theme";
 import { site } from "@/config/site";
 import "./globals.css";
 
 // Títulos em Barlow Condensed: grotesca estreita, na mesma linha do "SAPIENS" da logo oficial.
-// Texto de leitura em Figtree.
+// O peso 800 é o dos títulos gigantes (hero e cabeçalhos de página).
 const display = Barlow_Condensed({
   variable: "--font-display-face",
   subsets: ["latin"],
-  weight: ["500", "600", "700"],
+  weight: ["500", "600", "700", "800"],
   display: "swap",
 });
 
+// Texto de leitura em Figtree.
 const body = Figtree({
   variable: "--font-body",
   subsets: ["latin"],
+  display: "swap",
+});
+
+// Rótulos técnicos (ano, faculdade, rótulos de seção): mono discreta para o ar "preciso".
+const mono = Geist_Mono({
+  variable: "--font-mono-face",
+  subsets: ["latin"],
+  weight: ["400", "500"],
   display: "swap",
 });
 
@@ -44,7 +54,7 @@ export const metadata: Metadata = {
     siteName: site.name,
     url: "/",
   },
-  // Prévia grande ao compartilhar (WhatsApp, LinkedIn, X). A imagem vem de src/app/opengraph-image.jpg.
+  // Prévia grande ao compartilhar (WhatsApp, LinkedIn, X). A imagem é gerada em src/app/opengraph-image.tsx.
   twitter: { card: "summary_large_image" },
   robots: site.indexable
     ? { index: true, follow: true, googleBot: { "max-image-preview": "large", "max-snippet": -1 } }
@@ -52,22 +62,25 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
-    { media: "(prefers-color-scheme: dark)", color: "#13244f" },
-  ],
+  themeColor: "#ffffff",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    // suppressHydrationWarning: o script acima pode adicionar a classe "dark" antes da hidratação.
-    <html lang="pt-BR" className={`${display.variable} ${body.variable}`} suppressHydrationWarning>
+    // suppressHydrationWarning: o script do <head> adiciona classes ("dark", "js", "lite") antes da hidratação.
+    <html
+      lang="pt-BR"
+      className={`${display.variable} ${body.variable} ${mono.variable}`}
+      suppressHydrationWarning
+    >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
       <body className="flex min-h-dvh flex-col">
         <JsonLd />
         {children}
+        {/* Entradas ao rolar, spotlight dos cartões e rolagem suave (Lenis), num único componente leve. */}
+        <SiteEffects />
         {/* Estatísticas de visita sem cookies e sem identificar a pessoa. Só existe no deploy da Vercel. */}
         {process.env.VERCEL ? <Analytics /> : null}
       </body>

@@ -4,68 +4,48 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Suspense, useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { LogIn, Menu, MessageCircle, X } from "lucide-react";
+import { ArrowUpRight, LogIn, Menu, MessageCircle, X } from "lucide-react";
 import { InstagramIcon } from "@/components/brand/InstagramIcon";
 import { Logo } from "@/components/brand/Logo";
 import { ThemeToggle } from "@/components/theme/ThemeToggle";
 import { Button } from "@/components/ui/Button";
 import { nav } from "@/config/nav";
 import { site, whatsappLink } from "@/config/site";
-import { cn } from "@/lib/utils";
+import { cn } from "@/lib/cn";
+import { startScroll, stopScroll } from "@/lib/lenis";
 
 const ease = [0.16, 1, 0.3, 1] as const;
 
 const isActive = (pathname: string, href: string) =>
   href === "/" ? pathname === "/" : pathname !== "" && pathname.startsWith(href);
 
-/** Links horizontais da navbar. `pathname` vazio = sem destaque (usado no fallback do Suspense). */
+/** Links horizontais. O indicador do link ativo desliza entre os itens (layoutId). */
 function BarLinks({ pathname }: { pathname: string }) {
+  const reduce = useReducedMotion();
   return (
-    <nav aria-label="Principal" className="hidden items-center gap-0.5 xl:flex">
-      {nav.map((item) => {
-        const active = isActive(pathname, item.href);
-        return (
-          <Link
-            key={item.href}
-            href={item.href}
-            aria-current={active ? "page" : undefined}
-            className={cn(
-              "px-2.5 py-2 text-[0.95rem] font-semibold underline-offset-8 transition-colors",
-              active ? "text-navy-900 underline decoration-sky-500 decoration-2" : "text-ink hover:text-sky-600",
-            )}
-          >
-            {item.label}
-          </Link>
-        );
-      })}
-    </nav>
-  );
-}
-
-function CurrentBarLinks() {
-  return <BarLinks pathname={usePathname()} />;
-}
-
-/** Lista vertical (gaveta do celular). */
-function DrawerLinks({ pathname, onNavigate }: { pathname: string; onNavigate: () => void }) {
-  return (
-    <nav aria-label="Menu">
-      <ul>
+    <nav aria-label="Principal" className="hidden xl:block">
+      <ul className="flex items-center gap-0.5 rounded-full border border-line bg-surface/70 p-1 shadow-card">
         {nav.map((item) => {
           const active = isActive(pathname, item.href);
           return (
-            <li key={item.href} className="border-b border-line">
+            <li key={item.href} className="relative">
+              {active && (
+                <motion.span
+                  layoutId="nav-active"
+                  aria-hidden
+                  className="absolute inset-0 rounded-full bg-sky-100"
+                  transition={reduce ? { duration: 0 } : { type: "spring", stiffness: 420, damping: 36 }}
+                />
+              )}
               <Link
                 href={item.href}
-                onClick={onNavigate}
                 aria-current={active ? "page" : undefined}
                 className={cn(
-                  "flex min-h-14 items-center justify-between font-display text-2xl font-semibold",
-                  active ? "text-sky-600" : "text-navy-900",
+                  "relative block whitespace-nowrap rounded-full px-3 py-1.5 text-[0.875rem] font-semibold transition-colors 2xl:px-3.5",
+                  active ? "text-sky-600" : "text-ink-soft hover:text-navy-900",
                 )}
               >
                 {item.label}
-                {active && <span aria-hidden className="size-2.5 rounded-full bg-sky-500" />}
               </Link>
             </li>
           );
@@ -75,52 +55,86 @@ function DrawerLinks({ pathname, onNavigate }: { pathname: string; onNavigate: (
   );
 }
 
-function CurrentDrawerLinks({ onNavigate }: { onNavigate: () => void }) {
-  return <DrawerLinks pathname={usePathname()} onNavigate={onNavigate} />;
+function CurrentBarLinks() {
+  return <BarLinks pathname={usePathname()} />;
+}
+
+/** Links do menu em tela cheia: grandes, entram em sequência. */
+function OverlayLinks({ pathname, onNavigate }: { pathname: string; onNavigate: () => void }) {
+  const reduce = useReducedMotion();
+  return (
+    <nav aria-label="Menu">
+      <ul>
+        {nav.map((item, i) => {
+          const active = isActive(pathname, item.href);
+          return (
+            <motion.li
+              key={item.href}
+              className="border-b border-line"
+              initial={reduce ? false : { opacity: 0, y: 18 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, ease, delay: reduce ? 0 : 0.08 + i * 0.04 }}
+            >
+              <Link
+                href={item.href}
+                onClick={onNavigate}
+                aria-current={active ? "page" : undefined}
+                className={cn(
+                  "group flex min-h-16 items-center justify-between gap-4 font-display text-[2.1rem] font-bold leading-none sm:text-5xl",
+                  active ? "text-sky-600" : "text-navy-900",
+                )}
+              >
+                {item.label}
+                <ArrowUpRight
+                  className={cn(
+                    "size-6 shrink-0 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5",
+                    active ? "text-sky-500" : "text-ink-soft",
+                  )}
+                  aria-hidden
+                />
+              </Link>
+            </motion.li>
+          );
+        })}
+      </ul>
+    </nav>
+  );
+}
+
+function CurrentOverlayLinks({ onNavigate }: { onNavigate: () => void }) {
+  return <OverlayLinks pathname={usePathname()} onNavigate={onNavigate} />;
 }
 
 /**
- * Navbar flutuante (antes do login): topo, cantos arredondados, com respiro das bordas.
- * Ao rolar PARA BAIXO encolhe (menos altura e fundo mais translúcido); ao rolar para cima ou no topo, volta ao normal.
+ * Barra fixa com desfoque. No topo da página é mais alta e sem fio; ao rolar encolhe,
+ * ganha fundo mais opaco e um fio embaixo. Abaixo de 1280 px vira botão de menu em tela cheia.
  */
 export function Header() {
-  const [compact, setCompact] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const reduce = useReducedMotion();
   const openerRef = useRef<HTMLButtonElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
-  const drawerRef = useRef<HTMLElement>(null);
+  const panelRef = useRef<HTMLDivElement>(null);
 
-  // Encolhe ao rolar para baixo; volta ao normal ao rolar para cima ou ao chegar no topo.
-  // O "last" só avança quando o movimento passa de 6 px, então rolagens lentas também são detectadas.
   useEffect(() => {
-    let last = window.scrollY;
-    const onScroll = () => {
-      const y = window.scrollY;
-      if (y < 24) {
-        setCompact(false);
-        last = y;
-        return;
-      }
-      const delta = y - last;
-      if (Math.abs(delta) < 6) return;
-      setCompact(delta > 0);
-      last = y;
-    };
+    const onScroll = () => setScrolled(window.scrollY > 16);
+    onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  // Gaveta aberta: Esc fecha, Tab fica preso dentro dela, a página não rola e o foco vai para o botão de fechar.
+  // Menu aberto: Esc fecha, Tab fica preso dentro dele, a página não rola e o foco vai para o botão de fechar.
   useEffect(() => {
     if (!open) return;
     const opener = openerRef.current;
     closeRef.current?.focus();
     document.body.style.overflow = "hidden";
+    stopScroll();
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") return setOpen(false);
-      if (e.key !== "Tab" || !drawerRef.current) return;
-      const items = drawerRef.current.querySelectorAll<HTMLElement>("a[href], button:not([disabled])");
+      if (e.key !== "Tab" || !panelRef.current) return;
+      const items = panelRef.current.querySelectorAll<HTMLElement>("a[href], button:not([disabled])");
       const first = items[0];
       const last = items[items.length - 1];
       if (e.shiftKey && document.activeElement === first) {
@@ -135,6 +149,7 @@ export function Header() {
     return () => {
       document.removeEventListener("keydown", onKey);
       document.body.style.overflow = "";
+      startScroll();
       opener?.focus();
     };
   }, [open]);
@@ -144,21 +159,22 @@ export function Header() {
   return (
     <>
       <header
-        className="fixed inset-x-0 top-0 z-50 border-b border-line bg-paper"
+        className={cn(
+          "fixed inset-x-0 top-0 z-50 border-b backdrop-blur-xl backdrop-saturate-150 transition-[background-color,border-color,box-shadow] duration-300",
+          scrolled ? "border-line bg-paper/80 shadow-[0_8px_30px_-20px_rgb(var(--shadow-rgb)/0.35)]" : "border-transparent bg-paper/60",
+        )}
         style={{ viewTransitionName: "site-header" }}
       >
         <div
           className={cn(
-            "mx-auto flex w-full max-w-6xl items-center justify-between gap-3 px-4 sm:px-6",
-            "transition-[height] duration-300 ease-out",
-            compact
-              ? "h-12"
-              : "h-16",
+            "container-site flex items-center justify-between gap-4 transition-[height] duration-300 ease-out",
+            scrolled ? "h-16" : "h-[4.75rem]",
           )}
         >
           <Link
             href="/"
-            className={cn("origin-left transition-transform duration-300", compact ? "scale-[0.82]" : "scale-100")}
+            aria-label="SAPIENS Biomédicas, página inicial"
+            className={cn("shrink-0 origin-left transition-transform duration-300", scrolled ? "scale-[0.88]" : "scale-100")}
           >
             <Logo size="sm" priority />
           </Link>
@@ -167,95 +183,103 @@ export function Header() {
             <CurrentBarLinks />
           </Suspense>
 
-          <div className="flex items-center gap-2">
-            <ThemeToggle className={cn("transition-all duration-300", compact && "size-9 min-h-9")} />
-            {/* No celular o botão fica só na gaveta do menu. O wrapper esconde de verdade
+          <div className="flex shrink-0 items-center gap-2">
+            <ThemeToggle />
+            {/* No celular estes botões ficam no menu. O wrapper esconde de verdade
                 (a classe "hidden" direto no Button perde para o "inline-flex" dele). */}
             <span className="hidden sm:block">
-              <Button href="/aluno" prefetch={false} size="sm" className="whitespace-nowrap">
-                <LogIn className="size-4" aria-hidden /> Área do aluno
+              <Button href="/aluno" prefetch={false} size="sm" variant="secondary" className="whitespace-nowrap">
+                <LogIn className="size-4" aria-hidden />
+                <span className="xl:max-2xl:sr-only">Área do aluno</span>
+              </Button>
+            </span>
+            <span className="hidden lg:block">
+              <Button href={whatsappLink()} size="sm" className="whitespace-nowrap">
+                <MessageCircle className="size-4" aria-hidden /> WhatsApp
               </Button>
             </span>
             <button
               ref={openerRef}
               type="button"
-              className="grid size-11 place-items-center rounded-[10px] border border-line text-navy-900 hover:bg-sky-100 xl:hidden"
+              className="grid size-11 place-items-center rounded-control border border-line bg-surface text-navy-900 transition-colors hover:border-sky-500 xl:hidden"
               aria-haspopup="dialog"
               aria-expanded={open}
-              aria-controls="menu-lateral"
+              aria-controls="menu-principal"
               aria-label="Abrir menu"
               onClick={() => setOpen(true)}
             >
-              <Menu className="size-6" aria-hidden />
+              <Menu className="size-5" aria-hidden />
             </button>
           </div>
         </div>
       </header>
 
-      {/* Gaveta do celular, fora do <header> (o backdrop-blur dele prenderia o position:fixed). */}
+      {/* Menu em tela cheia, fora do <header> (o backdrop-blur dele prenderia o position:fixed). */}
       <AnimatePresence>
         {open && (
-          <div className="fixed inset-0 z-[70] xl:hidden">
-            <motion.div
-              aria-hidden
-              className="absolute inset-0 bg-navy-950/50 backdrop-blur-[2px]"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: reduce ? 0 : 0.25 }}
-              onClick={close}
-            />
-            <motion.aside
-              ref={drawerRef}
-              id="menu-lateral"
-              role="dialog"
-              aria-modal="true"
-              aria-label="Menu"
-              className="absolute inset-y-0 right-0 flex w-[min(88vw,22rem)] flex-col overflow-y-auto border-l border-line bg-paper text-ink shadow-2xl"
-              initial={reduce ? { opacity: 0 } : { x: "105%" }}
-              animate={reduce ? { opacity: 1 } : { x: 0 }}
-              exit={reduce ? { opacity: 0 } : { x: "105%" }}
-              transition={{ duration: reduce ? 0 : 0.4, ease }}
-            >
-              <div className="flex h-[72px] shrink-0 items-center justify-between border-b border-line pl-6 pr-4">
-                <span className="font-display text-2xl font-bold text-navy-900">Menu</span>
-                <button
-                  ref={closeRef}
-                  type="button"
-                  className="grid size-11 place-items-center rounded-full text-navy-900 hover:bg-sky-100"
-                  aria-label="Fechar menu"
-                  onClick={close}
-                >
-                  <X className="size-6" aria-hidden />
-                </button>
-              </div>
-              <div className="px-6 pt-2">
-                <Suspense fallback={<DrawerLinks pathname="" onNavigate={close} />}>
-                  <CurrentDrawerLinks onNavigate={close} />
-                </Suspense>
-              </div>
-              <div className="mt-auto space-y-4 px-6 pb-7 pt-7">
-                <Button href="/aluno" prefetch={false} onClick={close} className="w-full">
-                  <LogIn className="size-5" aria-hidden /> Área do aluno
-                </Button>
-                <Button href={whatsappLink()} onClick={close} variant="secondary" className="w-full">
+          <motion.div
+            ref={panelRef}
+            id="menu-principal"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Menu"
+            className="fixed inset-0 z-[70] flex flex-col overflow-y-auto bg-paper text-ink xl:hidden"
+            initial={reduce ? { opacity: 0 } : { opacity: 0, clipPath: "inset(0 0 100% 0)" }}
+            animate={reduce ? { opacity: 1 } : { opacity: 1, clipPath: "inset(0 0 0% 0)" }}
+            exit={reduce ? { opacity: 0 } : { opacity: 0, clipPath: "inset(0 0 100% 0)" }}
+            transition={{ duration: reduce ? 0 : 0.5, ease }}
+            data-lenis-prevent
+          >
+            <div aria-hidden className="bg-grid pointer-events-none absolute inset-0" />
+            <div aria-hidden className="glow pointer-events-none absolute -right-40 -top-40 h-96 w-[36rem] opacity-60" />
+
+            <div className="container-site relative flex h-[4.75rem] shrink-0 items-center justify-between">
+              <Link href="/" onClick={close} aria-label="SAPIENS Biomédicas, página inicial">
+                <Logo size="sm" />
+              </Link>
+              <button
+                ref={closeRef}
+                type="button"
+                className="grid size-11 place-items-center rounded-control border border-line bg-surface text-navy-900 hover:border-sky-500"
+                aria-label="Fechar menu"
+                onClick={close}
+              >
+                <X className="size-5" aria-hidden />
+              </button>
+            </div>
+
+            <div className="container-site relative flex flex-1 flex-col pb-[max(1.75rem,env(safe-area-inset-bottom))] pt-4">
+              <Suspense fallback={<OverlayLinks pathname="" onNavigate={close} />}>
+                <CurrentOverlayLinks onNavigate={close} />
+              </Suspense>
+
+              <motion.div
+                className="mt-auto grid gap-3 pt-10 sm:grid-cols-2"
+                initial={reduce ? false : { opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.5, ease, delay: reduce ? 0 : 0.4 }}
+              >
+                <Button href={whatsappLink()} onClick={close} size="lg" className="w-full">
                   <MessageCircle className="size-5" aria-hidden /> Falar no WhatsApp
                 </Button>
-                <div className="flex items-center justify-between gap-3">
+                <Button href="/aluno" prefetch={false} onClick={close} variant="secondary" size="lg" className="w-full">
+                  <LogIn className="size-5" aria-hidden /> Área do aluno
+                </Button>
+                <div className="flex items-center justify-between gap-3 sm:col-span-2">
                   <a
                     href={site.contact.instagram}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex min-h-11 items-center gap-2 font-semibold text-ink hover:text-navy-900"
+                    className="flex min-h-11 items-center gap-2 font-semibold text-ink-soft hover:text-navy-900"
                   >
                     <InstagramIcon className="size-5 text-sky-600" />
                     @sapiensvestibulares
                   </a>
-                  <ThemeToggle />
+                  <ThemeToggle withLabel />
                 </div>
-              </div>
-            </motion.aside>
-          </div>
+              </motion.div>
+            </div>
+          </motion.div>
         )}
       </AnimatePresence>
     </>

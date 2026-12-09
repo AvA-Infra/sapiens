@@ -1,51 +1,62 @@
 @import "tailwindcss";
 
-/* Tema escuro por classe no <html> (class="dark"). O script do <head> (src/app/layout.tsx) põe a classe
-   seguindo o sistema operacional, a menos que a pessoa tenha escolhido um tema no botão sol/lua. */
+/* Tema escuro por classe no <html> (class="dark"). O script do <head> (src/components/theme/theme.ts) só põe
+   a classe se a pessoa escolheu o tema escuro no botão sol/lua. O padrão é o claro. */
 @custom-variant dark (&:where(.dark, .dark *));
 
 /*
-  Tokens da marca SAPIENS Biomédicas. Fonte da verdade: docs/brand.md
+  Design system SAPIENS. Fonte da verdade: docs/brand.md
 
-  Tema CLARO (padrão): branco domina; azul-marinho e ciano só em destaques (títulos, botões, ícones, bordas).
-  Tema ESCURO: a MESMA paleta com o peso invertido. O par fundo/texto troca de lugar:
-    --paper  (fundo)  : branco  -> azul-marinho profundo
-    --navy-900 (texto/botão forte): azul-marinho -> quase branco
+  Tema CLARO (padrão): branco domina, azul-marinho nos títulos e em poucas faixas de impacto,
+  azul elétrico só em detalhes (botões, links, ícones, números).
+  Tema ESCURO: a mesma paleta com o peso invertido. O par fundo/texto troca de lugar:
+    --paper (fundo): branco -> azul-noite
+    --navy-900 (títulos/texto forte): azul-marinho -> quase branco
   Por isso `bg-paper` + `text-navy-900` funciona nos dois temas sem mudar o componente.
+  Nada de cor solta nos componentes: use estes tokens.
 */
 :root {
-  --navy-950: #000d33;
-  --navy-900: #001650; /* títulos e botões fortes */
-  --navy-800: #032a6b;
-  --navy-700: #044e95; /* hover do botão forte */
+  /* Azul-marinho: títulos, header, rodapé, faixas de impacto */
+  --navy-950: #050d24;
+  --navy-900: #0a1a3f;
+  --navy-800: #13285a;
+  --navy-700: #1d3a7a;
 
-  --sky-600: #0a68a8; /* texto de destaque sobre branco: contraste 5,6:1 (AA) */
-  --sky-500: #1b9be0; /* ícones e bordas de destaque */
-  --sky-400: #4fd8ff; /* ciano neon da logo */
-  --sky-200: #b5f3ff;
-  --sky-100: #d2eefb; /* chips e fundos de destaque suaves */
-  --sky-50: #e9f4fb; /* faixas de seção suaves */
+  /* Azul elétrico: a ação. #1458e6 sobre branco = 5,9:1 (AA para qualquer tamanho). */
+  --accent: #1458e6;
+  --accent-hover: #0f47c2;
+  --accent-fg: #ffffff;
 
-  --paper: #ffffff; /* fundo principal */
-  --ink: #0b1a33; /* texto de leitura */
-  --ink-soft: #384a69; /* texto secundário: 8,7:1 sobre branco */
-  --line: #c2d8e9; /* bordas */
+  --sky-600: #1458e6; /* links e texto de destaque */
+  --sky-500: #2f7bff; /* ícones, barras, bordas de destaque */
+  --sky-400: #22d3ee; /* ciano: brilho pontual, foco, selos */
+  --sky-200: #a5f0fb;
+  --sky-100: #e7eeff; /* chips e fundos de destaque suaves */
+  --sky-50: #f5f8fd; /* faixas de seção alternadas */
 
-  /* Cor (r g b) dos desenhos em canvas do hero: rede neural */
-  --net-rgb: 4 78 149;
+  --paper: #ffffff;
+  --ink: #0c1838; /* texto de leitura: azul-marinho, não preto */
+  --ink-soft: #4a5878; /* texto secundário: 7,1:1 sobre branco */
+  --line: #e2e8f2; /* bordas de cartão: bem claras */
+  --line-strong: #c3cee0; /* bordas de campo de formulário */
 
-  /* Superfície elevada (cartões) e a ÚNICA faixa escura do site (números). Não invertem como os demais. */
-  --surface: #ffffff;
-  --deep: #001650;
-  --deep-2: #032a6b;
-  --on-deep: #f2f8ff;
-  --on-deep-soft: #a9cdf5;
+  --surface: #ffffff; /* cartões */
+  --deep: #0a1a3f; /* faixas azul-marinho (números, CTA final, rodapé) */
+  --deep-2: #13285a;
+  --on-deep: #f2f6ff;
+  --on-deep-soft: #a9b9da;
 
-  /* Sombras em duas camadas, tingidas de azul-marinho (nunca cinza neutro). */
-  --shadow-rgb: 0 22 80;
-  --elev-card: 0 1px 2px rgb(var(--shadow-rgb) / 0.08), 0 12px 28px -14px rgb(var(--shadow-rgb) / 0.26);
-  --elev-pop: 0 2px 4px rgb(var(--shadow-rgb) / 0.08), 0 26px 50px -20px rgb(var(--shadow-rgb) / 0.4);
   --whatsapp: #0e7a3f; /* verde do WhatsApp escurecido: texto branco com contraste AA */
+
+  /* Profundidade: sombras difusas tingidas de azul-marinho (nunca cinza), grid e spotlight */
+  --shadow-rgb: 10 26 63;
+  --elev-card: 0 1px 2px rgb(var(--shadow-rgb) / 0.04), 0 10px 30px -14px rgb(var(--shadow-rgb) / 0.14);
+  --elev-pop: 0 2px 6px rgb(var(--shadow-rgb) / 0.06), 0 30px 60px -24px rgb(var(--shadow-rgb) / 0.28);
+  --elev-glow: 0 0 0 1px rgb(20 88 230 / 0.1), 0 24px 70px -24px rgb(20 88 230 / 0.45);
+  --grid-line: rgb(10 26 63 / 0.055);
+  --spot: rgb(47 123 255 / 0.09);
+  --glow-a: rgb(47 123 255 / 0.22);
+  --glow-b: rgb(34 211 238 / 0.16);
 
   --background: var(--paper);
   --foreground: var(--ink);
@@ -54,31 +65,40 @@
 }
 
 .dark {
-  --navy-950: #000d33;
-  --navy-900: #ffffff;
-  --navy-800: #eef5ff;
-  --navy-700: #cfe4ff;
+  --navy-950: #030816;
+  --navy-900: #f3f7ff;
+  --navy-800: #e2ebff;
+  --navy-700: #c5d6ff;
 
-  --sky-600: #4fd8ff;
-  --sky-500: #5ac8ff;
-  --sky-400: #4fd8ff;
-  --sky-200: #b5f3ff;
-  --sky-100: #24407f;
-  --sky-50: #1a2f62;
+  --accent: #2563ff;
+  --accent-hover: #3d75ff;
+  --accent-fg: #ffffff;
 
-  --paper: #13244f;
-  --ink: #f1f5fd;
-  --ink-soft: #c3d1ec;
-  --line: #34508f;
+  --sky-600: #7aadff;
+  --sky-500: #5a95ff;
+  --sky-400: #22d3ee;
+  --sky-200: #a5f0fb;
+  --sky-100: #15264d;
+  --sky-50: #0a1531;
 
-  --net-rgb: 181 243 255;
+  --paper: #060d24;
+  --ink: #e4ebfa;
+  --ink-soft: #a1b2d4;
+  --line: #1b2b52;
+  --line-strong: #2c4072;
 
-  --surface: #1d3369;
-  --deep: #0a1838;
-  --deep-2: #13244f;
-  --shadow-rgb: 0 4 20;
-  --elev-card: 0 1px 2px rgb(var(--shadow-rgb) / 0.4), 0 10px 28px -14px rgb(var(--shadow-rgb) / 0.7);
-  --elev-pop: 0 2px 4px rgb(var(--shadow-rgb) / 0.4), 0 24px 48px -20px rgb(var(--shadow-rgb) / 0.8);
+  --surface: #0c1838;
+  --deep: #0b1a42;
+  --deep-2: #13285a;
+
+  --shadow-rgb: 0 3 14;
+  --elev-card: 0 1px 2px rgb(var(--shadow-rgb) / 0.5), 0 12px 32px -16px rgb(var(--shadow-rgb) / 0.8);
+  --elev-pop: 0 2px 6px rgb(var(--shadow-rgb) / 0.5), 0 30px 60px -24px rgb(var(--shadow-rgb) / 0.9);
+  --elev-glow: 0 0 0 1px rgb(90 149 255 / 0.16), 0 24px 80px -24px rgb(37 99 255 / 0.55);
+  --grid-line: rgb(160 190 255 / 0.06);
+  --spot: rgb(90 149 255 / 0.14);
+  --glow-a: rgb(37 99 255 / 0.3);
+  --glow-b: rgb(34 211 238 / 0.14);
   color-scheme: dark;
 }
 
@@ -87,6 +107,9 @@
   --color-navy-900: var(--navy-900);
   --color-navy-800: var(--navy-800);
   --color-navy-700: var(--navy-700);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-fg: var(--accent-fg);
   --color-sky-600: var(--sky-600);
   --color-sky-500: var(--sky-500);
   --color-sky-400: var(--sky-400);
@@ -97,6 +120,7 @@
   --color-ink: var(--ink);
   --color-ink-soft: var(--ink-soft);
   --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
   --color-surface: var(--surface);
   --color-deep: var(--deep);
   --color-deep-2: var(--deep-2);
@@ -105,77 +129,248 @@
   --color-whatsapp: var(--whatsapp);
   --shadow-card: var(--elev-card);
   --shadow-pop: var(--elev-pop);
+  --shadow-glow: var(--elev-glow);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
 
   --font-display: var(--font-display-face), "Arial Narrow", system-ui, sans-serif;
   --font-sans: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-mono-face), ui-monospace, "SFMono-Regular", monospace;
 
-  --radius-card: 10px;
+  /* Raios: um para cartões, um para controles (botões, campos, chips). */
+  --radius-card: 1.125rem;
+  --radius-control: 0.75rem;
+
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-html {
-  scroll-behavior: smooth;
-  -webkit-text-size-adjust: 100%;
-}
-
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: var(--font-sans);
-  font-size: 1.0625rem;
-  line-height: 1.6;
-  text-rendering: optimizeLegibility;
-}
-
-h1,
-h2,
-h3,
-h4 {
-  font-family: var(--font-display);
-  letter-spacing: -0.005em;
-  line-height: 1.02;
-  text-wrap: balance;
-}
-
-p {
-  text-wrap: pretty;
-}
-
-:focus-visible {
-  outline: 3px solid var(--ring);
-  outline-offset: 3px;
-  border-radius: 4px;
-}
-
-::selection {
-  background: var(--sky-400);
-  color: #000d33;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
+/* ---------- Layout: container e ritmo vertical ---------- */
+@utility container-site {
+  width: 100%;
+  max-width: 76rem;
+  margin-inline: auto;
+  padding-inline: 1rem;
+  @media (width >= 40rem) {
+    padding-inline: 1.5rem;
   }
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
+  @media (width >= 64rem) {
+    padding-inline: 2rem;
+  }
+}
+@utility py-section {
+  padding-block: clamp(4.5rem, 9vw, 8rem);
+}
+
+/* ---------- Tipografia ---------- */
+@utility text-display {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(3.25rem, 9vw, 7rem);
+  line-height: 0.9;
+  letter-spacing: -0.012em;
+}
+@utility text-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(2.5rem, 5.6vw, 4.5rem);
+  line-height: 0.95;
+  letter-spacing: -0.008em;
+}
+@utility text-lead {
+  font-size: clamp(1.125rem, 1.6vw, 1.3rem);
+  line-height: 1.55;
+}
+/* Rótulo técnico (mono, caixa alta) acima dos títulos */
+@utility text-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+/* Regras base em @layer base: assim as utilidades do Tailwind (text-display, text-eyebrow...) vencem. */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.005em;
+    line-height: 1.02;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+
+  ::selection {
+    background: var(--sky-400);
+    color: #050d24;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* Lenis (rolagem suave, só desktop com mouse): regras recomendadas pela biblioteca. */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-stopped {
+  overflow: clip;
+}
+
+/* ---------- Fundos de profundidade ---------- */
+/* Grid fino que some nas bordas (hero e cabeçalhos de página) */
+.bg-grid {
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 56px 56px;
+  -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 0%, #000 40%, transparent 100%);
+  mask-image: radial-gradient(ellipse 80% 70% at 50% 0%, #000 40%, transparent 100%);
+}
+/* Glow azul suave (aurora). Animação lenta; desligada em aparelho fraco (.lite) e com movimento reduzido. */
+.glow {
+  background:
+    radial-gradient(closest-side, var(--glow-a), transparent),
+    radial-gradient(closest-side at 70% 60%, var(--glow-b), transparent);
+  filter: blur(40px);
+}
+@keyframes drift {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(3%, -4%, 0) scale(1.06); }
+}
+.glow-animate {
+  animation: drift 14s ease-in-out infinite;
+}
+.lite .glow-animate {
+  animation: none;
+}
+
+/* Faixas azul-marinho: grid claro por cima do azul */
+.bg-deep-grid {
+  background-image:
+    radial-gradient(ellipse 60% 80% at 85% 0%, rgb(47 123 255 / 0.28), transparent 70%),
+    radial-gradient(ellipse 50% 60% at 0% 100%, rgb(34 211 238 / 0.1), transparent 70%),
+    linear-gradient(to right, rgb(255 255 255 / 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(255 255 255 / 0.045) 1px, transparent 1px);
+  background-size: auto, auto, 56px 56px, 56px 56px;
+}
+
+/* ---------- Cartões ---------- */
+/* Cartão padrão: branco, borda 1px clara, sombra difusa. */
+.card {
+  position: relative;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  background: var(--surface);
+  box-shadow: var(--elev-card);
+}
+/* Spotlight: brilho que segue o cursor (posição vem de SiteEffects via --mx/--my). Só com mouse. */
+.spotlight {
+  isolation: isolate;
+}
+.spotlight::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 0%), var(--spot), transparent 60%);
+  transition: opacity 0.35s;
+}
+.spotlight::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  pointer-events: none;
+  padding: 1px;
+  opacity: 0;
+  background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 0%), rgb(47 123 255 / 0.55), transparent 65%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  transition: opacity 0.35s;
+}
+@media (hover: hover) and (pointer: fine) {
+  .spotlight:hover::before,
+  .spotlight:hover::after {
+    opacity: 1;
+  }
+}
+
+/* Cartões e botões que reagem ao mouse. */
+.lift {
+  transition: transform 0.35s var(--ease-out-expo), box-shadow 0.35s var(--ease-out-expo), border-color 0.25s;
+}
+@media (hover: hover) {
+  .lift:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--elev-pop);
   }
 }
 
 /* ---------- Movimento ---------- */
 
-/* Flutuação suave do cérebro. Com prefers-reduced-motion a regra global acima congela a animação. */
-@keyframes float {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-8px); }
-}
-.animate-float {
-  animation: float 5s ease-in-out infinite;
+/* Entrada ao rolar: SiteEffects adiciona .is-in quando o elemento entra na tela.
+   Só esconde quando o JavaScript está ativo (classe .js, posta no <head>), então sem JS tudo aparece. */
+@media (prefers-reduced-motion: no-preference) {
+  .js [data-reveal] {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+    transition:
+      opacity 0.8s var(--ease-out-expo),
+      transform 0.9s var(--ease-out-expo);
+    transition-delay: calc(var(--i, 0) * 70ms);
+  }
+  .js [data-reveal].is-in {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 /* Entrada do hero em CSS puro: aparece sem esperar o JavaScript (melhora o LCP). */
@@ -184,11 +379,29 @@ p {
   to { opacity: 1; transform: none; }
 }
 .rise {
-  animation: rise 0.7s var(--ease-out-expo) both;
+  animation: rise 0.9s var(--ease-out-expo) both;
   animation-delay: var(--d, 0s);
 }
 
-/* Transição entre páginas (template.tsx): entrada curta e discreta. */
+/* Flutuação suave do cérebro. */
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+.animate-float {
+  animation: float 5s ease-in-out infinite;
+}
+
+/* Ponto "pulsando" (indicador do feed de aprovados) */
+@keyframes ping-soft {
+  0% { transform: scale(1); opacity: 0.7; }
+  80%, 100% { transform: scale(2.6); opacity: 0; }
+}
+.ping {
+  animation: ping-soft 1.8s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+/* Transição entre páginas da área logada (template.tsx). */
 @keyframes page-in {
   from { opacity: 0; transform: translateY(10px); }
   to { opacity: 1; transform: none; }
@@ -197,43 +410,54 @@ p {
   animation: page-in 0.35s var(--ease-out-expo) both;
 }
 
-/* Cartões e botões que reagem ao mouse. */
-.lift {
-  transition: transform 0.25s var(--ease-out-expo), box-shadow 0.25s var(--ease-out-expo), border-color 0.2s;
+/* Marquee infinito (faculdades). Pausa no hover; com movimento reduzido vira uma lista quebrada em linhas. */
+@keyframes marquee {
+  to { transform: translate3d(-100%, 0, 0); }
 }
-@media (hover: hover) {
-  .lift:hover {
-    transform: translateY(-2px);
-    box-shadow: var(--elev-card);
+.marquee {
+  display: flex;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+.marquee-track {
+  display: flex;
+  flex-shrink: 0;
+  gap: 0.75rem;
+  padding-right: 0.75rem;
+  animation: marquee var(--marquee-duration, 60s) linear infinite;
+}
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce) {
+  .marquee {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+  .marquee-track {
+    animation: none;
+    flex-wrap: wrap;
+    flex-shrink: 1;
+  }
+  .marquee-track[aria-hidden] {
+    display: none;
   }
 }
 
-/* Vidro líquido: base de desfoque para navegadores sem suporte a backdrop-filter com filtro SVG
-   (Safari, Firefox). Onde há suporte, o estilo inline com url(#container-glass) substitui esta regra. */
+/* Vidro líquido (página de planos): base de desfoque para navegadores sem filtro SVG. */
 .glass-blur {
   -webkit-backdrop-filter: blur(8px);
   backdrop-filter: blur(8px);
 }
 
-/* ---------- Animações ligadas à rolagem (CSS puro, sem JavaScript) ----------
-   Só valem onde o navegador suporta animation-timeline e a pessoa não pediu menos movimento.
-   Sem suporte (ou com movimento reduzido) o conteúdo simplesmente aparece no lugar. */
-@keyframes reveal-in {
-  from { opacity: 0; transform: translateY(10px); }
-  to { opacity: 1; transform: none; }
-}
+/* Barra de progresso de leitura (artigos do blog): acompanha a rolagem da página. */
 @keyframes grow-x {
   from { transform: scaleX(0); }
   to { transform: scaleX(1); }
 }
-@supports (animation-timeline: view()) {
+@supports (animation-timeline: scroll()) {
   @media (prefers-reduced-motion: no-preference) {
-    .reveal {
-      animation: reveal-in linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 25%;
-    }
-    /* Barra de progresso de leitura (artigos do blog): acompanha a rolagem da página. */
     .read-progress {
       transform-origin: left;
       animation: grow-x linear both;
@@ -241,7 +465,7 @@ p {
     }
   }
 }
-@supports not (animation-timeline: view()) {
+@supports not (animation-timeline: scroll()) {
   .read-progress { display: none; }
 }
 
@@ -283,27 +507,10 @@ p {
   }
 }
 
-/* ---------- Listão de aprovados (hero): rola sozinho, pausa com o mouse ou o foco ---------- */
-@keyframes listao {
-  from { transform: translateY(0); }
-  to { transform: translateY(-50%); }
-}
-.listao-track {
-  animation: listao var(--listao-duration, 60s) linear infinite;
-}
-.listao:hover .listao-track,
-.listao:focus-within .listao-track {
-  animation-play-state: paused;
-}
-@media (prefers-reduced-motion: reduce) {
-  .listao-track { animation: none; }
-  .listao { overflow-y: auto; }
-}
-
 /* ---------- Microinterações ---------- */
 /* Seta/ícone que avança quando o link ou cartão recebe hover. */
 .nudge {
-  transition: transform 0.25s var(--ease-out-expo);
+  transition: transform 0.3s var(--ease-out-expo);
 }
 @media (hover: hover) {
   a:hover > .nudge,
@@ -312,6 +519,18 @@ p {
     transform: translateX(4px);
   }
 }
+/* Link de texto com sublinhado que cresce no hover */
+.link-underline {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 0% 1.5px;
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  transition: background-size 0.35s var(--ease-out-expo), color 0.2s;
+}
+.link-underline:hover,
+.group:hover .link-underline {
+  background-size: 100% 1.5px;
+}
 /* Campo de formulário: realce suave no foco e no erro. */
 .field {
   transition: border-color 0.2s, box-shadow 0.2s, background-color 0.2s;
@@ -319,7 +538,7 @@ p {
 .field:focus {
   outline: none;
   border-color: var(--sky-500);
-  box-shadow: 0 0 0 4px rgb(27 155 224 / 0.18);
+  box-shadow: 0 0 0 4px rgb(47 123 255 / 0.16);
 }
 .field[aria-invalid="true"] {
   border-color: #c62828;
@@ -345,50 +564,23 @@ p {
   .success-check { stroke-dashoffset: 0; }
 }
 
-/* Sanfona do FAQ: abre e fecha com altura animada onde o navegador suporta. */
-:root {
-  interpolate-size: allow-keywords;
-}
-details.faq::details-content {
-  block-size: 0;
-  overflow: clip;
-  opacity: 0;
-  transition: block-size 0.3s var(--ease-out-expo), opacity 0.3s, content-visibility 0.3s allow-discrete;
-}
-details.faq[open]::details-content {
-  block-size: auto;
-  opacity: 1;
-}
-details.faq > summary {
-  list-style: none;
-  cursor: pointer;
-}
-details.faq > summary::-webkit-details-marker {
-  display: none;
-}
-details.faq .faq-icon {
-  transition: transform 0.3s var(--ease-out-expo);
-}
-details.faq[open] .faq-icon {
-  transform: rotate(45deg);
-}
-
 /* ---------- Texto longo (artigos do blog, renderizados de Markdown) ---------- */
 .prose {
   max-width: 68ch;
   font-size: 1.125rem;
-  line-height: 1.7;
+  line-height: 1.75;
 }
 .prose > * + * { margin-top: 1.25em; }
-.prose h2 { margin-top: 2em; font-size: 2.25rem; font-weight: 700; color: var(--navy-900); }
-.prose h3 { margin-top: 1.6em; font-size: 1.7rem; font-weight: 600; color: var(--navy-900); }
+.prose h2 { margin-top: 2em; font-size: 2.4rem; font-weight: 700; color: var(--navy-900); }
+.prose h3 { margin-top: 1.6em; font-size: 1.75rem; font-weight: 600; color: var(--navy-900); }
 .prose a { color: var(--sky-600); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
 .prose strong { color: var(--navy-900); }
 .prose ul { list-style: disc; padding-left: 1.4em; }
 .prose ol { list-style: decimal; padding-left: 1.4em; }
 .prose li + li { margin-top: 0.4em; }
+.prose li::marker { color: var(--sky-500); }
 .prose blockquote {
-  border-left: 4px solid var(--sky-400);
+  border-left: 3px solid var(--sky-500);
   padding: 0.25em 0 0.25em 1.1em;
   color: var(--ink-soft);
 }
@@ -396,18 +588,26 @@ details.faq[open] .faq-icon {
 .prose th, .prose td { border-bottom: 1px solid var(--line); padding: 0.6em 0.75em 0.6em 0; text-align: left; }
 .prose th { color: var(--navy-900); }
 .prose hr { border-color: var(--line); margin-block: 2.5em; }
+.prose code { font-family: var(--font-mono); font-size: 0.9em; }
 
-/* ---------- Blocos sobre azul-marinho (faixa de números e rodapé) ----------
-   Dentro de .tone-deep os tokens de texto, destaque e borda ficam claros nos dois temas,
-   então os componentes de sempre (Logo, links, títulos) funcionam sem classes extras. */
+/* ---------- Blocos sobre azul-marinho (faixa de números, CTA final e rodapé) ----------
+   Dentro de .tone-deep os tokens de texto, destaque, borda e superfície ficam claros nos dois temas,
+   então os componentes de sempre (Logo, links, títulos, cartões, botões) funcionam sem classes extras. */
 .tone-deep {
   --navy-900: #ffffff;
-  --navy-700: #cfe4ff;
-  --ink: #eef3fd;
-  --ink-soft: #b4c9ea;
-  --sky-600: #6fdcff;
-  --sky-500: #5ac8ff;
-  --line: rgb(255 255 255 / 0.16);
-  background: var(--deep);
+  --navy-700: #d4e2ff;
+  --paper: var(--deep);
+  --ink: #e9effc;
+  --ink-soft: #aebfdf;
+  --sky-600: #8cc0ff;
+  --sky-500: #6aa6ff;
+  --sky-100: rgb(255 255 255 / 0.08);
+  --sky-50: rgb(255 255 255 / 0.04);
+  --line: rgb(255 255 255 / 0.12);
+  --line-strong: rgb(255 255 255 / 0.22);
+  --surface: rgb(255 255 255 / 0.045);
+  --spot: rgb(120 170 255 / 0.12);
+  --elev-card: 0 1px 0 rgb(255 255 255 / 0.04) inset, 0 20px 50px -30px rgb(0 0 0 / 0.6);
+  background-color: var(--deep);
   color: var(--ink);
 }

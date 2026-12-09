@@ -2,7 +2,7 @@
 
 import { Moon, Sun } from "lucide-react";
 import { useSyncExternalStore } from "react";
-import { cn } from "@/lib/utils";
+import { cn } from "@/lib/cn";
 import { THEME_STORAGE_KEY } from "./theme";
 
 /** O tema vive na classe "dark" do <html>; esta função escuta as mudanças dela. */
@@ -36,12 +36,25 @@ export function ThemeToggle({ className, withLabel = false }: { className?: stri
       aria-label={label}
       title={label}
       className={cn(
-        "inline-flex min-h-11 items-center justify-center gap-2 rounded-[10px] border border-line px-3 text-navy-900 transition-colors hover:bg-sky-100",
+        "group inline-flex min-h-11 items-center justify-center gap-2 rounded-control border border-line bg-surface px-3 text-navy-900 transition-colors hover:border-sky-500 hover:text-sky-600",
         !withLabel && "size-11 px-0",
         className,
       )}
     >
-      {dark ? <Sun className="size-5" aria-hidden /> : <Moon className="size-5" aria-hidden />}
+      <span className="relative grid size-5 place-items-center" aria-hidden>
+        <Sun
+          className={cn(
+            "absolute size-5 transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]",
+            dark ? "rotate-0 scale-100 opacity-100" : "-rotate-90 scale-50 opacity-0",
+          )}
+        />
+        <Moon
+          className={cn(
+            "absolute size-[1.15rem] transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]",
+            dark ? "rotate-90 scale-50 opacity-0" : "rotate-0 scale-100 opacity-100",
+          )}
+        />
+      </span>
       {withLabel && <span className="text-sm font-semibold">{dark ? "Tema claro" : "Tema escuro"}</span>}
     </button>
   );

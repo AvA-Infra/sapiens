@@ -1,9 +1,11 @@
-/** Chave do localStorage onde o tema escolhido fica salvo ("light" | "dark"). Sem valor = segue o sistema. */
+/** Chave do localStorage onde o tema escolhido fica salvo ("light" | "dark"). Sem valor = tema claro. */
 export const THEME_STORAGE_KEY = "sapiens-theme";
 
 /**
  * Roda no <head>, ANTES da primeira pintura (sem "flash" do tema errado).
- * 1) Se a pessoa já escolheu um tema no botão sol/lua, vale a escolha.
- * 2) Senão, segue o sistema operacional (prefers-color-scheme) e acompanha se ele mudar.
+ * 1) Tema: o claro é o padrão. Só fica escuro se a pessoa escolheu no botão sol/lua.
+ * 2) Classe "js": as entradas ao rolar só escondem o conteúdo quando o JavaScript está ativo.
+ * 3) Classe "lite": aparelho fraco (pouca memória ou poucos núcleos) ou economia de dados.
+ *    Desliga os efeitos pesados (aurora animada, rolagem suave, feed animado).
  */
-export const themeScript = `(function(){var k=${JSON.stringify(THEME_STORAGE_KEY)},d=document.documentElement,m=window.matchMedia("(prefers-color-scheme: dark)");function s(){var t=null;try{t=localStorage.getItem(k)}catch(e){}return t}function a(){var t=s();d.classList.toggle("dark",t?t==="dark":m.matches)}a();try{m.addEventListener("change",a)}catch(e){}})();`;
+export const themeScript = `(function(){var d=document.documentElement;d.classList.add("js");var t=null;try{t=localStorage.getItem(${JSON.stringify(THEME_STORAGE_KEY)})}catch(e){}d.classList.toggle("dark",t==="dark");var n=navigator,c=n.connection;if((n.deviceMemory&&n.deviceMemory<4)||(n.hardwareConcurrency&&n.hardwareConcurrency<4)||(c&&c.saveData))d.classList.add("lite")})();`;
