@@ -6,29 +6,37 @@ Site e plataforma de aulas do curso SAPIENS (Campos dos Goytacazes - RJ): págin
 
 ## Rodar localmente
 
-Requer [Node 20+](https://nodejs.org) e [Git](https://git-scm.com).
+Requisitos: [Node 20+](https://nodejs.org) (com npm), [Git](https://git-scm.com) e acesso ao repositório privado [AvA-Infra/sapiens](https://github.com/AvA-Infra/sapiens) (peça o convite no GitHub).
 
 ```bash
-git clone <link-do-repositório>
-cd <pasta-do-repositório>
+git clone https://github.com/AvA-Infra/sapiens.git
+cd sapiens
 npm install
 cp .env.example .env.local   # no PowerShell: Copy-Item .env.example .env.local
 npm run dev                  # http://localhost:3000
 ```
 
-Depois de copiar, preencha o `.env.local` (tabela abaixo). Os valores **não ficam no repositório**: peça ao sócio por um canal seguro (gerenciador de senhas, nunca por e-mail ou chat aberto) ou copie do painel do Supabase em **Project Settings > API**. Para só ver o site público rodando bastam as três variáveis `NEXT_PUBLIC_*` do início do arquivo.
+Depois de copiar, preencha o `.env.local` (tabela abaixo). Os valores **não ficam no repositório**: peça ao sócio por um canal seguro (gerenciador de senhas, nunca por e-mail ou chat aberto) ou copie do painel do Supabase em **Project Settings > API**. Para só ver o site público rodando bastam as três variáveis `NEXT_PUBLIC_*` do início do arquivo. O checkout de demonstração (`/checkout/...` e `/demo/...`) funciona sem nenhuma variável.
 
-### Fluxo de trabalho a dois
+### Branches e Pull Requests
+
+- **`main` = produção.** Todo push na `main` publica o site na Vercel automaticamente. Ninguém trabalha direto nela.
+- Cada mudança é feita numa branch própria, a partir da `main` atualizada, e entra por **Pull Request**:
 
 ```bash
-git pull                     # antes de começar, traga o que o outro fez
+git switch main
+git pull                              # traga o que o outro fez
+git switch -c ajuste-pagina-cursos    # nome curto que diga o que é
 # ...edite...
+npm run lint && npm run typecheck     # antes de subir
 git add -A
-git commit -m "descreva a mudança"
-git push
+git commit -m "Página de cursos: descreva a mudança"
+git push -u origin ajuste-pagina-cursos
 ```
 
-Antes de dar push, rode `npm run lint` e `npm run typecheck`.
+Depois, no GitHub, abra o Pull Request para a `main`. A Vercel gera um **link de prévia** do PR para conferir antes. O outro sócio revisa e faz o merge; só então vai para o ar. Apague a branch depois do merge.
+
+Outras branches do repositório: `redesign`, `redesign-moderno` e `fix/navbar-celular` (versões anteriores do visual), `prototipo` e `checkout-demo` (etapas do checkout de demonstração) e `checkout` (checkout real com Mercado Pago e migrações SQL, **ainda não publicado**: não fazer merge sem combinar).
 
 Scripts: `npm run dev` · `npm run build` · `npm start` · `npm run lint` · `npm run typecheck`.
 
@@ -47,6 +55,7 @@ Nunca commite o `.env.local`. O `.env.example` fica **sem valores**.
 | `NEXT_PUBLIC_TURNSTILE_SITE_KEY` / `TURNSTILE_SECRET_KEY` | público / servidor | Anti-robô do formulário de contato (opcional; sem elas só o honeypot e o tempo mínimo agem) |
 | `VIDEO_PROVIDER`, `BUNNY_STREAM_LIBRARY_ID`, `BUNNY_STREAM_TOKEN_KEY` | só servidor | URLs assinadas e expiráveis do Bunny Stream |
 | `PAYMENT_PROVIDER`, `PAYMENT_WEBHOOK_SECRET` | só servidor | Pagamentos (ainda não ativos) |
+| `NEXT_PUBLIC_CHECKOUT_MODE` | público | `demo` (padrão): checkout de demonstração, sem cobrança. Outro valor desliga a demonstração |
 | `ANTHROPIC_API_KEY`, `ASSISTANT_MODEL` | só servidor | Assistente virtual com IA (opcional; veja abaixo) |
 
 ## Conteúdo editável
@@ -54,7 +63,7 @@ Nunca commite o `.env.local`. O `.env.example` fica **sem valores**.
 Tudo que falta informar está marcado com `[PREENCHER]`.
 
 - `src/config/site.ts`: telefone, endereço, **horários**, e-mail, anos de curso.
-- `src/config/content.ts`: professores, turmas, depoimentos, fotos do espaço.
+- **`src/config/content.ts`: o principal arquivo de conteúdo.** Professores, turmas, depoimentos, fotos do espaço.
 - `src/config/plans.ts`: planos e preços da aba **Planos** (hoje são **exemplos fictícios**; a página fica `noindex` até a escola definir os reais).
 - `src/config/approved-data.ts`: aprovações (geradas do Instagram da escola; revise antes de publicar). Os números da home, o listão do topo e os cartões de área são calculados a partir desta lista.
 - `src/config/faq.ts`: perguntas frequentes. Pergunta com `answer: null` aparece no site apontando para o WhatsApp; ao preencher a resposta ela passa a valer também para o Google e para o assistente.
@@ -128,7 +137,11 @@ Bunny Stream: ative *Embed view token authentication* na biblioteca e copie o *T
 
 Enviados pelo painel do professor, direto do navegador para o bucket privado `materials` (até 25 MB). Os alunos recebem um link assinado válido por 1 hora.
 
-## Pagamentos (preparado, não ativo)
+## Checkout de demonstração
+
+Com `NEXT_PUBLIC_CHECKOUT_MODE=demo` (o padrão), "Quero este curso" leva a `/checkout/[curso]`: login, dados do aluno, pagamento (Pix, cartão ou boleto) e confirmação. **Nada é cobrado nem enviado para fora**: o gateway é simulado em `src/lib/payments/mock.ts` e tudo fica no `localStorage` do navegador (`src/lib/demo`). O botão 🧪 abre o painel de simulação (aprovar, recusar, expirar Pix, resetar), e as áreas `/demo/aluno`, `/demo/admin` e `/demo/professor` refletem as compras. Cartões de teste: `4242 4242 4242 4242` aprova e `4000 0000 0000 0002` recusa; cupom `SAPIENS10`.
+
+## Pagamentos reais (preparado, não ativo)
 
 As tabelas `products` e `orders` existem. A interface `PaymentProvider` (`src/lib/payments/types.ts`) e as rotas `/api/checkout` e `/api/webhooks/payment` são stubs: o webhook já lê o corpo cru e exige assinatura válida. Para ativar, implemente um provedor, registre-o em `src/lib/payments/index.ts` e defina `PAYMENT_PROVIDER` e `PAYMENT_WEBHOOK_SECRET`.
 
@@ -145,7 +158,9 @@ As tabelas `products` e `orders` existem. A interface `PaymentProvider` (`src/li
 
 ## Deploy na Vercel
 
-1. Suba o projeto para um repositório e importe na Vercel (framework: Next.js).
+O projeto `sapiens` da Vercel já está ligado a este repositório: push na `main` publica em produção (https://sapiens28.vercel.app) e cada Pull Request ganha um link de prévia. Para montar do zero:
+
+1. Importe o repositório na Vercel (framework: Next.js).
 2. Cadastre as variáveis de ambiente (Production e Preview). `SUPABASE_SERVICE_ROLE_KEY` e demais segredos só como variáveis do servidor.
 3. Defina `NEXT_PUBLIC_SITE_URL` com o domínio final e configure o domínio. **Enquanto essa variável não existir na Vercel, o site usa o endereço `*.vercel.app` e fica fora do Google (noindex)**, o que é o comportamento desejado para a fase de revisão.
 4. No Supabase, ajuste *Site URL* e *Redirect URLs*.
@@ -158,10 +173,12 @@ As tabelas `products` e `orders` existem. A interface `PaymentProvider` (`src/li
 src/
   app/(public)/         site público: navbar flutuante no topo, fundo branco, rodapé
   app/(app)/            áreas logadas (aluno, professor, admin): sidebar fixa à esquerda
-  app/api/              contato, assistente (IA), checkout (stub), webhooks/payment (stub)
-  components/           brand, hero, layout, player, panel, ui
-  config/               site, content, approved-data, faq, plans, nav
-  lib/                  auth, supabase, video, payments, ratelimit, schemas, ações do servidor
+  app/(checkout)/       checkout de demonstração (/checkout/[curso])
+  app/(demo)/           áreas do aluno, admin e professor da demonstração (/demo/...)
+  app/api/              contato, assistente (IA), webhooks/payment (stub)
+  components/           brand, hero, layout, player, panel, ui, demo (checkout e painel de simulação)
+  config/               site, content, approved-data, faq, plans, nav  <- conteúdo do site
+  lib/                  auth, supabase, video, payments (mock.ts = gateway simulado), demo, ratelimit, schemas, ações do servidor
   proxy.ts              sessão e proteção de rotas
 content/blog/           artigos do blog em Markdown
 supabase/               migrations e seed
