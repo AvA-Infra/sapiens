@@ -6,7 +6,7 @@ Site e plataforma de aulas do curso SAPIENS (Campos dos Goytacazes - RJ): págin
 
 ## Rodar localmente
 
-Requisitos: [Node 20+](https://nodejs.org) (com npm), [Git](https://git-scm.com) e acesso ao repositório privado [AvA-Infra/sapiens](https://github.com/AvA-Infra/sapiens) (peça o convite no GitHub).
+Requisitos: [Node 20+](https://nodejs.org) (com npm), [Git](https://git-scm.com) e uma conta no GitHub com permissão de escrita em [AvA-Infra/sapiens](https://github.com/AvA-Infra/sapiens). O repositório é público: qualquer um consegue clonar, mas só quem é membro da organização AvA-Infra ou colaborador consegue enviar (push). **Por ser público, nunca coloque senhas, chaves ou dados de alunos em arquivos do repositório.**
 
 ```bash
 git clone https://github.com/AvA-Infra/sapiens.git

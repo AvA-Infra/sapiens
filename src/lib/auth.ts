@@ -1,6 +1,7 @@
 import "server-only";
 import { cache } from "react";
 import { redirect } from "next/navigation";
+import { connection } from "next/server";
 import { createClient } from "@/lib/supabase/server";
 import { isSupabaseConfigured } from "@/lib/supabase/env";
 
@@ -12,6 +13,8 @@ export type CurrentUser = { id: string; email: string; nome: string; role: Role 
  * `cache` evita repetir a consulta na mesma requisição.
  */
 export const getCurrentUser = cache(async (): Promise<CurrentUser | null> => {
+  // Sessão é dado de requisição, com ou sem Supabase configurado (senão o build sem .env quebra).
+  await connection();
   if (!isSupabaseConfigured) return null;
   const supabase = await createClient();
   const { data } = await supabase.auth.getClaims();
