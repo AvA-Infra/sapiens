@@ -4,6 +4,7 @@ import { ApprovedTile } from "@/components/approved/ApprovedTile";
 import { AreaCards } from "@/components/AreaCards";
 import { FaqList } from "@/components/FaqList";
 import { Hero } from "@/components/hero/Hero";
+import { HomeCourses } from "@/components/home/HomeCourses";
 import { StatsBand } from "@/components/home/StatsBand";
 import { WhyBento } from "@/components/home/WhyBento";
 import { SpaceGallery } from "@/components/SpaceGallery";
@@ -28,6 +29,9 @@ export default function HomePage() {
         recent={recentApproved.slice(0, 40).map(({ id, name, course, university, year }) => ({ id, name, course, university, year }))}
         total={totals.approvals}
       />
+
+      {/* 1b. Escolha seu curso (cursos publicados no painel) */}
+      <HomeCourses />
 
       {/* 2. Prova social: números + faculdades */}
       {/* Suspense nas ilhas interativas abaixo da dobra: o React hidrata cada uma separadamente,

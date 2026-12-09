@@ -75,6 +75,12 @@
     --dock: 0px;
   }
 }
+/* Página de curso no celular: barra fixa de compra acima do dock (BuyBar). */
+@media (width < 64rem) {
+  .has-buybar {
+    --buybar: 4.75rem;
+  }
+}
 
 .dark {
   --navy-950: #040c18;

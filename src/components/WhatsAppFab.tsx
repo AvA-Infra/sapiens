@@ -21,7 +21,7 @@ export function WhatsAppFab() {
       target="_blank"
       rel="noopener noreferrer"
       aria-label={`Falar com a Sapiens no WhatsApp: ${site.contact.phoneDisplay}`}
-      className="group fixed bottom-[calc(var(--dock)+1rem)] right-[max(1rem,env(safe-area-inset-right))] z-40 sm:right-[max(1.5rem,env(safe-area-inset-right))] lg:bottom-6"
+      className="group fixed bottom-[calc(var(--dock)+var(--buybar,0px)+1rem)] right-[max(1rem,env(safe-area-inset-right))] z-40 sm:right-[max(1.5rem,env(safe-area-inset-right))] lg:bottom-6"
     >
       <span
         role="tooltip"

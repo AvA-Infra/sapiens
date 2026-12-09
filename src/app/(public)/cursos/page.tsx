@@ -6,12 +6,14 @@ import { Button } from "@/components/ui/Button";
 import { PageHeader, Section } from "@/components/ui/Section";
 import { classes } from "@/config/content";
 import { whatsappLink } from "@/config/site";
+import { CatalogGrid } from "@/components/courses/CatalogGrid";
+import { getCatalog } from "@/lib/catalog";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
   title: "Cursos e turmas",
   description:
-    "Turmas e planos da Sapiens Biomédicas para Medicina, saúde e ENEM em Campos dos Goytacazes.",
+    "Cursos da Sapiens Biomédicas para Medicina, saúde e ENEM em Campos dos Goytacazes, com matrícula online.",
   path: "/cursos",
 });
 
@@ -32,19 +34,35 @@ const next = [
   },
 ];
 
-export default function CursosPage() {
+export default async function CursosPage() {
+  // Cursos à venda vêm do banco (painel do admin). Sem nenhum publicado, a página mostra as turmas de content.ts.
+  const courses = await getCatalog();
+  const online = courses.length > 0;
+
   return (
     <>
       <PageHeader
         title="Escolha a turma que cabe na sua rotina."
-        intro="Ainda não há matrícula online. Fale com a gente pelo WhatsApp e garanta sua vaga."
+        intro={
+          online
+            ? "Matrícula online com Pix, cartão parcelado ou boleto: o acesso é liberado assim que o pagamento é confirmado. Prefere falar com a gente? Chame no WhatsApp."
+            : "Fale com a gente pelo WhatsApp e garanta sua vaga."
+        }
         crumbs={[{ label: "Cursos", href: "/cursos" }]}
       >
-        <Button href={whatsappLink()} size="lg">
-          <MessageCircle className="size-5" aria-hidden /> Falar no WhatsApp
+        <Button href={whatsappLink()} size="lg" variant={online ? "secondary" : "primary"}>
+          <MessageCircle className="size-5" aria-hidden /> {online ? "Prefere falar com a gente?" : "Falar no WhatsApp"}
         </Button>
       </PageHeader>
 
+      {online ? (
+        <Section labelledBy="catalogo">
+          <h2 id="catalogo" className="sr-only">
+            Cursos disponíveis
+          </h2>
+          <CatalogGrid courses={courses} />
+        </Section>
+      ) : (
       <Section>
         {/* Cada turma é uma linha do grid de 12: nome à esquerda, ficha e ação à direita. */}
         <ul className="border-t border-line">
@@ -86,6 +104,7 @@ export default function CursosPage() {
           Edite as turmas em <code>src/config/content.ts</code> (lista <code>classes</code>).
         </p>
       </Section>
+      )}
 
       {/* Próximos passos: dois links grandes lado a lado, separados por fio (sem cartões). */}
       <Section tone="soft" compactTop>
