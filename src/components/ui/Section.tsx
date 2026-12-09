@@ -23,6 +23,7 @@ export function Section({
   id,
   labelledBy,
   bordered = false,
+  compactTop = false,
 }: {
   tone?: Tone;
   className?: string;
@@ -31,12 +32,14 @@ export function Section({
   labelledBy?: string;
   /** Fio no topo: separa duas faixas do mesmo tom. */
   bordered?: boolean;
+  /** Menos espaço no topo: logo abaixo do cabeçalho da página. */
+  compactTop?: boolean;
 }) {
   return (
     <section
       id={id}
       aria-labelledby={labelledBy}
-      className={cn("relative scroll-mt-24 py-section", tones[tone], bordered && "border-t border-line")}
+      className={cn("relative scroll-mt-24 py-section", tones[tone], bordered && "border-t border-line", compactTop && "pt-8! sm:pt-12!")}
     >
       <div className={cn("container-site", className)}>{children}</div>
     </section>
