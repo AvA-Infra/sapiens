@@ -165,7 +165,7 @@
 @utility text-display {
   font-family: var(--font-display);
   font-weight: 800;
-  font-size: clamp(3.25rem, 9vw, 7rem);
+  font-size: clamp(3.1rem, 8.4vw, 6.25rem);
   line-height: 0.9;
   letter-spacing: -0.012em;
 }
@@ -359,17 +359,22 @@ html.lenis body {
 /* Entrada ao rolar: SiteEffects adiciona .is-in quando o elemento entra na tela.
    Só esconde quando o JavaScript está ativo (classe .js, posta no <head>), então sem JS tudo aparece. */
 @media (prefers-reduced-motion: no-preference) {
+  /* Usa a propriedade "translate" (não "transform"), para não brigar com o hover dos cartões (.lift),
+     e só atrasa opacity/translate: o hover continua instantâneo. */
   .js [data-reveal] {
     opacity: 0;
-    transform: translate3d(0, 18px, 0);
+    translate: 0 18px;
     transition:
       opacity 0.8s var(--ease-out-expo),
-      transform 0.9s var(--ease-out-expo);
-    transition-delay: calc(var(--i, 0) * 70ms);
+      translate 0.9s var(--ease-out-expo),
+      transform 0.35s var(--ease-out-expo),
+      box-shadow 0.35s var(--ease-out-expo),
+      border-color 0.25s;
+    transition-delay: calc(var(--i, 0) * 70ms), calc(var(--i, 0) * 70ms), 0s, 0s, 0s;
   }
   .js [data-reveal].is-in {
     opacity: 1;
-    transform: none;
+    translate: none;
   }
 }
 
@@ -434,6 +439,9 @@ html.lenis body {
   .marquee {
     -webkit-mask-image: none;
     mask-image: none;
+    max-width: 76rem;
+    margin-inline: auto;
+    padding-inline: 1rem;
   }
   .marquee-track {
     animation: none;

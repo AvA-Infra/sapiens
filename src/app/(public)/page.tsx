@@ -1,200 +1,163 @@
-import Link from "next/link";
-import { MessageCircle } from "lucide-react";
+import type { CSSProperties } from "react";
+import { ArrowUpRight, MapPin, MessageCircle } from "lucide-react";
+import { ApprovedTile } from "@/components/approved/ApprovedTile";
 import { AreaCards } from "@/components/AreaCards";
 import { FaqList } from "@/components/FaqList";
 import { Hero } from "@/components/hero/Hero";
+import { StatsBand } from "@/components/home/StatsBand";
+import { WhyBento } from "@/components/home/WhyBento";
+import { SpaceGallery } from "@/components/SpaceGallery";
+import { Testimonials } from "@/components/Testimonials";
 import { VisitScheduler } from "@/components/VisitScheduler";
 import { Button } from "@/components/ui/Button";
-import { Pending, Section, SectionTitle } from "@/components/ui/Section";
+import { ArrowLink, Eyebrow, Pending, Section, SectionHeader, SectionTitle } from "@/components/ui/Section";
 import { TeacherCard } from "@/components/ui/TeacherCard";
-import { teachers, testimonials } from "@/config/content";
+import { spacePhotos, teachers, testimonials } from "@/config/content";
 import { faqs } from "@/config/faq";
-import { site, whatsappLink } from "@/config/site";
-import { areas, recentApproved, totals } from "@/lib/approved-stats";
-
-const textLink =
-  "inline-flex min-h-11 items-center font-semibold text-sky-600 underline decoration-sky-400 decoration-2 underline-offset-4 hover:text-navy-900";
+import { mapsLink, site, whatsappLink } from "@/config/site";
+import { areas, recentApproved, totals, universityRanking } from "@/lib/approved-stats";
 
 export default function HomePage() {
-  const approvedPreview = recentApproved.slice(0, 12);
-  const teachersPreview = teachers.slice(0, 3);
-  const rating = site.googleRating.toFixed(1).replace(".", ",");
+  const approvedPreview = recentApproved.slice(0, 8);
   const years = site.stats.yearsOfCourse;
 
   return (
     <>
+      {/* 1. Hero */}
       <Hero recent={recentApproved.slice(0, 40)} total={totals.approvals} />
 
-      {/* Números em uma frase, sobre azul-marinho */}
-      <section className="tone-deep" aria-labelledby="numeros">
-        <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-20">
-          <h2 id="numeros" className="max-w-4xl text-4xl font-semibold leading-[1.1] sm:text-5xl lg:text-6xl">
-            {totals.approvals} aprovações publicadas, {totals.medicine} delas em Medicina, em {totals.institutions}{" "}
-            instituições diferentes.
-          </h2>
-          <p className="mt-6 max-w-2xl text-lg text-ink-soft">
-            Cada uma está no Instagram da escola, com nome, curso e faculdade. Nota {rating} nas avaliações do Google.
-            {years === null && (
+      {/* 2. Prova social: números + faculdades */}
+      <StatsBand
+        stats={[
+          { value: totals.approvals, label: "Aprovações", note: "publicadas no Instagram da escola" },
+          { value: totals.medicine, label: "Em Medicina", note: "o foco da casa" },
+          { value: totals.institutions, label: "Instituições", note: "públicas e particulares" },
+        ]}
+        universities={universityRanking}
+      />
+
+      {/* 3. Por que a Sapiens */}
+      <Section labelledBy="porque">
+        <SectionHeader
+          id="porque"
+          eyebrow="Por que a Sapiens"
+          title="Curso de Biomédicas num endereço que você já conhece."
+          intro={
+            years === null ? (
               <>
-                {" "}
-                <span className="font-semibold text-sky-600">[PREENCHER]</span> anos de curso.
+                Perto de você, com resultado publicado e conversa olho no olho.{" "}
+                <span className="font-mono text-sm text-sky-600">[PREENCHER]</span> anos de curso.
               </>
-            )}
-            {years !== null && <> São {years} anos de curso.</>}
-          </p>
-          <Link href="/quem-cursa-aprova" className={`${textLink} mt-4`}>
-            Ver o mural completo
-          </Link>
-        </div>
-      </section>
-
-      {/* Proposta de valor: afirmação à esquerda, fatos verificáveis à direita */}
-      <Section labelledBy="proposta">
-        <div className="grid gap-10 lg:grid-cols-[1fr_1.1fr] lg:gap-20">
-          <SectionTitle id="proposta">Curso de Biomédicas num endereço que você já conhece.</SectionTitle>
-          <dl className="divide-y divide-line border-y border-line">
-            <div className="py-6">
-              <dt className="font-display text-2xl font-bold text-navy-900">No Centro, dentro do Shopping Avenida 28</dt>
-              <dd className="mt-1 text-ink-soft">
-                {site.address.street}. Você passa, conhece o espaço e conversa pessoalmente antes de decidir.
-              </dd>
-            </div>
-            <div className="py-6">
-              <dt className="font-display text-2xl font-bold text-navy-900">Nota {rating} no Google</dt>
-              <dd className="mt-1 text-ink-soft">A avaliação de quem já estudou aqui está pública para você conferir.</dd>
-            </div>
-            <div className="py-6">
-              <dt className="font-display text-2xl font-bold text-navy-900">Plataforma online a caminho</dt>
-              <dd className="mt-1 text-ink-soft">
-                Videoaulas, materiais e acompanhamento do seu progresso, no mesmo lugar em que você já estuda.
-              </dd>
-            </div>
-          </dl>
-        </div>
+            ) : (
+              <>Perto de você, com resultado publicado e conversa olho no olho. São {years} anos de curso.</>
+            )
+          }
+        />
+        <WhyBento medicine={totals.medicine} total={totals.approvals} />
       </Section>
 
-      {/* Áreas de atuação, com os números reais de cada uma */}
+      {/* 4. Áreas */}
       <Section tone="soft" labelledBy="areas">
-        <SectionTitle id="areas" className="max-w-3xl">
-          Medicina na frente, e espaço para toda a área da saúde.
-        </SectionTitle>
-        <div className="mt-10">
-          <AreaCards areas={areas} />
-        </div>
+        <SectionHeader
+          id="areas"
+          eyebrow="Áreas"
+          title="Medicina na frente, e espaço para toda a área da saúde."
+          intro="Os números de cada área vêm das aprovações publicadas. Toque em uma para ver o mural já filtrado."
+          className="mb-14"
+        />
+        <AreaCards areas={areas} />
       </Section>
 
-      {/* O curso */}
-      <Section labelledBy="destaques">
-        <div className="grid gap-10 lg:grid-cols-[1.4fr_1fr] lg:gap-20">
-          <div>
-            <SectionTitle id="destaques">Preparação para Medicina, saúde e ENEM</SectionTitle>
-            <p className="mt-5 max-w-lg text-lg text-ink-soft">
-              Turmas, horários e valores estão na página de cursos. Se preferir, a gente explica tudo pelo WhatsApp.
-            </p>
-            <Link href="/cursos" className={`${textLink} mt-4 text-lg`}>
-              Ver turmas
-            </Link>
-          </div>
-          <div className="border-l-2 border-sky-400 pl-6 lg:mt-3">
-            <h3 className="text-3xl font-bold text-navy-900">Conheça o espaço</h3>
-            <p className="mt-2 text-ink-soft">Salas, ambiente de estudo e como chegar até a gente.</p>
-            <Link href="/estrutura" className={`${textLink} mt-3`}>
-              Ver a estrutura
-            </Link>
-          </div>
-        </div>
+      {/* 5. Quem passou */}
+      <Section labelledBy="aprovados">
+        <SectionHeader
+          id="aprovados"
+          eyebrow="Mural"
+          title="Quem passou"
+          intro="As aprovações mais recentes. O mural completo tem filtros por área, faculdade e ano."
+          action={{ href: "/quem-cursa-aprova", label: "Ver mural completo" }}
+          className="mb-14"
+        />
+        {approvedPreview.length === 0 ? (
+          <Pending>
+            Adicione os aprovados reais em <code>src/config/content.ts</code> (nome, curso, universidade, ano).
+          </Pending>
+        ) : (
+          <ul className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+            {approvedPreview.map((a, i) => (
+              <li key={a.id} data-reveal style={{ "--i": i % 4 } as CSSProperties}>
+                <ApprovedTile a={a} />
+              </li>
+            ))}
+          </ul>
+        )}
       </Section>
 
-      {/* Prévia de aprovados */}
-      <Section tone="soft" labelledBy="aprovados">
-        <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-2">
-          <SectionTitle id="aprovados">Quem passou</SectionTitle>
-          <Link href="/quem-cursa-aprova" className={textLink}>
-            Ver mural completo
-          </Link>
-        </div>
-        <div className="mt-10">
-          {approvedPreview.length === 0 ? (
-            <Pending>Adicione os aprovados reais em <code>src/config/content.ts</code> (nome, curso, universidade, ano).</Pending>
-          ) : (
-            <ul className="grid gap-x-10 sm:grid-cols-2 lg:grid-cols-3">
-              {approvedPreview.map((a) => (
-                <li key={a.id} className="flex items-baseline justify-between gap-4 border-t border-line py-3.5">
-                  <span>
-                    <span className="font-display text-2xl font-bold text-navy-900">{a.name}</span>
-                    <span className="ml-2 text-ink-soft">{a.course}</span>
-                  </span>
-                  <span className="shrink-0 text-sm font-semibold text-sky-600">
-                    {a.university}
-                    {a.year ? ` ${a.year}` : ""}
-                  </span>
-                </li>
-              ))}
-            </ul>
-          )}
-        </div>
-      </Section>
-
-      {/* Prévia de professores */}
-      <Section labelledBy="professores">
-        <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-2">
-          <SectionTitle id="professores">Quem dá aula</SectionTitle>
-          <Link href="/sobre" className={textLink}>
-            Conhecer a equipe
-          </Link>
-        </div>
-        <div className="mt-10 grid gap-10 lg:grid-cols-3">
-          {teachersPreview.map((t) => (
-            <TeacherCard key={t.id} teacher={t} />
+      {/* 6. Equipe */}
+      <Section tone="soft" labelledBy="professores">
+        <SectionHeader
+          id="professores"
+          eyebrow="Equipe"
+          title="Quem dá aula"
+          action={{ href: "/sobre", label: "Conhecer a equipe" }}
+          className="mb-14"
+        />
+        <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+          {teachers.slice(0, 3).map((t, i) => (
+            <TeacherCard key={t.id} teacher={t} index={i} />
           ))}
         </div>
       </Section>
 
-      {/* Depoimentos */}
-      <Section tone="soft" labelledBy="depoimentos">
-        <SectionTitle id="depoimentos" className="max-w-2xl">
-          O que dizem os alunos
-        </SectionTitle>
-        <div className="mt-10">
-          {testimonials.length === 0 ? (
-            <Pending>Inclua depoimentos reais e autorizados em <code>src/config/content.ts</code>.</Pending>
-          ) : (
-            <div className="grid gap-x-16 gap-y-12 md:grid-cols-2">
-              {testimonials.map((t) => (
-                <figure key={t.id} className="border-l-2 border-sky-400 pl-6">
-                  <blockquote className="font-display text-3xl font-semibold leading-tight text-navy-900">“{t.text}”</blockquote>
-                  <figcaption className="mt-4 text-ink-soft">
-                    <strong className="text-navy-900">{t.author}</strong>, {t.role}
-                  </figcaption>
-                </figure>
-              ))}
-            </div>
-          )}
-        </div>
+      {/* 7. Depoimentos */}
+      <Section labelledBy="depoimentos">
+        <SectionHeader id="depoimentos" eyebrow="Depoimentos" title="O que dizem os alunos" className="mb-14" />
+        <Testimonials items={testimonials} />
       </Section>
 
-      {/* Perguntas frequentes */}
+      {/* 8. Estrutura */}
+      <Section tone="soft" labelledBy="espaco">
+        <SectionHeader
+          id="espaco"
+          eyebrow="Estrutura"
+          title="Conheça o espaço"
+          intro="Salas, ambiente de estudo e como chegar até a gente."
+          action={{ href: "/estrutura", label: "Ver a estrutura" }}
+          className="mb-14"
+        />
+        <SpaceGallery photos={spacePhotos} limit={5} />
+      </Section>
+
+      {/* 9. Dúvidas */}
       <Section labelledBy="duvidas">
-        <div className="grid gap-10 lg:grid-cols-[1fr_1.5fr] lg:gap-16">
-          <div>
+        <div className="grid gap-12 lg:grid-cols-[1fr_1.45fr] lg:gap-16">
+          <div className="lg:sticky lg:top-28 lg:self-start" data-reveal>
+            <Eyebrow>Dúvidas</Eyebrow>
             <SectionTitle id="duvidas">O que mais perguntam para a gente</SectionTitle>
-            <Link href="/duvidas" className={`${textLink} mt-4`}>
+            <p className="mt-5 max-w-md text-lead text-ink-soft">Se a sua não estiver aqui, pergunte pelo WhatsApp.</p>
+            <ArrowLink href="/duvidas" className="mt-4">
               Ver todas as perguntas
-            </Link>
+            </ArrowLink>
           </div>
-          <FaqList items={faqs.slice(0, 6)} />
+          <div data-reveal style={{ "--i": 1 } as CSSProperties}>
+            <FaqList items={faqs.slice(0, 6)} />
+          </div>
         </div>
       </Section>
 
-      {/* Agendar visita + contato */}
-      <Section tone="soft" labelledBy="visita" id="agendar-visita">
-        <div className="grid items-start gap-10 lg:grid-cols-[1fr_1.1fr] lg:gap-16">
-          <div>
-            <SectionTitle id="visita">Vamos conversar sobre a sua prova?</SectionTitle>
-            <p className="mt-5 max-w-md text-lg text-ink-soft">
-              Escolha um dia para conhecer o espaço e tirar suas dúvidas pessoalmente. Se preferir, chame direto no WhatsApp.
+      {/* 10. CTA final: agendar visita */}
+      <Section tone="deep" labelledBy="visita" id="agendar-visita">
+        <div className="grid items-center gap-12 lg:grid-cols-[1fr_1.05fr] lg:gap-20">
+          <div data-reveal>
+            <Eyebrow>Agende sua visita</Eyebrow>
+            <h2 id="visita" className="text-display text-navy-900 [font-size:clamp(3rem,7vw,5.5rem)]">
+              Vamos conversar sobre a sua prova?
+            </h2>
+            <p className="mt-6 max-w-md text-lead text-ink-soft">
+              Escolha um dia para conhecer o espaço e tirar suas dúvidas pessoalmente. Se preferir, chame direto no
+              WhatsApp.
             </p>
-            <div className="mt-8 flex flex-wrap gap-3">
+            <div className="mt-9 flex flex-wrap gap-3">
               <Button href={whatsappLink()} size="lg">
                 <MessageCircle className="size-5" aria-hidden /> Falar no WhatsApp
               </Button>
@@ -202,8 +165,24 @@ export default function HomePage() {
                 Outras formas de contato
               </Button>
             </div>
+            <a
+              href={mapsLink()}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group mt-10 flex max-w-md items-start gap-3 border-t border-line pt-6 text-ink-soft hover:text-navy-900"
+            >
+              <MapPin className="mt-0.5 size-5 shrink-0 text-sky-500" aria-hidden />
+              <span>
+                {site.address.street}, {site.address.district}. {site.address.reference}.
+                <span className="mt-1 flex items-center gap-1 text-sm font-semibold text-sky-600">
+                  Como chegar <ArrowUpRight className="size-3.5" aria-hidden />
+                </span>
+              </span>
+            </a>
           </div>
-          <VisitScheduler />
+          <div data-reveal style={{ "--i": 1 } as CSSProperties}>
+            <VisitScheduler />
+          </div>
         </div>
       </Section>
     </>

@@ -1,56 +1,75 @@
-import { MessageCircle, Star } from "lucide-react";
+import type { CSSProperties } from "react";
+import { ArrowRight, MapPin, MessageCircle, Star } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import type { Approved } from "@/config/content";
 import { site, whatsappLink } from "@/config/site";
-import { Listao } from "./Listao";
+import { ApprovedFeed } from "./ApprovedFeed";
+
+const d = (ms: number) => ({ "--d": `${ms}ms` }) as CSSProperties;
 
 /**
- * Primeira dobra: promessa à esquerda, prova à direita (o listão com as aprovações reais).
- * Sem efeitos de fundo nem animação de entrada: o que chama atenção é a lista de nomes.
- * A ação principal é o WhatsApp, que é por onde a matrícula acontece.
+ * Primeira dobra: promessa à esquerda, prova à direita (o feed com as aprovações reais).
+ * Entrada em CSS puro (.rise), sem esperar o JavaScript: o título é o LCP da página.
+ * Fundo: grid fino + glow azul suave atrás do feed. A ação principal é o WhatsApp.
  */
 export function Hero({ recent, total }: { recent: Approved[]; total: number }) {
   const rating = site.googleRating.toFixed(1).replace(".", ",");
 
   return (
-    <section className="border-b border-line bg-paper" aria-labelledby="hero-title">
-      <div className="mx-auto grid max-w-6xl items-center gap-12 px-4 pb-14 pt-10 sm:px-6 sm:pt-14 lg:grid-cols-[1.25fr_1fr] lg:gap-16 lg:pb-20 lg:pt-20">
+    <section className="relative isolate overflow-hidden bg-paper" aria-labelledby="hero-title">
+      <div aria-hidden className="bg-grid absolute inset-0 -z-10" />
+      <div className="container-site grid items-center gap-14 pb-20 pt-10 sm:pt-16 lg:grid-cols-[1.15fr_1fr] lg:gap-16 lg:pb-28 lg:pt-20">
         <div>
-          <p className="font-semibold text-sky-600">
-            Curso de Biomédicas no Shopping Avenida 28, Centro de Campos
+          <p
+            className="rise inline-flex items-center gap-2 rounded-full border border-line bg-surface/80 py-1.5 pl-2 pr-3.5 text-[0.8rem] text-ink-soft sm:text-sm shadow-card backdrop-blur"
+            style={d(0)}
+          >
+            <span className="grid size-6 place-items-center rounded-full bg-sky-100 text-sky-600">
+              <MapPin className="size-3.5" aria-hidden />
+            </span>
+            {site.address.reference}, Centro de Campos
           </p>
 
-          <h1 id="hero-title" className="mt-4 text-[3.4rem] font-bold text-navy-900 sm:text-7xl xl:text-[5.25rem]">
-            A vaga na área da saúde começa em Campos.
+          <h1 id="hero-title" className="rise mt-7 text-display text-navy-900" style={d(60)}>
+            A vaga na área da saúde <span className="text-sky-600">começa em Campos.</span>
           </h1>
 
-          <p className="mt-6 max-w-xl text-lg text-ink-soft sm:text-xl">
+          <p className="rise mt-7 max-w-xl text-lead text-ink-soft" style={d(120)}>
             Preparação para Medicina, outras carreiras da saúde e ENEM, no Centro de Campos dos Goytacazes. Veja quem já
             passou e escolha sua turma.
           </p>
 
-          <div className="mt-8 flex flex-wrap gap-3">
+          <div className="rise mt-9 flex flex-wrap gap-3" style={d(180)}>
             <Button href={whatsappLink()} size="lg">
               <MessageCircle className="size-5" aria-hidden /> Falar no WhatsApp
             </Button>
-            <Button href="/cursos" variant="secondary" size="lg">
-              Conheça o curso
+            <Button href="/quem-cursa-aprova" variant="secondary" size="lg" className="group">
+              Ver aprovados <ArrowRight className="nudge size-5" aria-hidden />
             </Button>
           </div>
 
-          <p className="mt-8 flex items-center gap-3 text-ink-soft">
-            <span className="flex gap-0.5 text-sky-500" aria-hidden>
-              {[0, 1, 2, 3, 4].map((i) => (
-                <Star key={i} className="size-5 fill-current" />
-              ))}
-            </span>
-            <span>
-              <strong className="text-navy-900">Nota {rating}</strong> nas avaliações do Google
-            </span>
-          </p>
+          <div className="rise mt-10 flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-line pt-6" style={d(240)}>
+            <p className="flex items-center gap-3">
+              <span className="flex gap-0.5 text-sky-500" aria-hidden>
+                {[0, 1, 2, 3, 4].map((i) => (
+                  <Star key={i} className="size-4 fill-current" />
+                ))}
+              </span>
+              <span className="text-ink-soft">
+                <strong className="font-semibold text-navy-900">Nota {rating}</strong> no Google
+              </span>
+            </p>
+            <span aria-hidden className="hidden h-4 w-px bg-line-strong sm:block" />
+            <p className="text-ink-soft">
+              <strong className="font-semibold text-navy-900">{total}</strong> aprovações publicadas
+            </p>
+          </div>
         </div>
 
-        <Listao items={recent} total={total} />
+        <div className="rise relative" style={d(200)}>
+          <div aria-hidden className="glow glow-animate absolute -inset-x-10 -inset-y-14 -z-10 opacity-90" />
+          <ApprovedFeed items={recent} total={total} />
+        </div>
       </div>
     </section>
   );

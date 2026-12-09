@@ -44,7 +44,15 @@ export const approved: Approved[] = instagramApproved.map((a) => ({
   instagram: { id: a.id, type: a.type },
 }));
 
-export type Testimonial = { id: string; author: string; role: string; text: string };
+export type Testimonial = {
+  id: string;
+  author: string;
+  role: string;
+  text: string;
+  /** Opcional: vídeo do depoimento (arquivo em /public ou URL .mp4) e a imagem de capa. */
+  video?: string;
+  poster?: string;
+};
 
 /** Só depoimentos reais e autorizados. */
 export const testimonials: Testimonial[] = [
@@ -64,7 +72,8 @@ export const classes: CourseClass[] = [
   { id: "turma-2", name: "[PREENCHER nome da turma]", target: "[PREENCHER público]", schedule: "[PREENCHER]", price: "[PREENCHER]" },
 ];
 
-export type Photo = { src: string; alt: string };
+/** Foto do espaço. `blurDataURL` é opcional: sem ele, aparece um desfoque azul neutro enquanto carrega. */
+export type Photo = { src: string; alt: string; blurDataURL?: string };
 
 /** Fotos do espaço físico. Coloque os arquivos em /public/estrutura. */
 export const spacePhotos: Photo[] = [];

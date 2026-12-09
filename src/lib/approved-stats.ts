@@ -63,3 +63,12 @@ export const totals = {
 
 /** Aprovações mais recentes primeiro (a lista de origem já vem do post mais novo para o mais antigo). */
 export const recentApproved = [...approved].sort((a, b) => (b.year ?? 0) - (a.year ?? 0));
+
+/**
+ * Instituições por número de aprovações (para o marquee e os filtros).
+ * Publicações com duas faculdades ("FMC e FMP") contam para as duas.
+ */
+export const universityRanking = tally(approved.flatMap((a) => a.university.split(/\s+e\s+/))).map(([label, count]) => ({
+  label,
+  count,
+}));
