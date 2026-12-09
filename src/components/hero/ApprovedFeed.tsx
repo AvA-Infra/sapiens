@@ -20,7 +20,10 @@ function initials(name: string) {
     .toUpperCase();
 }
 
-type Row = { key: string; a: Approved; fresh: boolean };
+/** Só o que o feed mostra: o resto dos dados (Instagram, foto, depoimento) não vai para o navegador. */
+export type FeedItem = Pick<Approved, "id" | "name" | "course" | "university" | "year">;
+
+type Row = { key: string; a: FeedItem; fresh: boolean };
 
 /**
  * Feed das aprovações publicadas: a cada poucos segundos uma nova entra no topo, como um placar.
@@ -31,7 +34,7 @@ type Row = { key: string; a: Approved; fresh: boolean };
  * - o cartão sai da tela ou a aba fica em segundo plano;
  * - há "reduzir movimento" ou o aparelho é fraco (classe .lite): aí vira uma lista parada.
  */
-export function ApprovedFeed({ items, total }: { items: Approved[]; total: number }) {
+export function ApprovedFeed({ items, total }: { items: FeedItem[]; total: number }) {
   // Uma linha a mais que o visível: é a que "sai" por baixo.
   const [rows, setRows] = useState<Row[]>(() => items.slice(0, ROWS + 1).map((a) => ({ key: a.id, a, fresh: false })));
   const [paused, setPaused] = useState(false);

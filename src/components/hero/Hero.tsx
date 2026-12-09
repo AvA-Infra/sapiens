@@ -1,7 +1,7 @@
 import type { CSSProperties } from "react";
 import { ArrowRight, MapPin, MessageCircle, Star } from "lucide-react";
 import { Button } from "@/components/ui/Button";
-import type { Approved } from "@/config/content";
+import type { FeedItem } from "./ApprovedFeed";
 import { site, whatsappLink } from "@/config/site";
 import { ApprovedFeed } from "./ApprovedFeed";
 
@@ -12,7 +12,7 @@ const d = (ms: number) => ({ "--d": `${ms}ms` }) as CSSProperties;
  * Entrada em CSS puro (.rise), sem esperar o JavaScript: o título é o LCP da página.
  * Fundo: grid fino + glow azul suave atrás do feed. A ação principal é o WhatsApp.
  */
-export function Hero({ recent, total }: { recent: Approved[]; total: number }) {
+export function Hero({ recent, total }: { recent: FeedItem[]; total: number }) {
   const rating = site.googleRating.toFixed(1).replace(".", ",");
 
   return (

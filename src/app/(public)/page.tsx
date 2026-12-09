@@ -24,7 +24,10 @@ export default function HomePage() {
   return (
     <>
       {/* 1. Hero */}
-      <Hero recent={recentApproved.slice(0, 40)} total={totals.approvals} />
+      <Hero
+        recent={recentApproved.slice(0, 40).map(({ id, name, course, university, year }) => ({ id, name, course, university, year }))}
+        total={totals.approvals}
+      />
 
       {/* 2. Prova social: números + faculdades */}
       {/* Suspense nas ilhas interativas abaixo da dobra: o React hidrata cada uma separadamente,
