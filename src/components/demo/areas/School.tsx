@@ -66,7 +66,7 @@ export function AdminDashboard({ courses }: { courses: CheckoutCourse[] }) {
       </div>
 
       <div className="mt-10 grid gap-10 lg:grid-cols-12">
-        <section aria-labelledby="por-curso" className="lg:col-span-5">
+        <section aria-labelledby="por-curso" className="min-w-0 lg:col-span-5">
           <h2 id="por-curso" className="text-xl font-bold text-navy-900">Vendas por curso no mês</h2>
           <ul className="mt-4 space-y-4">
             {byCourse.map((b) => (
@@ -85,7 +85,7 @@ export function AdminDashboard({ courses }: { courses: CheckoutCourse[] }) {
           </ul>
         </section>
 
-        <section aria-labelledby="ultimos" className="lg:col-span-7">
+        <section aria-labelledby="ultimos" className="min-w-0 lg:col-span-7">
           <h2 id="ultimos" className="text-xl font-bold text-navy-900">Últimos pedidos</h2>
           <ul className="mt-4 divide-y divide-line border-y border-line">
             {all.slice(0, 8).map((o) => (
