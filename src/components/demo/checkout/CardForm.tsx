@@ -37,7 +37,7 @@ function CardPreview({ card, flipped }: { card: CardData; flipped: boolean }) {
   return (
     <div aria-hidden className="card-3d mx-auto w-full max-w-[22rem]">
       <div className="card-3d-inner relative aspect-[1.586] w-full" data-flipped={flipped}>
-        <div className="card-face absolute inset-0 flex flex-col justify-between rounded-2xl bg-[linear-gradient(135deg,#0B2545_0%,#1F4FBF_70%,#3E9BE0_100%)] p-5 text-white shadow-pop">
+        <div className="card-face absolute inset-0 flex flex-col justify-between rounded-2xl card-skin p-5 text-white shadow-pop">
           <div className="flex items-start justify-between">
             <span className="h-8 w-11 rounded-md bg-[linear-gradient(135deg,#f5d77a,#c9a227)] opacity-90" />
             <span className="text-xs font-semibold uppercase tracking-[0.2em] text-white/70">Crédito</span>
@@ -54,7 +54,7 @@ function CardPreview({ card, flipped }: { card: CardData; flipped: boolean }) {
             </span>
           </div>
         </div>
-        <div className="card-face card-back absolute inset-0 flex flex-col justify-center gap-4 rounded-2xl bg-[linear-gradient(135deg,#1F4FBF_0%,#0B2545_100%)] text-white shadow-pop">
+        <div className="card-face card-back absolute inset-0 flex flex-col justify-center gap-4 rounded-2xl card-skin-back text-white shadow-pop">
           <span className="h-10 w-full bg-navy-900/90" />
           <div className="flex items-center gap-3 px-5">
             <span className="h-9 flex-1 rounded bg-white/85" />

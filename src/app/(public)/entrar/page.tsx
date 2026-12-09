@@ -1,38 +1,30 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { LoginForm } from "@/components/AuthForm";
-import { PageHeader, Pending, Section } from "@/components/ui/Section";
+import { DemoLoginForm } from "@/components/enroll/DemoAuth";
+import { AuthShell } from "@/components/enroll/AuthShell";
 import { safeNext } from "@/lib/auth";
+import { isDemoMode } from "@/lib/demo/mode";
 import { isSupabaseConfigured } from "@/lib/supabase/env";
 
 export const metadata: Metadata = { title: "Entrar", robots: { index: false } };
 
+/** Sem Supabase (ou no modo demonstração) o login é o da demonstração, guardado no navegador. */
+const demo = isDemoMode || !isSupabaseConfigured;
+
 // searchParams é dado de requisição: lido dentro de um Suspense (Cache Components).
 async function Form({ searchParams }: { searchParams: Promise<{ next?: string }> }) {
   const { next } = await searchParams;
-  // Vazio quando ninguém pediu destino: aí o login decide (professor vai ao painel, aluno aos cursos).
-  return <LoginForm next={next ? safeNext(next) : ""} />;
+  const dest = next ? safeNext(next) : "";
+  return demo ? <DemoLoginForm next={dest} /> : <LoginForm next={dest} />;
 }
 
 export default function EntrarPage({ searchParams }: PageProps<"/entrar">) {
   return (
-    <>
-      <PageHeader title="Entrar" crumbs={[{ label: "Entrar", href: "/entrar" }]} />
-      <Section compactTop>
-        <div className="card max-w-lg p-6 sm:p-8">
-          {!isSupabaseConfigured && (
-            <div className="mb-6">
-              <Pending>
-                Login desativado: faltam <code>NEXT_PUBLIC_SUPABASE_URL</code> e{" "}
-                <code>NEXT_PUBLIC_SUPABASE_ANON_KEY</code> no <code>.env.local</code>.
-              </Pending>
-            </div>
-          )}
-          <Suspense fallback={<p className="text-ink-soft">Carregando...</p>}>
-            <Form searchParams={searchParams as Promise<{ next?: string }>} />
-          </Suspense>
-        </div>
-      </Section>
-    </>
+    <AuthShell title="Bom te ver de volta." lead="Entre para continuar a aula de onde você parou.">
+      <Suspense fallback={<div className="skeleton h-80" aria-label="Carregando" />}>
+        <Form searchParams={searchParams as Promise<{ next?: string }>} />
+      </Suspense>
+    </AuthShell>
   );
 }

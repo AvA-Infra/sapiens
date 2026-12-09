@@ -146,6 +146,7 @@
   --color-surface-2: var(--surface-2);
   --color-course: var(--primary);
   --color-on-course: var(--on-primary);
+  --color-course-deep: var(--course-deep, var(--surface-2));
   --shadow-card: var(--elev-card);
   --shadow-pop: var(--elev-pop);
   --shadow-glow: var(--elev-glow);
@@ -816,4 +817,28 @@ html[data-intro="play"] .intro-cover {
   }
   li:nth-child(2) .nucleus-glow { animation-delay: -1.5s; }
   li:nth-child(3) .nucleus-glow { animation-delay: -3s; }
+}
+
+/* Cartão desenhado do checkout: tinge com a cor do curso (fora de um curso, petróleo). */
+.card-skin {
+  background:
+    radial-gradient(120% 90% at 100% 0%, color-mix(in oklab, var(--course, #4fd8c4) 55%, transparent), transparent 60%),
+    linear-gradient(135deg, #06141a 0%, var(--course-deep, #0c2f2c) 100%);
+  border: 1px solid color-mix(in oklab, var(--course, #4fd8c4) 30%, transparent);
+}
+.card-skin-back {
+  background: linear-gradient(135deg, var(--course-deep, #0c2f2c) 0%, #06141a 100%);
+  border: 1px solid color-mix(in oklab, var(--course, #4fd8c4) 30%, transparent);
+}
+
+/* Troca de etapa (matrícula, área do aluno): sobe e aparece. */
+@keyframes step-in {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
+.reveal-in {
+  animation: step-in 0.5s var(--ease-out-expo) both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .reveal-in { animation: none; }
 }
