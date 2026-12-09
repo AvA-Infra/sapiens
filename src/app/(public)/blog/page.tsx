@@ -4,13 +4,14 @@ import type { CSSProperties } from "react";
 import { ArrowRight, Clock } from "lucide-react";
 import { PageHeader, Pending, Section } from "@/components/ui/Section";
 import { formatDate, getPosts } from "@/lib/blog";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Blog",
   description:
     "Artigos da Sapiens sobre ENEM, redação e preparação para Medicina: como a prova funciona e como organizar os estudos.",
-  alternates: { canonical: "/blog" },
-};
+  path: "/blog",
+});
 
 function Meta({ topic, date, minutes }: { topic: string; date: string; minutes: number }) {
   return (

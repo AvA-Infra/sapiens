@@ -8,11 +8,11 @@ import { site } from "@/config/site";
 import "./globals.css";
 
 // Títulos em Barlow Condensed: grotesca estreita, na mesma linha do "SAPIENS" da logo oficial.
-// O peso 800 é o dos títulos gigantes (hero e cabeçalhos de página).
+// O peso 800 é o dos títulos gigantes (hero e cabeçalhos de página). Só os pesos usados, para baixar menos arquivos.
 const display = Barlow_Condensed({
   variable: "--font-display-face",
   subsets: ["latin"],
-  weight: ["500", "600", "700", "800"],
+  weight: ["600", "700", "800"],
   display: "swap",
 });
 
@@ -27,7 +27,7 @@ const body = Figtree({
 const mono = Geist_Mono({
   variable: "--font-mono-face",
   subsets: ["latin"],
-  weight: ["400", "500"],
+  weight: ["400"],
   display: "swap",
 });
 

@@ -4,12 +4,14 @@ import { HeartHandshake, Target } from "lucide-react";
 import { Eyebrow, PageHeader, Pending, Section, SectionHeader, SectionTitle } from "@/components/ui/Section";
 import { TeacherCard } from "@/components/ui/TeacherCard";
 import { teachers } from "@/config/content";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  alternates: { canonical: "/sobre" },
+export const metadata: Metadata = pageMetadata({
   title: "Sobre e equipe",
-  description: "A história da Sapiens Biomédicas, nossos valores e os professores que dão aula no Centro de Campos.",
-};
+  description:
+    "A história da Sapiens Biomédicas, nossos valores e os professores que dão aula no Centro de Campos.",
+  path: "/sobre",
+});
 
 export default function SobrePage() {
   return (

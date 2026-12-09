@@ -9,12 +9,14 @@ import { PageHeader, Pending, Section } from "@/components/ui/Section";
 import { approved } from "@/config/content";
 import { site, whatsappLink } from "@/config/site";
 import { totals } from "@/lib/approved-stats";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  alternates: { canonical: "/quem-cursa-aprova" },
+export const metadata: Metadata = pageMetadata({
   title: "Quem cursa, aprova",
-  description: "Aprovações de alunos da Sapiens em Medicina e em outros cursos, com as publicações originais do Instagram.",
-};
+  description:
+    "Aprovações de alunos da Sapiens em Medicina e em outros cursos, com as publicações originais do Instagram.",
+  path: "/quem-cursa-aprova",
+});
 
 export default function QuemCursaAprovaPage() {
   const stats = [

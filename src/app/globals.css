@@ -270,12 +270,13 @@ html.lenis body {
   -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 0%, #000 40%, transparent 100%);
   mask-image: radial-gradient(ellipse 80% 70% at 50% 0%, #000 40%, transparent 100%);
 }
-/* Glow azul suave (aurora). Animação lenta; desligada em aparelho fraco (.lite) e com movimento reduzido. */
+/* Glow azul suave (aurora). Só degradês (sem filter: blur, que custa caro para pintar no celular).
+   Animação lenta; desligada em aparelho fraco (.lite) e com movimento reduzido. */
 .glow {
   background:
-    radial-gradient(closest-side, var(--glow-a), transparent),
-    radial-gradient(closest-side at 70% 60%, var(--glow-b), transparent);
-  filter: blur(40px);
+    radial-gradient(closest-side, var(--glow-a), rgb(0 0 0 / 0) 100%),
+    radial-gradient(closest-side at 70% 60%, var(--glow-b), rgb(0 0 0 / 0) 100%);
+  will-change: transform;
 }
 @keyframes drift {
   0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
@@ -387,6 +388,16 @@ html.lenis body {
   animation: rise 0.9s var(--ease-out-expo) both;
   animation-delay: var(--d, 0s);
 }
+/* Títulos grandes (LCP): só sobem, sem começar invisíveis. Um elemento com opacity 0 não conta
+   como pintado para o Largest Contentful Paint, o que atrasaria a métrica. */
+@keyframes rise-y {
+  from { transform: translateY(var(--rise-y, 18px)); }
+  to { transform: none; }
+}
+.rise-text {
+  animation: rise-y 0.9s var(--ease-out-expo) both;
+  animation-delay: var(--d, 0s);
+}
 
 /* Flutuação suave do cérebro. */
 @keyframes float {
@@ -395,6 +406,39 @@ html.lenis body {
 }
 .animate-float {
   animation: float 5s ease-in-out infinite;
+}
+
+/* Feed de aprovados do hero: cada linha desliza até a posição nova (transform, na GPU)
+   e a que acabou de chegar entra com fade vindo de cima (propriedade translate, separada do transform). */
+.feed-row {
+  transition: transform 0.6s var(--ease-out-expo);
+}
+@keyframes feed-in {
+  from { opacity: 0; translate: 0 -24px; }
+  to { opacity: 1; translate: none; }
+}
+.feed-row-in {
+  animation: feed-in 0.6s var(--ease-out-expo) both;
+}
+
+/* Menu em tela cheia (celular): abre "descendo" (clip-path) e fecha subindo; links entram em sequência. */
+@keyframes menu-in {
+  from { clip-path: inset(0 0 100% 0); }
+  to { clip-path: inset(0 0 0 0); }
+}
+@keyframes menu-out {
+  from { clip-path: inset(0 0 0 0); opacity: 1; }
+  to { clip-path: inset(0 0 100% 0); opacity: 0.6; }
+}
+.menu-panel[data-state="open"] {
+  animation: menu-in 0.5s var(--ease-out-expo) both;
+}
+.menu-panel[data-state="closing"] {
+  animation: menu-out 0.28s cubic-bezier(0.7, 0, 0.84, 0) both;
+}
+.menu-panel[data-state="open"] .menu-item {
+  animation: rise 0.5s var(--ease-out-expo) both;
+  animation-delay: calc(80ms + var(--i, 0) * 40ms);
 }
 
 /* Ponto "pulsando" (indicador do feed de aprovados) */

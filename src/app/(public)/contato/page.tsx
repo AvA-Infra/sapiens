@@ -6,12 +6,14 @@ import { ContactForm } from "@/components/ContactForm";
 import { MapEmbed } from "@/components/MapEmbed";
 import { PageHeader, Section } from "@/components/ui/Section";
 import { mapsLink, site, whatsappLink } from "@/config/site";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  alternates: { canonical: "/contato" },
+export const metadata: Metadata = pageMetadata({
   title: "Contato e localização",
-  description: "Fale com a Sapiens por WhatsApp, telefone, Instagram ou formulário. Av. Vinte e Oito de Março, 574, Campos dos Goytacazes.",
-};
+  description:
+    "Fale com a Sapiens por WhatsApp, telefone, Instagram ou formulário. Av. Vinte e Oito de Março, 574, Campos dos Goytacazes.",
+  path: "/contato",
+});
 
 export default function ContatoPage() {
   const { address, contact } = site;

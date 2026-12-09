@@ -30,11 +30,11 @@ export function Hero({ recent, total }: { recent: Approved[]; total: number }) {
             {site.address.reference}, Centro de Campos
           </p>
 
-          <h1 id="hero-title" className="rise mt-7 text-display text-navy-900" style={d(60)}>
+          <h1 id="hero-title" className="rise-text mt-7 text-display text-navy-900" style={d(0)}>
             A vaga na área da saúde <span className="text-sky-600">começa em Campos.</span>
           </h1>
 
-          <p className="rise mt-7 max-w-xl text-lead text-ink-soft" style={d(120)}>
+          <p className="rise-text mt-7 max-w-xl text-lead text-ink-soft" style={d(40)}>
             Preparação para Medicina, outras carreiras da saúde e ENEM, no Centro de Campos dos Goytacazes. Veja quem já
             passou e escolha sua turma.
           </p>

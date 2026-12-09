@@ -31,7 +31,7 @@ export function ApprovedTile({ a, className, children }: { a: Approved; classNam
           <span
             aria-hidden
             className={cn(
-              "grid size-12 place-items-center rounded-full font-mono text-sm font-medium",
+              "grid size-12 place-items-center rounded-full font-mono text-sm",
               area === "medicina" ? "bg-accent text-accent-fg" : "bg-sky-100 text-sky-600",
             )}
           >

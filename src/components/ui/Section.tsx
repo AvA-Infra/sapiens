@@ -174,11 +174,11 @@ export function PageHeader({
         {crumbs && <Breadcrumb items={crumbs} />}
         <div className={crumbs ? "mt-10 sm:mt-14" : "mt-6"}>
           <Eyebrow className="rise">{eyebrow}</Eyebrow>
-          <h1 className="rise max-w-5xl text-display text-navy-900 [font-size:clamp(2.5rem,7.4vw,5.75rem)] [overflow-wrap:break-word]" style={{ "--d": "60ms" } as CSSProperties}>
+          <h1 className="rise-text max-w-5xl text-display text-navy-900 [font-size:clamp(2.5rem,7.4vw,5.75rem)] [overflow-wrap:break-word]" style={{ "--d": "60ms" } as CSSProperties}>
             {title}
           </h1>
           {intro && (
-            <p className="rise mt-6 max-w-2xl text-lead text-ink-soft" style={{ "--d": "120ms" } as CSSProperties}>
+            <p className="rise-text mt-6 max-w-2xl text-lead text-ink-soft" style={{ "--d": "60ms" } as CSSProperties}>
               {intro}
             </p>
           )}
@@ -197,7 +197,7 @@ export function PageHeader({
 export function Pending({ children, className }: { children: ReactNode; className?: string }) {
   return (
     <p className={cn("min-w-0 rounded-card border border-dashed border-sky-500/50 bg-sky-50 p-5 text-ink-soft [overflow-wrap:anywhere]", className)}>
-      <span className="mr-2 font-mono text-sm font-medium text-sky-600">[PREENCHER]</span>
+      <span className="mr-2 font-mono text-sm text-sky-600">[PREENCHER]</span>
       {children}
     </p>
   );

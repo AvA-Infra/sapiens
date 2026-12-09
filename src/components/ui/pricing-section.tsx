@@ -63,7 +63,7 @@ export default function PricingSection() {
       <div className="flex flex-wrap items-center justify-between gap-6">
         {plansAreExamples && (
           <p className="max-w-xl rounded-card border border-dashed border-sky-500/50 bg-sky-50 p-4 text-ink-soft">
-            <strong className="mr-1.5 font-mono text-sm font-medium text-sky-600">[EXEMPLO]</strong>
+            <strong className="mr-1.5 font-mono text-sm text-sky-600">[EXEMPLO]</strong>
             Os planos, valores e benefícios abaixo são fictícios, só para mostrar como a página vai ficar. A escola ainda vai
             definir os reais.
           </p>
@@ -139,7 +139,7 @@ export default function PricingSection() {
                       >
                         {included ? <Check className="size-3.5" aria-hidden /> : <Minus className="size-3.5" aria-hidden />}
                       </span>
-                      <span className={cn(included ? "text-ink" : "text-ink-soft/70 line-through")}>
+                      <span className={cn(included ? "text-ink" : "text-ink-soft line-through")}>
                         {b}
                         <span className="sr-only">{included ? " (incluído)" : " (não incluído)"}</span>
                       </span>

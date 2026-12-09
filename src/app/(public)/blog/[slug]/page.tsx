@@ -22,7 +22,15 @@ export async function generateMetadata({ params }: PageProps<"/blog/[slug]">): P
     title: post.title,
     description: post.description,
     alternates: { canonical: `/blog/${post.slug}` },
-    openGraph: { type: "article", title: post.title, description: post.description, publishedTime: post.date },
+    openGraph: {
+      type: "article",
+      locale: "pt_BR",
+      url: `/blog/${post.slug}`,
+      title: post.title,
+      description: post.description,
+      publishedTime: post.date,
+    },
+    twitter: { card: "summary_large_image", title: post.title, description: post.description },
   };
 }
 

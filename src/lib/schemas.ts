@@ -1,5 +1,9 @@
 import { z } from "zod";
 
+// A CSP do site bloqueia eval (sem unsafe-eval). Sem isto, o zod testa new Function() no navegador
+// e o Chrome registra uma violação de CSP no console. jitless = valida sem compilar código.
+z.config({ jitless: true });
+
 /** Schema do formulário de contato. Usado no cliente (UX) e no servidor (segurança). */
 export const contactSchema = z.object({
   name: z.string().trim().min(2, "Informe seu nome").max(100, "Nome muito longo"),

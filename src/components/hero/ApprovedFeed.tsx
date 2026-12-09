@@ -2,15 +2,13 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
 import { ArrowRight, Pause, Play } from "lucide-react";
 import type { Approved } from "@/config/content";
 import { cn } from "@/lib/cn";
 
-const ROWS = 5;
+const ROWS = 5; // linhas visíveis
 const ROW_H = 68; // px: altura fixa de cada linha, então o cartão nunca muda de tamanho (sem layout shift)
 const TICK = 2600;
-const ease = [0.16, 1, 0.3, 1] as const;
 
 function initials(name: string) {
   return name
@@ -22,24 +20,27 @@ function initials(name: string) {
     .toUpperCase();
 }
 
-type Row = { key: string; a: Approved };
+type Row = { key: string; a: Approved; fresh: boolean };
 
 /**
  * Feed das aprovações publicadas: a cada poucos segundos uma nova entra no topo, como um placar.
- * É uma vitrine das publicações reais (não é "ao vivo"). Para quando:
+ * É uma vitrine das publicações reais (não é "ao vivo").
+ * Animação só em CSS (transform, roda na GPU): cada linha desliza até a sua posição e a nova entra
+ * com fade; a que sai desce para fora da área visível. Para quando:
  * - a pessoa passa o mouse ou foca o cartão, ou aperta o botão de pausa (WCAG 2.2.2);
  * - o cartão sai da tela ou a aba fica em segundo plano;
  * - há "reduzir movimento" ou o aparelho é fraco (classe .lite): aí vira uma lista parada.
  */
 export function ApprovedFeed({ items, total }: { items: Approved[]; total: number }) {
-  const [rows, setRows] = useState<Row[]>(() => items.slice(0, ROWS).map((a) => ({ key: a.id, a })));
+  // Uma linha a mais que o visível: é a que "sai" por baixo.
+  const [rows, setRows] = useState<Row[]>(() => items.slice(0, ROWS + 1).map((a) => ({ key: a.id, a, fresh: false })));
   const [paused, setPaused] = useState(false);
   const [hover, setHover] = useState(false);
   const [visible, setVisible] = useState(false);
   // "Parado" = reduzir movimento ou aparelho fraco. Só é conhecido no navegador: começa como false
   // (igual ao HTML do servidor) e é lido depois da hidratação, evitando diferença entre servidor e cliente.
   const [still, setStill] = useState(false);
-  const next = useRef(ROWS);
+  const next = useRef(ROWS + 1);
   const tick = useRef(0);
   const box = useRef<HTMLDivElement>(null);
 
@@ -48,13 +49,8 @@ export function ApprovedFeed({ items, total }: { items: Approved[]; total: numbe
     const read = () => setStill(mq.matches || document.documentElement.classList.contains("lite"));
     const t = setTimeout(read, 0);
     mq.addEventListener("change", read);
-    const el = box.current;
-    if (!el) return () => {
-      clearTimeout(t);
-      mq.removeEventListener("change", read);
-    };
     const io = new IntersectionObserver(([e]) => setVisible(e.isIntersecting), { threshold: 0.2 });
-    io.observe(el);
+    if (box.current) io.observe(box.current);
     return () => {
       clearTimeout(t);
       mq.removeEventListener("change", read);
@@ -71,12 +67,10 @@ export function ApprovedFeed({ items, total }: { items: Approved[]; total: numbe
       const a = items[next.current % items.length];
       next.current += 1;
       tick.current += 1;
-      setRows((r) => [{ key: `${a.id}-${tick.current}`, a }, ...r].slice(0, ROWS));
+      setRows((r) => [{ key: `${a.id}-${tick.current}`, a, fresh: true }, ...r.map((x) => ({ ...x, fresh: false }))].slice(0, ROWS + 1));
     }, TICK);
     return () => clearInterval(id);
   }, [running, items]);
-
-  const animated = !still;
 
   return (
     <div
@@ -98,7 +92,7 @@ export function ApprovedFeed({ items, total }: { items: Approved[]; total: numbe
             <p className="mt-1 font-mono text-xs text-ink-soft">{total} no Instagram da escola</p>
           </div>
         </div>
-        {animated && (
+        {!still && (
           <button
             type="button"
             onClick={() => setPaused((p) => !p)}
@@ -115,44 +109,37 @@ export function ApprovedFeed({ items, total }: { items: Approved[]; total: numbe
         style={{ height: ROWS * ROW_H }}
         aria-label={`Aprovações mais recentes, de um total de ${total}`}
       >
-        <AnimatePresence initial={false} mode="popLayout">
-          {rows.map(({ key, a }, i) => (
-            <motion.li
-              key={key}
-              layout={animated ? "position" : false}
-              initial={animated ? { opacity: 0, y: -ROW_H / 2, scale: 0.98 } : false}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={animated ? { opacity: 0, transition: { duration: 0.25 } } : undefined}
-              transition={{ duration: 0.6, ease }}
-              className="absolute inset-x-0 flex items-center gap-3.5 border-b border-line/70 px-5"
-              style={{ height: ROW_H, top: i * ROW_H }}
-            >
-              <span
-                aria-hidden
-                className={cn(
-                  "grid size-9 shrink-0 place-items-center rounded-full font-mono text-[0.7rem] font-medium",
-                  a.course === "Medicina" ? "bg-accent text-accent-fg" : "bg-sky-100 text-sky-600",
-                )}
-              >
-                {initials(a.name)}
-              </span>
-              <span className="min-w-0 flex-1">
-                <span className="block truncate font-display text-[1.3rem] font-bold leading-tight text-navy-900">
-                  {a.name}
-                </span>
-                <span className="block truncate text-sm text-ink-soft">
-                  {a.course} <span className="text-line-strong">·</span>{" "}
-                  <span className="font-semibold text-sky-600">{a.university}</span>
-                </span>
-              </span>
-              {a.year && (
-                <span className="shrink-0 rounded-full border border-line px-2 py-0.5 font-mono text-xs text-ink-soft">
-                  {a.year}
-                </span>
+        {rows.map(({ key, a, fresh }, i) => (
+          <li
+            key={key}
+            aria-hidden={i >= ROWS || undefined}
+            className={cn(
+              "feed-row absolute inset-x-0 top-0 flex items-center gap-3.5 border-b border-line/70 px-5",
+              fresh && "feed-row-in",
+            )}
+            style={{ height: ROW_H, transform: `translateY(${i * ROW_H}px)` }}
+          >
+            <span
+              aria-hidden
+              className={cn(
+                "grid size-9 shrink-0 place-items-center rounded-full font-mono text-[0.7rem]",
+                a.course === "Medicina" ? "bg-accent text-accent-fg" : "bg-sky-100 text-sky-600",
               )}
-            </motion.li>
-          ))}
-        </AnimatePresence>
+            >
+              {initials(a.name)}
+            </span>
+            <span className="min-w-0 flex-1">
+              <span className="block truncate font-display text-[1.3rem] font-bold leading-tight text-navy-900">{a.name}</span>
+              <span className="block truncate text-sm text-ink-soft">
+                {a.course} <span className="text-line-strong">·</span>{" "}
+                <span className="font-semibold text-sky-600">{a.university}</span>
+              </span>
+            </span>
+            {a.year && (
+              <span className="shrink-0 rounded-full border border-line px-2 py-0.5 font-mono text-xs text-ink-soft">{a.year}</span>
+            )}
+          </li>
+        ))}
         {/* Esmaece a última linha */}
         <span aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-surface to-transparent" />
       </ul>

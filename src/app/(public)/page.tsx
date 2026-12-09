@@ -1,4 +1,4 @@
-import type { CSSProperties } from "react";
+import { Suspense, type CSSProperties } from "react";
 import { ArrowUpRight, MapPin, MessageCircle } from "lucide-react";
 import { ApprovedTile } from "@/components/approved/ApprovedTile";
 import { AreaCards } from "@/components/AreaCards";
@@ -27,14 +27,18 @@ export default function HomePage() {
       <Hero recent={recentApproved.slice(0, 40)} total={totals.approvals} />
 
       {/* 2. Prova social: números + faculdades */}
-      <StatsBand
-        stats={[
-          { value: totals.approvals, label: "Aprovações", note: "publicadas no Instagram da escola" },
-          { value: totals.medicine, label: "Em Medicina", note: "o foco da casa" },
-          { value: totals.institutions, label: "Instituições", note: "públicas e particulares" },
-        ]}
-        universities={universityRanking}
-      />
+      {/* Suspense nas ilhas interativas abaixo da dobra: o React hidrata cada uma separadamente,
+          em tarefas menores, sem travar o celular (menos Total Blocking Time). */}
+      <Suspense>
+        <StatsBand
+          stats={[
+            { value: totals.approvals, label: "Aprovações", note: "publicadas no Instagram da escola" },
+            { value: totals.medicine, label: "Em Medicina", note: "o foco da casa" },
+            { value: totals.institutions, label: "Instituições", note: "públicas e particulares" },
+          ]}
+          universities={universityRanking}
+        />
+      </Suspense>
 
       {/* 3. Por que a Sapiens */}
       <Section labelledBy="porque">
@@ -65,7 +69,9 @@ export default function HomePage() {
           intro="Os números de cada área vêm das aprovações publicadas. Toque em uma para ver o mural já filtrado."
           className="mb-14"
         />
-        <AreaCards areas={areas} />
+        <Suspense>
+          <AreaCards areas={areas} />
+        </Suspense>
       </Section>
 
       {/* 5. Quem passou */}
@@ -140,7 +146,9 @@ export default function HomePage() {
             </ArrowLink>
           </div>
           <div data-reveal style={{ "--i": 1 } as CSSProperties}>
-            <FaqList items={faqs.slice(0, 6)} />
+            <Suspense>
+              <FaqList items={faqs.slice(0, 6)} />
+            </Suspense>
           </div>
         </div>
       </Section>
@@ -181,7 +189,9 @@ export default function HomePage() {
             </a>
           </div>
           <div data-reveal style={{ "--i": 1 } as CSSProperties}>
-            <VisitScheduler />
+            <Suspense>
+              <VisitScheduler />
+            </Suspense>
           </div>
         </div>
       </Section>

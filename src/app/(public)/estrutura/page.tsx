@@ -7,12 +7,14 @@ import { Button } from "@/components/ui/Button";
 import { PageHeader, Section, SectionHeader } from "@/components/ui/Section";
 import { isPlaceholder, spacePhotos } from "@/config/content";
 import { mapsLink, site } from "@/config/site";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  alternates: { canonical: "/estrutura" },
+export const metadata: Metadata = pageMetadata({
   title: "Estrutura e localização",
-  description: "Conheça o espaço da Sapiens no Shopping Avenida 28, no Centro de Campos dos Goytacazes, e veja como chegar.",
-};
+  description:
+    "Conheça o espaço da Sapiens no Shopping Avenida 28, no Centro de Campos dos Goytacazes, e veja como chegar.",
+  path: "/estrutura",
+});
 
 export default function EstruturaPage() {
   const { address, hours } = site;

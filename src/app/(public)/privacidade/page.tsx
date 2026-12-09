@@ -1,8 +1,13 @@
 import type { Metadata } from "next";
 import { PageHeader, Section } from "@/components/ui/Section";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  alternates: { canonical: "/privacidade" }, title: "Política de privacidade" };
+export const metadata: Metadata = pageMetadata({
+  title: "Política de privacidade",
+  description:
+    "Como a Sapiens Biomédicas coleta, usa e protege seus dados pessoais, conforme a LGPD.",
+  path: "/privacidade",
+});
 
 const h2 = "text-3xl font-bold text-navy-900";
 
@@ -13,7 +18,7 @@ export default function PrivacidadePage() {
       <Section compactTop>
         <div className="max-w-3xl space-y-5 text-lg">
           <p className="rounded-card border border-dashed border-sky-500/50 bg-sky-50 p-4 text-base text-ink-soft">
-            <strong className="font-mono text-sm font-medium text-sky-600">[PREENCHER]</strong> Rascunho técnico. Revise com a escola (e, de preferência, com um
+            <strong className="font-mono text-sm text-sky-600">[PREENCHER]</strong> Rascunho técnico. Revise com a escola (e, de preferência, com um
             advogado) antes de publicar: razão social, CNPJ e canal do encarregado de dados.
           </p>
 

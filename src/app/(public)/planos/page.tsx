@@ -1,13 +1,16 @@
 import type { Metadata } from "next";
 import { PageHeader, Section } from "@/components/ui/Section";
 import PricingSection from "@/components/ui/pricing-section";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+// Planos de EXEMPLO: fora do Google até a escola definir os reais (veja src/config/plans.ts).
+export const metadata: Metadata = pageMetadata({
   title: "Planos",
-  description: "Planos da Sapiens Biomédicas: Mensal, Semestral e Anual Reta Final.",
-  // Planos de EXEMPLO: fora do Google até a escola definir os reais (veja src/config/plans.ts).
-  robots: { index: false, follow: false },
-};
+  description:
+    "Planos da Sapiens Biomédicas: Mensal, Semestral e Anual Reta Final.",
+  path: "/planos",
+  noindex: true,
+});
 
 export default function PlanosPage() {
   return (

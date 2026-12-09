@@ -87,7 +87,7 @@ function AreaTabs({ value, onChange, counts }: { value: AreaId | null; onChange:
               />
             )}
             <span className="relative">{a.label}</span>
-            <span className={cn("relative font-mono text-xs", active ? "text-sky-600" : "text-ink-soft/80")}>
+            <span className={cn("relative font-mono text-xs", active ? "text-sky-600" : "text-ink-soft")}>
               {counts[a.id ?? "all"] ?? 0}
             </span>
           </button>
@@ -280,6 +280,7 @@ export function ApprovedWall({ items }: { items: Approved[] }) {
         )}
       </div>
 
+      <h2 className="sr-only">Lista de aprovados</h2>
       {sorted.length === 0 ? (
         <div className="mt-6 flex flex-col items-center rounded-card border border-dashed border-line-strong px-6 py-16 text-center">
           <SearchX className="size-8 text-sky-500" aria-hidden />

@@ -6,12 +6,14 @@ import { Button } from "@/components/ui/Button";
 import { PageHeader, Section } from "@/components/ui/Section";
 import { classes } from "@/config/content";
 import { whatsappLink } from "@/config/site";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  alternates: { canonical: "/cursos" },
+export const metadata: Metadata = pageMetadata({
   title: "Cursos e turmas",
-  description: "Turmas e planos da Sapiens Biomédicas para Medicina, saúde e ENEM em Campos dos Goytacazes.",
-};
+  description:
+    "Turmas e planos da Sapiens Biomédicas para Medicina, saúde e ENEM em Campos dos Goytacazes.",
+  path: "/cursos",
+});
 
 const next = [
   {

@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { CalendarCheck, Check } from "lucide-react";
 import { WhatsAppIcon } from "@/components/WhatsAppFab";
 import { whatsappLink } from "@/config/site";
@@ -48,7 +47,6 @@ export function VisitScheduler() {
   const [name, setName] = useState("");
   const [day, setDay] = useState<string | null>(null);
   const [period, setPeriod] = useState<string | null>(null);
-  const reduce = useReducedMotion();
 
   const ready = day !== null && period !== null;
   const message =
@@ -120,19 +118,12 @@ export function VisitScheduler() {
         <WhatsAppIcon className="size-5" /> Pedir horário pelo WhatsApp
       </button>
       <div className="mt-3 min-h-12 text-sm text-ink-soft" aria-live="polite">
-        <AnimatePresence mode="wait" initial={false}>
-          <motion.p
-            key={ready ? `${day}-${period}` : "pending"}
-            initial={reduce ? false : { opacity: 0, y: 4 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={reduce ? undefined : { opacity: 0, y: -4 }}
-            transition={{ duration: 0.2 }}
-          >
+        {/* A chave nova recria o parágrafo, e a classe .rise faz a troca com um fade curto (CSS). */}
+        <p key={ready ? `${day}-${period}` : "pending"} className="rise [--rise-y:4px] [animation-duration:0.3s]">
             {ready
               ? `Vamos abrir o WhatsApp com o pedido para ${day.toLowerCase()} à ${period.toLowerCase()}. A escola confirma o horário na conversa.`
               : "Escolha o dia e o período para continuar."}
-          </motion.p>
-        </AnimatePresence>
+        </p>
       </div>
     </form>
   );

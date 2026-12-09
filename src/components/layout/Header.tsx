@@ -2,8 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Suspense, useEffect, useRef, useState } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { Suspense, useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from "react";
 import { ArrowUpRight, LogIn, Menu, MessageCircle, X } from "lucide-react";
 import { InstagramIcon } from "@/components/brand/InstagramIcon";
 import { Logo } from "@/components/brand/Logo";
@@ -14,35 +13,87 @@ import { site, whatsappLink } from "@/config/site";
 import { cn } from "@/lib/cn";
 import { startScroll, stopScroll } from "@/lib/lenis";
 
-const ease = [0.16, 1, 0.3, 1] as const;
-
 const isActive = (pathname: string, href: string) =>
   href === "/" ? pathname === "/" : pathname !== "" && pathname.startsWith(href);
 
-/** Links horizontais. O indicador do link ativo desliza entre os itens (layoutId). */
+/**
+ * Links horizontais. Um "pill" desliza até o link ativo e acompanha o mouse entre os itens.
+ * Sem biblioteca: a posição é medida no navegador e aplicada direto no estilo (transform + width, com transição CSS).
+ */
 function BarLinks({ pathname }: { pathname: string }) {
-  const reduce = useReducedMotion();
+  const listRef = useRef<HTMLUListElement>(null);
+  const pillRef = useRef<HTMLSpanElement>(null);
+  const [hovered, setHovered] = useState<string | null>(null);
+  const active = nav.find((i) => isActive(pathname, i.href))?.href ?? null;
+  const target = hovered ?? active;
+
+  const targetRef = useRef(target);
+
+  // Mede o link alvo e posiciona o pill. "instant" = sem transição (primeira vez, ou ajuste por fonte/tamanho).
+  const place = (instant: boolean) => {
+    const pill = pillRef.current;
+    const t = targetRef.current;
+    const el = t ? listRef.current?.querySelector<HTMLElement>(`[data-href="${t}"]`) : null;
+    if (!pill) return;
+    if (!el) {
+      pill.style.opacity = "0";
+      return;
+    }
+    pill.style.transition = instant || pill.style.opacity !== "1" ? "none" : "";
+    // Posição relativa à lista (o pill é absoluto dentro dela). Dimensões de layout, sem transforms.
+    const list = listRef.current!;
+    const x = el.getBoundingClientRect().left - list.getBoundingClientRect().left - list.clientLeft;
+    pill.style.width = `${el.offsetWidth}px`;
+    pill.style.transform = `translateX(${x}px)`;
+    pill.style.opacity = "1";
+  };
+  const placeRef = useRef(place);
+
+  useLayoutEffect(() => {
+    targetRef.current = target;
+    placeRef.current = place;
+    place(false);
+  });
+
+  // A largura dos links muda quando a fonte da web termina de carregar ou a janela muda de tamanho.
+  useEffect(() => {
+    const list = listRef.current;
+    if (!list) return;
+    const ro = new ResizeObserver(() => placeRef.current(true));
+    ro.observe(list);
+    document.fonts?.ready.then(() => placeRef.current(true));
+    return () => ro.disconnect();
+  }, []);
+
   return (
     <nav aria-label="Principal" className="hidden xl:block">
-      <ul className="flex items-center gap-0.5 rounded-full border border-line bg-surface/70 p-1 shadow-card">
+      <ul
+        ref={listRef}
+        onPointerLeave={() => setHovered(null)}
+        className="relative flex items-center gap-0.5 rounded-full border border-line bg-surface/70 p-1 shadow-card"
+      >
+        <span
+          ref={pillRef}
+          aria-hidden
+          className={cn(
+            "absolute left-0 top-1 bottom-1 rounded-full opacity-0 transition-[transform,width,background-color] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)]",
+            hovered && hovered !== active ? "bg-sky-50" : "bg-sky-100",
+          )}
+        />
         {nav.map((item) => {
-          const active = isActive(pathname, item.href);
+          const isCurrent = item.href === active;
           return (
             <li key={item.href} className="relative">
-              {active && (
-                <motion.span
-                  layoutId="nav-active"
-                  aria-hidden
-                  className="absolute inset-0 rounded-full bg-sky-100"
-                  transition={reduce ? { duration: 0 } : { type: "spring", stiffness: 420, damping: 36 }}
-                />
-              )}
               <Link
                 href={item.href}
-                aria-current={active ? "page" : undefined}
+                data-href={item.href}
+                onPointerEnter={() => setHovered(item.href)}
+                onFocus={() => setHovered(item.href)}
+                onBlur={() => setHovered(null)}
+                aria-current={isCurrent ? "page" : undefined}
                 className={cn(
                   "relative block whitespace-nowrap rounded-full px-3 py-1.5 text-[0.875rem] font-semibold transition-colors 2xl:px-3.5",
-                  active ? "text-sky-600" : "text-ink-soft hover:text-navy-900",
+                  isCurrent ? "text-sky-600" : "text-ink-soft hover:text-navy-900",
                 )}
               >
                 {item.label}
@@ -61,20 +112,13 @@ function CurrentBarLinks() {
 
 /** Links do menu em tela cheia: grandes, entram em sequência. */
 function OverlayLinks({ pathname, onNavigate }: { pathname: string; onNavigate: () => void }) {
-  const reduce = useReducedMotion();
   return (
     <nav aria-label="Menu">
       <ul>
         {nav.map((item, i) => {
           const active = isActive(pathname, item.href);
           return (
-            <motion.li
-              key={item.href}
-              className="border-b border-line"
-              initial={reduce ? false : { opacity: 0, y: 18 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, ease, delay: reduce ? 0 : 0.08 + i * 0.04 }}
-            >
+            <li key={item.href} className="menu-item border-b border-line" style={{ "--i": i } as CSSProperties}>
               <Link
                 href={item.href}
                 onClick={onNavigate}
@@ -93,7 +137,7 @@ function OverlayLinks({ pathname, onNavigate }: { pathname: string; onNavigate: 
                   aria-hidden
                 />
               </Link>
-            </motion.li>
+            </li>
           );
         })}
       </ul>
@@ -111,8 +155,9 @@ function CurrentOverlayLinks({ onNavigate }: { onNavigate: () => void }) {
  */
 export function Header() {
   const [scrolled, setScrolled] = useState(false);
-  const [open, setOpen] = useState(false);
-  const reduce = useReducedMotion();
+  // "closing" mantém o menu na tela durante a animação de saída (CSS).
+  const [menu, setMenu] = useState<"closed" | "open" | "closing">("closed");
+  const open = menu === "open";
   const openerRef = useRef<HTMLButtonElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
@@ -132,7 +177,7 @@ export function Header() {
     document.body.style.overflow = "hidden";
     stopScroll();
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") return setOpen(false);
+      if (e.key === "Escape") return close();
       if (e.key !== "Tab" || !panelRef.current) return;
       const items = panelRef.current.querySelectorAll<HTMLElement>("a[href], button:not([disabled])");
       const first = items[0];
@@ -154,14 +199,22 @@ export function Header() {
     };
   }, [open]);
 
-  const close = () => setOpen(false);
+  function close() {
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduce) return setMenu("closed");
+    setMenu("closing");
+    window.setTimeout(() => setMenu("closed"), 280);
+  }
 
   return (
     <>
       <header
         className={cn(
-          "fixed inset-x-0 top-0 z-50 border-b backdrop-blur-xl backdrop-saturate-150 transition-[background-color,border-color,box-shadow] duration-300",
-          scrolled ? "border-line bg-paper/80 shadow-[0_8px_30px_-20px_rgb(var(--shadow-rgb)/0.35)]" : "border-transparent bg-paper/60",
+          "fixed inset-x-0 top-0 z-50 border-b transition-[background-color,border-color,box-shadow] duration-300",
+          // O desfoque (caro de pintar) só liga depois de rolar; no topo a barra é quase opaca.
+          scrolled
+            ? "border-line bg-paper/80 shadow-[0_8px_30px_-20px_rgb(var(--shadow-rgb)/0.35)] backdrop-blur-xl backdrop-saturate-150"
+            : "border-transparent bg-paper/90",
         )}
         style={{ viewTransitionName: "site-header" }}
       >
@@ -206,7 +259,7 @@ export function Header() {
               aria-expanded={open}
               aria-controls="menu-principal"
               aria-label="Abrir menu"
-              onClick={() => setOpen(true)}
+              onClick={() => setMenu("open")}
             >
               <Menu className="size-5" aria-hidden />
             </button>
@@ -215,19 +268,15 @@ export function Header() {
       </header>
 
       {/* Menu em tela cheia, fora do <header> (o backdrop-blur dele prenderia o position:fixed). */}
-      <AnimatePresence>
-        {open && (
-          <motion.div
+      {menu !== "closed" && (
+          <div
             ref={panelRef}
             id="menu-principal"
             role="dialog"
             aria-modal="true"
             aria-label="Menu"
-            className="fixed inset-0 z-[70] flex flex-col overflow-y-auto bg-paper text-ink xl:hidden"
-            initial={reduce ? { opacity: 0 } : { opacity: 0, clipPath: "inset(0 0 100% 0)" }}
-            animate={reduce ? { opacity: 1 } : { opacity: 1, clipPath: "inset(0 0 0% 0)" }}
-            exit={reduce ? { opacity: 0 } : { opacity: 0, clipPath: "inset(0 0 100% 0)" }}
-            transition={{ duration: reduce ? 0 : 0.5, ease }}
+            data-state={menu}
+            className="menu-panel fixed inset-0 z-[70] flex flex-col overflow-y-auto bg-paper text-ink xl:hidden"
             data-lenis-prevent
           >
             <div aria-hidden className="bg-grid pointer-events-none absolute inset-0" />
@@ -253,12 +302,7 @@ export function Header() {
                 <CurrentOverlayLinks onNavigate={close} />
               </Suspense>
 
-              <motion.div
-                className="mt-auto grid gap-3 pt-10 sm:grid-cols-2"
-                initial={reduce ? false : { opacity: 0, y: 12 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, ease, delay: reduce ? 0 : 0.4 }}
-              >
+              <div className="menu-item mt-auto grid gap-3 pt-10 sm:grid-cols-2" style={{ "--i": nav.length } as CSSProperties}>
                 <Button href={whatsappLink()} onClick={close} size="lg" className="w-full">
                   <MessageCircle className="size-5" aria-hidden /> Falar no WhatsApp
                 </Button>
@@ -277,11 +321,10 @@ export function Header() {
                   </a>
                   <ThemeToggle withLabel />
                 </div>
-              </motion.div>
+              </div>
             </div>
-          </motion.div>
+          </div>
         )}
-      </AnimatePresence>
     </>
   );
 }

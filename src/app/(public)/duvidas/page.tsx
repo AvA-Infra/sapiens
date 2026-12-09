@@ -6,13 +6,14 @@ import { Button } from "@/components/ui/Button";
 import { PageHeader, Section } from "@/components/ui/Section";
 import { faqs } from "@/config/faq";
 import { whatsappLink } from "@/config/site";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Dúvidas frequentes",
   description:
     "Onde fica a Sapiens, para quais provas o curso prepara, como fazer a matrícula e outras perguntas de quem está escolhendo um preparatório em Campos.",
-  alternates: { canonical: "/duvidas" },
-};
+  path: "/duvidas",
+});
 
 export default function DuvidasPage() {
   return (
@@ -27,6 +28,7 @@ export default function DuvidasPage() {
       <Section compactTop>
         <div className="grid gap-10 lg:grid-cols-[1.6fr_1fr] lg:gap-12">
           <div data-reveal>
+            <h2 className="sr-only">Perguntas frequentes</h2>
             <FaqList items={faqs} />
           </div>
           <aside className="card relative overflow-hidden p-7 sm:p-8 lg:sticky lg:top-28 lg:self-start" data-reveal>
