@@ -12,9 +12,10 @@ export default function CadastrarPage() {
         eyebrow="Área do aluno"
         title="Criar conta"
         intro="O acesso às aulas é liberado pela escola depois da matrícula."
+        crumbs={[{ label: "Criar conta", href: "/cadastrar" }]}
       />
-      <Section>
-        <div className="mx-auto max-w-md">
+      <Section compactTop>
+        <div className="card max-w-lg p-6 sm:p-8">
           {!isSupabaseConfigured && (
             <div className="mb-6">
               <Pending>

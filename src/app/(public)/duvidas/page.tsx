@@ -22,16 +22,22 @@ export default function DuvidasPage() {
         eyebrow="Dúvidas"
         title="Perguntas de quem está escolhendo o curso."
         intro="Se a sua não estiver aqui, pergunte pelo WhatsApp. A gente responde."
+        crumbs={[{ label: "Dúvidas frequentes", href: "/duvidas" }]}
       />
-      <Section>
-        <div className="max-w-3xl">
-          <FaqList items={faqs} />
-          <div className="mt-12 flex flex-wrap items-center gap-4">
-            <p className="font-display text-3xl font-bold text-navy-900">Ficou alguma dúvida?</p>
-            <Button href={whatsappLink("Olá! Vim pelo site da Sapiens e tenho uma dúvida.")}>
+      <Section compactTop>
+        <div className="grid gap-10 lg:grid-cols-[1.6fr_1fr] lg:gap-12">
+          <div data-reveal>
+            <FaqList items={faqs} />
+          </div>
+          <aside className="card relative overflow-hidden p-7 sm:p-8 lg:sticky lg:top-28 lg:self-start" data-reveal>
+            <div aria-hidden className="glow absolute -right-24 -top-24 h-64 w-80 opacity-60" />
+            <p className="relative text-eyebrow text-sky-600">Ainda com dúvida?</p>
+            <p className="relative mt-3 font-display text-4xl font-bold leading-none text-navy-900">Pergunte direto para a escola.</p>
+            <p className="relative mt-3 text-ink-soft">Mande sua pergunta pelo WhatsApp. A gente responde.</p>
+            <Button href={whatsappLink("Olá! Vim pelo site da Sapiens e tenho uma dúvida.")} className="relative mt-7 w-full">
               <MessageCircle className="size-5" aria-hidden /> Perguntar no WhatsApp
             </Button>
-          </div>
+          </aside>
         </div>
       </Section>
     </>

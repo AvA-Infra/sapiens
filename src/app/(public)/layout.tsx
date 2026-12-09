@@ -3,7 +3,6 @@ import { CookieBanner } from "@/components/layout/CookieBanner";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
 import { WhatsAppFab } from "@/components/WhatsAppFab";
-import { GlassFilter } from "@/components/ui/liquid-glass-button";
 
 /**
  * Site público (antes do login): barra fixa no topo e rodapé azul-marinho.
@@ -19,8 +18,6 @@ export default function PublicLayout({ children }: LayoutProps<"/">) {
       >
         Pular para o conteúdo
       </a>
-      {/* Filtro SVG do vidro líquido: uma única vez por página */}
-      <GlassFilter />
       <Header />
       <main id="conteudo" tabIndex={-1} className="flex-1 pt-[4.75rem] outline-none">
         {children}

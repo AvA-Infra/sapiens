@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/Button";
 import { requestPasswordReset, signIn, signUp, updatePassword, type AuthState } from "@/lib/auth-actions";
 
 const field =
-  "mt-1.5 block min-h-12 w-full rounded-xl border border-line bg-paper px-4 py-3 text-ink focus:border-sky-500";
+  "mt-1.5 block min-h-12 w-full rounded-control border border-line-strong bg-surface px-4 py-3 text-ink focus:border-sky-500";
 const link = "font-semibold text-sky-600 underline underline-offset-2";
 const initial: AuthState = {};
 
@@ -139,7 +139,7 @@ export function SignupForm() {
       </div>
       <div>
         <label className="flex items-start gap-3">
-          <input type="checkbox" name="consent" className="mt-1.5 size-5 accent-navy-900" />
+          <input type="checkbox" name="consent" className="mt-1.5 size-5 accent-[var(--accent)]" />
           <span>
             Concordo com a{" "}
             <Link href="/privacidade" className={link}>

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { PageHeader, Section } from "@/components/ui/Section";
 import PricingSection from "@/components/ui/pricing-section";
 
 export const metadata: Metadata = {
@@ -9,5 +10,17 @@ export const metadata: Metadata = {
 };
 
 export default function PlanosPage() {
-  return <PricingSection />;
+  return (
+    <>
+      <PageHeader
+        eyebrow="Planos"
+        title="Planos para cada fase da sua preparação."
+        intro="Escolha o tempo que cabe na sua rotina. A matrícula e o pagamento, por enquanto, são combinados direto com a escola pelo WhatsApp."
+        crumbs={[{ label: "Planos", href: "/planos" }]}
+      />
+      <Section compactTop>
+        <PricingSection />
+      </Section>
+    </>
+  );
 }

@@ -7,11 +7,11 @@ export const metadata: Metadata = {
 export default function TermosPage() {
   return (
     <>
-      <PageHeader eyebrow="Legal" title="Termos de uso" />
-      <Section>
-        <div className="max-w-2xl space-y-5 text-lg">
-          <p className="rounded-card border border-dashed border-sky-500/60 bg-sky-50 p-4 text-base">
-            <strong className="text-sky-600">[PREENCHER]</strong> Rascunho técnico. Revise com a escola e um advogado antes de publicar.
+      <PageHeader eyebrow="Legal" title="Termos de uso" crumbs={[{ label: "Termos de uso", href: "/termos" }]} />
+      <Section compactTop>
+        <div className="max-w-3xl space-y-5 text-lg">
+          <p className="rounded-card border border-dashed border-sky-500/50 bg-sky-50 p-4 text-base text-ink-soft">
+            <strong className="font-mono text-sm font-medium text-sky-600">[PREENCHER]</strong> Rascunho técnico. Revise com a escola e um advogado antes de publicar.
           </p>
           <h2 className="text-2xl font-bold text-navy-900">Uso da plataforma</h2>
           <p>O acesso às aulas é pessoal e intransferível. Não é permitido compartilhar login, copiar ou redistribuir vídeos e materiais.</p>

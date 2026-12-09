@@ -11,7 +11,7 @@ type Errors = Partial<Record<"name" | "email" | "phone" | "message" | "consent",
 type Status = { kind: "idle" } | { kind: "sending" } | { kind: "ok" } | { kind: "error"; text: string };
 
 const field =
-  "field mt-1.5 block min-h-12 w-full rounded-xl border border-line bg-paper px-4 py-3 text-ink " +
+  "field mt-1.5 block min-h-12 w-full rounded-control border border-line-strong bg-surface px-4 py-3 text-ink " +
   "placeholder:text-ink-soft/70";
 
 export function ContactForm() {
@@ -66,7 +66,7 @@ export function ContactForm() {
 
   if (status.kind === "ok") {
     return (
-      <div role="status" className="rounded-card border border-line bg-surface p-8 text-center sm:p-10">
+      <div role="status" className="card p-8 text-center sm:p-10">
         <span className="success-badge mx-auto grid size-20 place-items-center rounded-full bg-sky-100 text-sky-600">
           <svg viewBox="0 0 24 24" className="size-10" fill="none" stroke="currentColor" strokeWidth={2.5} strokeLinecap="round" strokeLinejoin="round" aria-hidden>
             <path className="success-check" d="M5 12.5l4.5 4.5L19 7.5" />
@@ -98,7 +98,7 @@ export function ContactForm() {
   });
 
   return (
-    <form onSubmit={onSubmit} noValidate className="space-y-5 rounded-card border border-line bg-surface p-6 sm:p-8">
+    <form onSubmit={onSubmit} noValidate className="card space-y-5 p-6 sm:p-8">
       <div>
         <label htmlFor="name" className="font-semibold text-navy-900">Nome</label>
         <input id="name" name="name" autoComplete="name" required className={field} {...aria("name")} />
@@ -132,7 +132,7 @@ export function ContactForm() {
 
       <div>
         <label className="flex items-start gap-3">
-          <input type="checkbox" name="consent" className="mt-1.5 size-5 accent-navy-900" {...aria("consent")} />
+          <input type="checkbox" name="consent" className="mt-1.5 size-5 accent-[var(--accent)]" {...aria("consent")} />
           <span>
             Concordo com o uso dos meus dados para retorno de contato, conforme a{" "}
             <Link href="/privacidade" className="font-semibold text-sky-600 underline underline-offset-2">

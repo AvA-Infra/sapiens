@@ -63,7 +63,7 @@ export function CommentForm({ lessonId, path }: { lessonId: string; path: string
         rows={3}
         required
         maxLength={2000}
-        className="block w-full rounded-xl border border-line bg-paper px-4 py-3 text-ink focus:border-sky-500"
+        className="block w-full rounded-control border border-line-strong bg-surface px-4 py-3 text-ink focus:border-sky-500"
         placeholder="Escreva sua dúvida sobre esta aula"
       />
       {state.error && (

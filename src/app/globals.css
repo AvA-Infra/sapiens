@@ -453,12 +453,6 @@ html.lenis body {
   }
 }
 
-/* Vidro líquido (página de planos): base de desfoque para navegadores sem filtro SVG. */
-.glass-blur {
-  -webkit-backdrop-filter: blur(8px);
-  backdrop-filter: blur(8px);
-}
-
 /* Barra de progresso de leitura (artigos do blog): acompanha a rolagem da página. */
 @keyframes grow-x {
   from { transform: scaleX(0); }

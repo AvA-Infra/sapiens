@@ -14,9 +14,9 @@ async function Form({ searchParams }: { searchParams: Promise<{ erro?: string }>
 export default function EsqueciSenhaPage({ searchParams }: PageProps<"/esqueci-senha">) {
   return (
     <>
-      <PageHeader eyebrow="Área do aluno" title="Esqueci minha senha" />
-      <Section>
-        <div className="mx-auto max-w-md">
+      <PageHeader eyebrow="Área do aluno" title="Esqueci minha senha" crumbs={[{ label: "Área do aluno", href: "/entrar" }, { label: "Esqueci minha senha", href: "/esqueci-senha" }]} />
+      <Section compactTop>
+        <div className="card max-w-lg p-6 sm:p-8">
           <Suspense fallback={<p className="text-ink-soft">Carregando...</p>}>
             <Form searchParams={searchParams as Promise<{ erro?: string }>} />
           </Suspense>

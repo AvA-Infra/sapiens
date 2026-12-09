@@ -5,6 +5,7 @@ import { MapPin, Navigation } from "lucide-react";
 import { mapsLink, site } from "@/config/site";
 import { useConsent } from "@/lib/consent";
 import { cn } from "@/lib/cn";
+import { Button } from "@/components/ui/Button";
 
 /**
  * Mapa do Google. Só carrega o iframe (que pode definir cookies do Google) quando a pessoa
@@ -15,7 +16,7 @@ export function MapEmbed({ className }: { className?: string }) {
   const consent = useConsent();
   const [clicked, setClicked] = useState(false);
   const { address } = site;
-  const box = cn("w-full overflow-hidden rounded-card border border-line", className);
+  const box = cn("w-full overflow-hidden rounded-card border border-line shadow-card", className);
 
   if (consent === "all" || clicked) {
     return (
@@ -30,29 +31,23 @@ export function MapEmbed({ className }: { className?: string }) {
   }
 
   return (
-    <div className={cn(box, "grid place-items-center bg-sky-50 p-6 text-center")}>
-      <div>
-        <MapPin className="mx-auto size-10 text-sky-500" aria-hidden />
-        <p className="mt-3 font-display text-3xl font-bold text-navy-900">{address.reference}</p>
+    <div className={cn(box, "relative grid place-items-center bg-surface p-6 text-center")}>
+      <div aria-hidden className="bg-grid absolute inset-0 [mask-image:radial-gradient(ellipse_at_center,#000_30%,transparent_75%)]" />
+      <div className="relative">
+        <span className="mx-auto grid size-14 place-items-center rounded-full bg-accent text-accent-fg shadow-glow">
+          <MapPin className="size-6" aria-hidden />
+        </span>
+        <p className="mt-5 font-display text-3xl font-bold text-navy-900">{address.reference}</p>
         <p className="mt-1 text-ink-soft">
           {address.street}, {address.district}, {address.city} - {address.state}
         </p>
         <div className="mt-5 flex flex-wrap justify-center gap-3">
-          <button
-            type="button"
-            onClick={() => setClicked(true)}
-            className="min-h-11 rounded-[10px] bg-navy-900 px-5 font-semibold text-paper hover:bg-navy-700"
-          >
+          <Button size="sm" onClick={() => setClicked(true)}>
             Carregar mapa
-          </button>
-          <a
-            href={mapsLink()}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex min-h-11 items-center gap-2 rounded-[10px] border-2 border-navy-900/30 px-5 font-semibold text-navy-900 hover:border-navy-900"
-          >
+          </Button>
+          <Button size="sm" variant="secondary" href={mapsLink()}>
             <Navigation className="size-4" aria-hidden /> Abrir no Google Maps
-          </a>
+          </Button>
         </div>
         <p className="mt-4 text-sm text-ink-soft">O mapa é um conteúdo do Google e pode usar cookies próprios.</p>
       </div>

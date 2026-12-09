@@ -40,7 +40,7 @@ export function ActionForm({
           type="submit"
           disabled={pending}
           className={cn(
-            "inline-flex min-h-11 items-center justify-center rounded-[10px] px-5 font-semibold transition-colors disabled:opacity-60",
+            "inline-flex min-h-11 items-center justify-center rounded-control px-5 font-semibold transition-colors disabled:opacity-60",
             styles,
           )}
         >
@@ -62,7 +62,7 @@ export function ActionForm({
 }
 
 export const inputClass =
-  "mt-1.5 block min-h-11 w-full rounded-xl border border-line bg-paper px-3.5 py-2.5 text-ink focus:border-sky-500";
+  "mt-1.5 block min-h-11 w-full rounded-control border border-line-strong bg-surface px-3.5 py-2.5 text-ink focus:border-sky-500";
 
 export function Field({ label, hint, children }: { label: string; hint?: string; children: ReactNode }) {
   return (

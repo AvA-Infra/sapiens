@@ -62,7 +62,7 @@ export default async function UsuariosPage({ searchParams }: { searchParams: Pro
           aria-label="Buscar por nome ou e-mail"
           className={`${inputClass} mt-0`}
         />
-        <button type="submit" className="min-h-11 rounded-[10px] bg-navy-900 px-5 font-semibold text-paper hover:bg-navy-700">
+        <button type="submit" className="min-h-11 rounded-control bg-navy-900 px-5 font-semibold text-paper hover:bg-navy-700">
           Buscar
         </button>
       </form>
