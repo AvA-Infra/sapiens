@@ -42,7 +42,7 @@ export function JsonLd() {
         // "Dentro do Shopping Avenida 28": ajuda o Google a ligar a escola ao shopping no mapa.
         containedInPlace: {
           "@type": "ShoppingCenter",
-          name: site.address.reference.replace(/^Dentro dos+/i, ""),
+          name: site.address.reference.replace(/^Dentro do\s+/i, ""),
           address: {
             "@type": "PostalAddress",
             streetAddress: site.address.street,

@@ -24,11 +24,13 @@ const body = Figtree({
 });
 
 // Rótulos técnicos (ano, faculdade, rótulos de seção): mono discreta para o ar "preciso".
+// Sem preload: aparece só em rótulos pequenos, então não disputa a banda com o título (LCP) no 4G.
 const mono = Geist_Mono({
   variable: "--font-mono-face",
   subsets: ["latin"],
   weight: ["400"],
   display: "swap",
+  preload: false,
 });
 
 export const metadata: Metadata = {

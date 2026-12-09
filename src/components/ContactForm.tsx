@@ -25,7 +25,9 @@ export function ContactForm() {
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    const fd = new FormData(e.currentTarget);
+    // Guardado antes de qualquer await: depois do evento o React zera e.currentTarget.
+    const form = e.currentTarget;
+    const fd = new FormData(form);
     const candidate = {
       name: fd.get("name"),
       email: fd.get("email"),
@@ -44,6 +46,9 @@ export function ContactForm() {
         next[k] ??= issue.message;
       }
       setErrors(next);
+      // Leva o foco (e a tela) ao primeiro campo com erro, na ordem do formulário.
+      const first = (["name", "email", "phone", "message", "consent"] as const).find((k) => next[k]);
+      if (first) form.querySelector<HTMLElement>(`[name="${first}"]`)?.focus();
       return;
     }
     setErrors({});
@@ -56,8 +61,8 @@ export function ContactForm() {
       });
       const json = await res.json().catch(() => ({}));
       if (!res.ok) throw new Error(json.error ?? "Erro ao enviar.");
+      form.reset();
       setStatus({ kind: "ok" });
-      e.currentTarget.reset();
     } catch (err) {
       setStatus({ kind: "error", text: err instanceof Error ? err.message : "Erro ao enviar." });
       resetTurnstile();
