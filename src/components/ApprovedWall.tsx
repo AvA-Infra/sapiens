@@ -102,23 +102,25 @@ function Select({
   value,
   onChange,
   children,
+  className,
 }: {
+  className?: string;
   label: string;
   value: string;
   onChange: (v: string) => void;
   children: React.ReactNode;
 }) {
   return (
-    <label className="relative block min-w-0 flex-1">
+    <label className={cn("relative block min-w-0 flex-1", className)}>
       <span className="sr-only">{label}</span>
       <select
         value={value}
         onChange={(e) => onChange(e.target.value)}
-        className="field min-h-12 w-full appearance-none rounded-control border border-line-strong bg-surface pl-4 pr-10 text-[0.95rem] font-medium text-navy-900"
+        className="field min-h-12 w-full appearance-none rounded-control border border-line-strong bg-surface pl-3 pr-8 text-sm font-medium text-navy-900 sm:pl-4 sm:pr-10 sm:text-[0.95rem]"
       >
         {children}
       </select>
-      <ChevronDown className="pointer-events-none absolute right-3.5 top-1/2 size-4 -translate-y-1/2 text-ink-soft" aria-hidden />
+      <ChevronDown className="pointer-events-none absolute right-3 top-1/2 size-4 -translate-y-1/2 text-ink-soft" aria-hidden />
     </label>
   );
 }
@@ -208,7 +210,8 @@ export function ApprovedWall({ items }: { items: Approved[] }) {
   return (
     <div>
       {/* Barra de filtros: fica presa no topo ao rolar o mural */}
-      <div className="sticky top-[4.5rem] z-30 -mx-4 border-y border-line bg-paper/85 px-4 py-3 backdrop-blur-xl sm:mx-0 sm:rounded-card sm:border sm:p-3 sm:shadow-card">
+      {/* top = altura da navbar encolhida: 48px no celular, 72px no desktop */}
+      <div className="sticky top-12 z-30 lg:top-[4.5rem] -mx-4 border-y border-line bg-paper/85 px-4 py-3 backdrop-blur-xl sm:mx-0 sm:rounded-card sm:border sm:p-3 sm:shadow-card">
         <div className="grid gap-3 lg:grid-cols-[minmax(0,1fr)_auto]">
           <div className="relative">
             <label htmlFor="busca-aprovados" className="sr-only">
@@ -236,7 +239,7 @@ export function ApprovedWall({ items }: { items: Approved[] }) {
             )}
           </div>
           <div className="flex gap-2">
-            <Select label="Faculdade" value={f.uni} onChange={(v) => update({ uni: v })}>
+            <Select label="Faculdade" value={f.uni} onChange={(v) => update({ uni: v })} className="flex-[1.35] lg:w-56 lg:flex-none">
               <option value="">Todas as faculdades</option>
               {unis.map(([u, n]) => (
                 <option key={u} value={u}>
@@ -244,7 +247,7 @@ export function ApprovedWall({ items }: { items: Approved[] }) {
                 </option>
               ))}
             </Select>
-            <Select label="Ano" value={f.year ? String(f.year) : ""} onChange={(v) => update({ year: v ? Number(v) : null })}>
+            <Select label="Ano" value={f.year ? String(f.year) : ""} onChange={(v) => update({ year: v ? Number(v) : null })} className="lg:w-44 lg:flex-none">
               <option value="">Todos os anos</option>
               {years.map((y) => (
                 <option key={y} value={y}>

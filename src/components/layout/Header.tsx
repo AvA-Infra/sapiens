@@ -131,7 +131,7 @@ function Toolbar({ pathname, variant, compact = false }: { pathname: string; var
       className={cn(
         "relative flex items-center",
         dock
-          ? "h-[4.5rem] gap-1 overflow-x-auto overscroll-x-contain pl-3 pr-10 [mask-image:linear-gradient(90deg,#000_calc(100%-2.5rem),transparent)] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+          ? "h-[4.5rem] gap-1 overflow-x-auto overscroll-x-contain pl-3 pr-10 [mask-image:linear-gradient(90deg,#000_calc(100%-2.5rem),transparent)] [scrollbar-width:none] md:justify-center md:px-3 md:[mask-image:none] [&::-webkit-scrollbar]:hidden"
           : "gap-0.5",
       )}
     >
@@ -277,7 +277,8 @@ export function Header() {
         >
           <div
             className={cn(
-              "container-site flex items-center justify-between gap-3 transition-[height] duration-500 ease-[var(--ease-spring)]",
+              // Fundo de ponta a ponta; o conteúdo respeita o entalhe do iPhone deitado.
+              "container-site flex items-center justify-between gap-3 pl-[max(1rem,env(safe-area-inset-left))]! pr-[max(1rem,env(safe-area-inset-right))]! sm:pl-[max(1.5rem,env(safe-area-inset-left))]! sm:pr-[max(1.5rem,env(safe-area-inset-right))]! transition-[height] duration-500 ease-[var(--ease-spring)]",
               compact ? "h-12" : "h-14",
             )}
           >
@@ -304,7 +305,7 @@ export function Header() {
       {/* Celular e tablet: a barra de ferramentas fixa embaixo */}
       <nav
         aria-label="Principal"
-        className="fixed inset-x-0 bottom-0 z-50 border-t border-line bg-paper/92 pb-[env(safe-area-inset-bottom)] shadow-[0_-8px_24px_-18px_rgb(var(--shadow-rgb)/0.35)] backdrop-blur-md lg:hidden"
+        className="fixed inset-x-0 bottom-0 z-50 border-t border-line bg-paper/92 pb-[env(safe-area-inset-bottom)] pl-[env(safe-area-inset-left)] pr-[env(safe-area-inset-right)] shadow-[0_-8px_24px_-18px_rgb(var(--shadow-rgb)/0.35)] backdrop-blur-md lg:hidden"
         style={{ viewTransitionName: "site-dock" }}
       >
         <NavToolbar variant="dock" />

@@ -34,7 +34,7 @@ export default function QuemCursaAprovaPage() {
         below={
           <dl className="grid grid-cols-3 border-t-2 border-navy-900 lg:max-w-3xl">
             {stats.map((s, i) => (
-              <div key={s.label} className="flex flex-col-reverse pr-4 pt-5" style={{ "--i": i } as CSSProperties}>
+              <div key={s.label} className="flex flex-col-reverse justify-end pr-4 pt-5" style={{ "--i": i } as CSSProperties}>
                 <dt className="mt-1.5 text-sm text-ink-soft">{s.label}</dt>
                 <dd className="num font-display text-4xl font-extrabold leading-none tracking-[-0.04em] text-navy-900 sm:text-5xl">
                   <Counter value={s.value} />

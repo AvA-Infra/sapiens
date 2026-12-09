@@ -55,6 +55,9 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: "#ffffff",
+  // A página ocupa a tela toda do iPhone (inclusive atrás da barra de início); quem precisa de margem
+  // usa env(safe-area-inset-*): o dock de navegação embaixo, o header e o botão do WhatsApp nas laterais.
+  viewportFit: "cover",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
