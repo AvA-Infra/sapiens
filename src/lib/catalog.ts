@@ -1,7 +1,7 @@
 import "server-only";
 import { cacheLife, cacheTag } from "next/cache";
 import { createAdminClient } from "@/lib/supabase/admin";
-import { isPrototype } from "@/lib/prototype";
+import { isDemoMode } from "@/lib/demo/mode";
 import { isSupabaseConfigured } from "@/lib/supabase/env";
 
 /**
@@ -41,7 +41,7 @@ export async function getCatalog(): Promise<CatalogCourse[]> {
   "use cache";
   cacheTag("cursos");
   cacheLife("hours");
-  if (isPrototype || (process.env.CATALOG_FIXTURE === "1" && process.env.VERCEL_ENV !== "production")) {
+  if (isDemoMode || (process.env.CATALOG_FIXTURE === "1" && process.env.VERCEL_ENV !== "production")) {
     return (await import("./catalog-fixture")).catalogFixture;
   }
   if (!isSupabaseConfigured || !process.env.SUPABASE_SERVICE_ROLE_KEY) return [];

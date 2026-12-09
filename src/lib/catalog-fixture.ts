@@ -1,8 +1,8 @@
 import type { CatalogCourse } from "./catalog-shared";
 
 /**
- * Catálogo de DEMONSTRAÇÃO: os 3 cursos de exemplo (textos em [PREENCHER]). Usado no modo protótipo
- * (lib/prototype) ou com CATALOG_FIXTURE=1 fora de produção. O checkout do protótipo não cobra nada.
+ * Catálogo de DEMONSTRAÇÃO: os 3 cursos de exemplo (textos em [PREENCHER]). Usado no modo demonstração
+ * (lib/demo/mode) ou com CATALOG_FIXTURE=1 fora de produção. O checkout de demonstração não cobra nada.
  */
 const base = {
   long_description: "[PREENCHER descrição longa: o que o aluno vai viver no curso]",

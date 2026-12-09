@@ -1,4 +1,5 @@
 import { AssistantWidget } from "@/components/AssistantWidget";
+import { SimPanel } from "@/components/demo/SimPanel";
 import { CookieBanner } from "@/components/layout/CookieBanner";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
@@ -27,6 +28,7 @@ export default function PublicLayout({ children }: LayoutProps<"/">) {
       <WhatsAppFab />
       {/* Assistente virtual (IA): só existe quando a chave da API está configurada no servidor. */}
       {process.env.ANTHROPIC_API_KEY ? <AssistantWidget /> : null}
+      <SimPanel aboveDock />
       <CookieBanner />
     </div>
   );

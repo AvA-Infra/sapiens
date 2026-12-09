@@ -20,7 +20,7 @@ export function KindBadge({ kind, className }: { kind: CourseKind; className?: s
   );
 }
 
-/** Preço: parcela em destaque, total embaixo; preço cheio riscado quando há promoção. */
+/** Preço: à vista em destaque e o parcelado embaixo ("ou 12x de R$ X"); preço cheio riscado quando há promoção. */
 export function PriceTag({ course, size = "md" }: { course: CatalogCourse; size?: "md" | "lg" }) {
   const price = effectivePrice(course);
   const n = course.max_installments;
@@ -32,9 +32,10 @@ export function PriceTag({ course, size = "md" }: { course: CatalogCourse; size?
         </p>
       )}
       <p className={cn("font-display font-bold tracking-[-0.02em] text-navy-900", size === "lg" ? "text-4xl" : "text-2xl")}>
-        {n > 1 ? installmentLabel(price, n) : formatBRL(price)}
+        {formatBRL(price)}
+        <span className="ml-1.5 align-middle font-body text-sm font-medium tracking-normal text-ink-soft">à vista</span>
       </p>
-      {n > 1 && <p className="text-sm text-ink-soft">ou {formatBRL(price)} à vista no Pix</p>}
+      {n > 1 && <p className="text-sm text-ink-soft">ou {installmentLabel(price, n)}</p>}
     </div>
   );
 }
@@ -88,7 +89,7 @@ export function CourseCard({ course, owned = false }: { course: CatalogCourse; o
             <MessageCircle className="size-4" aria-hidden /> Entrar na lista de espera
           </Button>
         ) : (
-          <Button href={`/cursos/${course.slug}`} className="group w-full">
+          <Button href={`/checkout/${course.slug}`} className="group w-full">
             Quero este curso <ArrowRight className="nudge size-4" aria-hidden />
           </Button>
         )}

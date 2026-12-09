@@ -8,7 +8,6 @@ import {
   Building2,
   House,
   Layers,
-  LogIn,
   MessageCircle,
   Newspaper,
   Trophy,
@@ -16,6 +15,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { Logo } from "@/components/brand/Logo";
+import { AccountLink } from "@/components/demo/AccountLink";
 import { ThemeToggle } from "@/components/theme/ThemeToggle";
 import { Button } from "@/components/ui/Button";
 import { nav } from "@/config/nav";
@@ -258,10 +258,7 @@ export function Header() {
             <span className="hidden xl:block">
               <ThemeToggle />
             </span>
-            <Button href="/aluno" prefetch={false} size="sm" variant="secondary" className="whitespace-nowrap">
-              <LogIn className="size-4" aria-hidden />
-              <span className="max-xl:sr-only">Área do aluno</span>
-            </Button>
+            <AccountLink variant="desktop" />
             <Button href={whatsappLink()} size="sm" className="whitespace-nowrap">
               <MessageCircle className="size-4" aria-hidden /> WhatsApp
             </Button>
@@ -286,14 +283,7 @@ export function Header() {
               <Logo size="sm" compact={compact} />
             </Link>
             <div className="flex items-center gap-2">
-              <Link
-                href="/aluno"
-                prefetch={false}
-                aria-label="Área do aluno"
-                className="grid size-10 place-items-center rounded-full border border-line-strong bg-surface text-navy-900 transition-colors hover:border-navy-900"
-              >
-                <LogIn className="size-[1.125rem]" aria-hidden />
-              </Link>
+              <AccountLink variant="mobile" />
               <Button href={whatsappLink()} size="sm" className="min-h-10! whitespace-nowrap px-4!">
                 <MessageCircle className="size-4" aria-hidden /> WhatsApp
               </Button>

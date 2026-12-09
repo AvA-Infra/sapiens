@@ -206,7 +206,9 @@ async function CoursePage({ params }: { params: Promise<{ slug: string }> }) {
             <h2 id="cta-curso" className="text-title text-navy-900">
               {soldOut ? "Quer ser avisado da próxima turma?" : "Garanta a sua vaga"}
             </h2>
-            <p className="mt-3 text-lead text-ink-soft">{priceLine}</p>
+            <p className="mt-3 text-lead text-ink-soft">
+              {formatBRL(price)} à vista{course.max_installments > 1 ? ` ou ${priceLine}` : ""}
+            </p>
           </div>
           <Button href={cta.href} size="lg">
             {cta.label}
@@ -217,8 +219,8 @@ async function CoursePage({ params }: { params: Promise<{ slug: string }> }) {
       {/* Espaço para a barra fixa de compra não cobrir o fim da página no celular */}
       <div aria-hidden className="h-[4.75rem] lg:hidden" />
       <BuyBar
-        price={priceLine}
-        note={course.max_installments > 1 ? `ou ${formatBRL(price)} no Pix` : undefined}
+        price={formatBRL(price)}
+        note={course.max_installments > 1 ? `ou ${priceLine}` : undefined}
         href={cta.href}
         label={soldOut ? "Lista de espera" : "Quero este curso"}
       />
