@@ -10,7 +10,7 @@
  *  - preços dos planos (valores de exemplo, editáveis em `plans`);
  *  - nomes e minibios dos professores (`teachers`), marcados com `sample: true`;
  *  - depoimentos (`testimonials`), marcados com `sample: true` e sinalizados na página;
- *  - os vídeos das aulas são clipes de exemplo de acervos abertos (créditos em src/config/credits.ts).
+ *  - os vídeos das aulas são clipes de exemplo de acervos abertos (créditos na página /creditos, src/app/(public)/creditos/page.tsx).
  * O QUE É REAL: os aprovados vêm das publicações do Instagram da escola (src/config/approved-data.ts).
  */
 

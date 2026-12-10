@@ -19,6 +19,8 @@ export type Post = {
   /** Rótulo curto do assunto (ex.: "ENEM"). */
   topic: string;
   minutes: number;
+  /** Cursos a que o artigo interessa (cabeçalho "cursos: exatas, humanas"); "todos" ou vazio vale para todos. */
+  courses: string[];
   html: string;
 };
 
@@ -43,6 +45,10 @@ function parse(file: string): Post | null {
     date: meta.data,
     topic: meta.assunto ?? "Vestibular",
     minutes: Math.max(1, Math.round(body.split(/\s+/).length / 200)),
+    courses: (meta.cursos ?? "todos")
+      .split(",")
+      .map((c) => c.trim().toLowerCase())
+      .filter((c) => c && c !== "todos"),
     // Conteúdo escrito por nós, no repositório: é confiável, por isso vira HTML direto.
     html: marked.parse(body, { async: false }),
   };

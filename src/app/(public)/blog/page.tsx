@@ -1,7 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import type { CSSProperties } from "react";
-import { ArrowRight, Clock } from "lucide-react";
+import { BlogBrowser } from "@/components/blog/BlogBrowser";
 import { PageHeader, Pending, Section } from "@/components/ui/Section";
 import { formatDate, getPosts } from "@/lib/blog";
 import { pageMetadata } from "@/lib/seo";
@@ -9,79 +7,36 @@ import { pageMetadata } from "@/lib/seo";
 export const metadata: Metadata = pageMetadata({
   title: "Blog",
   description:
-    "Artigos da Sapiens sobre ENEM, redação e preparação para Medicina: como a prova funciona e como organizar os estudos.",
+    "Artigos do SAPIENS sobre ENEM, redação e preparação para Biomédicas, Exatas e Humanas: como a prova funciona e como organizar os estudos.",
   path: "/blog",
 });
 
-function Meta({ topic, date, minutes }: { topic: string; date: string; minutes: number }) {
-  return (
-    <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-semibold uppercase tracking-[0.08em] text-ink-soft">
-      <span className="rounded-full bg-tint px-2.5 py-1 text-brand">{topic}</span>
-      <time dateTime={date}>{formatDate(date)}</time>
-      <span className="inline-flex items-center gap-1">
-        <Clock className="size-3" aria-hidden /> {minutes} min
-      </span>
-    </p>
-  );
-}
-
 export default function BlogPage() {
-  const posts = getPosts();
-  const [first, ...rest] = posts;
+  const posts = getPosts().map((p) => ({
+    slug: p.slug,
+    title: p.title,
+    description: p.description,
+    date: p.date,
+    dateLabel: formatDate(p.date),
+    topic: p.topic,
+    minutes: p.minutes,
+    courses: p.courses,
+  }));
 
   return (
     <>
       <PageHeader
         title="Para estudar sabendo como a prova funciona."
-        intro="Guias diretos sobre ENEM, redação e a rotina de quem quer Medicina."
+        intro="Guias diretos sobre ENEM, redação e a rotina de estudo de cada curso. Filtre pelo seu."
         crumbs={[{ label: "Blog", href: "/blog" }]}
       />
       <Section compactTop>
-        {!first ? (
+        {posts.length === 0 ? (
           <Pending>
             Nenhum artigo publicado. Crie um arquivo <code>.md</code> em <code>content/blog</code> (veja o LEIA-ME da pasta).
           </Pending>
         ) : (
-          <>
-            <Link
-              href={`/blog/${first.slug}`}
-              data-reveal
-              className="card lift group relative grid gap-8 overflow-hidden p-7 sm:p-10 lg:grid-cols-[1.4fr_1fr] lg:items-end"
-            >
-              <div className="relative">
-                <p className="mb-5 text-eyebrow text-brand">Em destaque</p>
-                <h2 className="text-4xl font-bold text-navy-900 transition-colors group-hover:text-brand sm:text-6xl">
-                  {first.title}
-                </h2>
-              </div>
-              <div className="relative">
-                <Meta topic={first.topic} date={first.date} minutes={first.minutes} />
-                <p className="mt-4 text-lg text-ink-soft">{first.description}</p>
-                <span className="mt-6 inline-flex items-center gap-2 font-semibold text-brand">
-                  <span className="link-underline">Ler artigo</span>
-                  <ArrowRight className="nudge size-4" aria-hidden />
-                </span>
-              </div>
-            </Link>
-
-            {rest.length > 0 && (
-              <ul className="mt-4 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-                {rest.map((p, i) => (
-                  <li key={p.slug} data-reveal style={{ "--i": i % 3 } as CSSProperties}>
-                    <Link href={`/blog/${p.slug}`} className="card lift group flex h-full flex-col p-7">
-                      <Meta topic={p.topic} date={p.date} minutes={p.minutes} />
-                      <h2 className="mt-5 text-3xl font-bold text-navy-900 transition-colors group-hover:text-brand">{p.title}</h2>
-                      <p className="mt-3 text-ink-soft">{p.description}</p>
-                      <span className="mt-auto inline-flex items-center gap-2 pt-6 font-semibold text-brand">
-                        <span className="link-underline">Ler artigo</span>
-                        <ArrowRight className="nudge size-4" aria-hidden />
-                      </span>
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            )}
-          </>
+          <BlogBrowser posts={posts} />
         )}
       </Section>
     </>

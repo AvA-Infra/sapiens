@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import { AssistantWidget } from "@/components/AssistantWidget";
 import { CookieBanner } from "@/components/layout/CookieBanner";
 import { Footer } from "@/components/layout/Footer";
@@ -6,10 +7,9 @@ import { RouteCurtain } from "@/components/intro/RouteCurtain";
 import { WhatsAppFab } from "@/components/WhatsAppFab";
 
 /**
- * Site público (antes do login): navbar fixa (no celular, header fino + dock embaixo) e rodapé marinho.
- * O `pt` reserva a altura da navbar no topo (constante: encolher a barra não move o conteúdo)
- * e o `pb-[var(--dock)]` reserva a do dock no celular.
- * A sidebar fica só nas áreas logadas, no grupo (app).
+ * Site público (Parte 1, sem login): menu fixo com seletor de curso, cortina de transição entre páginas
+ * e rodapé. O `pt` reserva a altura do menu (--nav-h: 56px no celular, 64px no desktop).
+ * A área do aluno tem a própria moldura, no grupo (aluno).
  */
 export default function PublicLayout({ children }: LayoutProps<"/">) {
   return (
@@ -20,9 +20,12 @@ export default function PublicLayout({ children }: LayoutProps<"/">) {
       >
         Pular para o conteúdo
       </a>
-      <Header />
-      {/* Cortina de transição (núcleo da entrada que cresce e vira a página do curso). */}
-      <RouteCurtain />
+      {/* Menu e cortina leem o endereço atual: em rotas dinâmicas isso só existe na hora do pedido. */}
+      <Suspense fallback={<div aria-hidden className="fixed inset-x-0 top-0 z-50 h-[var(--nav-h)]" />}>
+        <Header />
+        {/* Cortina de transição (núcleo da entrada que cresce e vira a página do curso). */}
+        <RouteCurtain />
+      </Suspense>
       <main id="conteudo" tabIndex={-1} className="flex-1 pt-[var(--nav-h)] outline-none">
         {children}
       </main>

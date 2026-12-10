@@ -14,11 +14,13 @@ Cada artigo é um arquivo `.md` nesta pasta. Não há painel nem banco de dados:
    resumo: Uma ou duas frases. Aparece na lista do blog, no Google e ao compartilhar no WhatsApp.
    data: 2026-12-01
    assunto: ENEM
+   cursos: todos
    ---
    ```
 
    - `data` sempre no formato `AAAA-MM-DD`. Os artigos são ordenados por ela.
    - `assunto` é um rótulo curto (ENEM, Redação, Medicina, Organização...).
+   - `cursos` diz em qual filtro do blog o artigo aparece: `biomedicas`, `exatas`, `humanas` (separados por vírgula) ou `todos`.
    - Se o título ou o resumo tiver dois-pontos, coloque o texto entre aspas: `titulo: "Redação: por onde começar"`.
    - Para deixar um artigo guardado sem publicar, acrescente a linha `rascunho: sim`.
 

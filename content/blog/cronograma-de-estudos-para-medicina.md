@@ -3,6 +3,7 @@ titulo: Como montar um cronograma de estudos para Medicina
 resumo: Um passo a passo para organizar a semana de quem vai disputar Medicina, sem planilha impossível de cumprir.
 data: 2026-10-28
 assunto: Organização
+cursos: biomedicas
 ---
 
 Medicina é o curso mais concorrido em quase todo vestibular. Quem passa raramente é quem estudou mais horas num mês: é quem conseguiu manter um ritmo bom durante o ano inteiro. O cronograma serve para isso. Ele não precisa ser bonito, precisa ser cumprido.

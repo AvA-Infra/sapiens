@@ -3,6 +3,7 @@ titulo: "Redação do ENEM: as cinco competências"
 resumo: O que os corretores avaliam em cada uma das cinco notas da redação e os erros que mais derrubam pontos.
 data: 2026-11-04
 assunto: Redação
+cursos: todos
 ---
 
 A redação do ENEM vale de 0 a 1000 e pesa como uma área inteira na média. Para quem quer Medicina, onde a disputa é decidida em poucos pontos, ela costuma ser a nota com mais espaço para crescer. A boa notícia é que a correção segue critérios públicos: cinco competências, cada uma valendo de 0 a 200.
