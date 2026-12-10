@@ -11,7 +11,7 @@ import { SamplePlayer } from "@/components/course/SamplePlayer";
 import { Counter } from "@/components/motion/Counter";
 import { Button } from "@/components/ui/Button";
 import { approved } from "@/config/content";
-import { belongsTo, courses, getCourse } from "@/config/courses";
+import { belongsTo, courseLabel, courses, getCourse } from "@/config/courses";
 import { whatsappLink } from "@/config/site";
 import { cheapestMonthly, courseStats, freeLessons, money } from "@/lib/school/catalog";
 import { pageMetadata } from "@/lib/seo";
@@ -47,11 +47,11 @@ export default async function CoursePage({ params }: PageProps<"/[curso]">) {
       <CourseVisit id={course.id} />
 
       {/* 1. Hero do curso: a matéria-prima do curso em tela grande */}
-      <section aria-labelledby="curso-titulo" className={`tex-${course.id} relative -mt-[var(--nav-h)] overflow-hidden pt-[var(--nav-h)]`}>
+      <section aria-labelledby="curso-titulo" className={`tex-${course.id} relative overflow-hidden`}>
         <div className="mx-auto grid max-w-[90rem] lg:min-h-[calc(100svh-var(--nav-h))] lg:grid-cols-[1.05fr_1fr]">
-          <div className="relative order-2 flex flex-col justify-center px-4 pb-14 pt-10 sm:px-6 lg:order-1 lg:px-8 lg:py-20 xl:pl-[max(2rem,calc((100vw-76rem)/2))]">
+          <div className="relative order-2 flex flex-col justify-center px-4 pb-14 pt-10 sm:px-6 lg:order-1 lg:px-8 lg:py-20 xl:pl-[max(2rem,calc((100vw-76rem)/2+2rem))]">
             <p className="rise flex items-center gap-2.5 font-semibold text-primary" style={{ "--d": "0.05s" } as CSSProperties}>
-              <span className="size-2.5 rounded-full bg-primary" aria-hidden /> Curso de {course.name}
+              <span className="size-2.5 rounded-full bg-primary" aria-hidden /> {course.brandPending ? `Curso de ${course.name} · nome a definir` : courseLabel(course)}
             </p>
             <h1 id="curso-titulo" className="rise-text mt-5 max-w-[13ch] text-display text-navy-900">
               {course.heroTitle}
@@ -97,11 +97,9 @@ export default async function CoursePage({ params }: PageProps<"/[curso]">) {
               sizes="(min-width: 1024px) 50vw, 100vw"
               className="hero-drift object-cover"
             />
-            {/* Funde a foto com o fundo escuro na borda que encosta no texto */}
-            <div aria-hidden className="absolute inset-0 bg-[linear-gradient(to_top,var(--paper),transparent_45%)] lg:bg-[linear-gradient(to_right,var(--paper),transparent_35%)]" />
             <ul className="absolute bottom-4 left-4 right-4 flex flex-wrap gap-2 lg:bottom-10 lg:left-auto lg:right-8 lg:max-w-sm lg:justify-end">
               {course.careers.map((c) => (
-                <li key={c} className="rounded-full bg-deep/80 px-3 py-1.5 text-sm font-semibold text-navy-900 backdrop-blur">
+                <li key={c} className="glass rounded-[10px] px-3 py-1.5 text-sm font-semibold text-navy-900">
                   {c}
                 </li>
               ))}
@@ -115,7 +113,7 @@ export default async function CoursePage({ params }: PageProps<"/[curso]">) {
         <div className="container-site">
           <div className="grid gap-6 lg:grid-cols-[1fr_auto] lg:items-end" data-reveal>
             <h2 id="gratis-titulo" className="max-w-[16ch] text-title text-navy-900">
-              Assista a {free.length === 1 ? "uma aula" : `${free.length} aulas`} antes de decidir.
+              Assista a {free.length === 1 ? "uma aula" : `${free.length} aulas`} antes de decidir
             </h2>
             <p className="max-w-md text-ink-soft">Sem cadastro e sem cartão. É a mesma aula que os alunos assistem, com o mesmo material.</p>
           </div>
@@ -141,7 +139,7 @@ export default async function CoursePage({ params }: PageProps<"/[curso]">) {
         <div className="container-site">
           <div className="mb-12 grid gap-6 lg:grid-cols-[1fr_1fr] lg:items-end" data-reveal>
             <h2 id="vitrine-titulo" className="text-title text-navy-900">
-              Tudo o que você vai assistir.
+              Tudo o que você vai assistir
             </h2>
             <p className="text-lead text-ink-soft lg:justify-self-end lg:text-right">
               <span className="num text-navy-900">{stats.subjects}</span> matérias, <span className="num text-navy-900">{stats.modules}</span> módulos e{" "}
@@ -161,7 +159,7 @@ export default async function CoursePage({ params }: PageProps<"/[curso]">) {
           </div>
           <div>
             <h2 id="metodo-titulo" className="text-title text-navy-900" data-reveal>
-              Como o curso funciona.
+              Como o curso funciona
             </h2>
             <dl className="mt-10 grid gap-x-8 gap-y-10 sm:grid-cols-2">
               {course.method.map((m, i) => (
@@ -183,7 +181,7 @@ export default async function CoursePage({ params }: PageProps<"/[curso]">) {
         <div className="container-site">
           <div className="grid gap-4 lg:grid-cols-[1fr_auto] lg:items-end" data-reveal>
             <h2 id="professores-titulo" className="text-title text-navy-900">
-              Quem dá as aulas.
+              Quem dá as aulas
             </h2>
             <p className="text-sm text-ink-soft">Nomes e minibios de exemplo, até a escola enviar a equipe real.</p>
           </div>
@@ -209,10 +207,10 @@ export default async function CoursePage({ params }: PageProps<"/[curso]">) {
                 <Counter value={mine.length} />
               </p>
               <h2 id="aprovados-titulo" className="mt-4 text-title text-navy-900">
-                aprovações em {institutions} instituições.
+                aprovações em {institutions} instituições
               </h2>
               <p className="mt-5 max-w-md text-ink-soft">
-                Todas publicadas no Instagram do SAPIENS, com nome, curso e faculdade. Abra o mural para ver cada publicação original.
+                Todas publicadas no Instagram da escola, com nome, curso e faculdade. Abra o mural para ver cada publicação original.
               </p>
               <Button href={`/quem-cursa-aprova?curso=${course.id}`} variant="secondary" className="mt-8">
                 Ver o mural de {course.name} <ArrowUpRight className="size-4" aria-hidden />
@@ -241,7 +239,7 @@ export default async function CoursePage({ params }: PageProps<"/[curso]">) {
         <div className="container-site grid gap-10 lg:grid-cols-[1.3fr_1fr] lg:items-center lg:gap-16">
           <div>
             <h2 id="depoimentos-titulo" className="text-title text-navy-900" data-reveal>
-              O que dizem os alunos.
+              O que dizem os alunos
             </h2>
             {course.testimonials.map((t, i) => (
               <figure key={t.id} data-reveal style={{ "--i": i + 1 } as CSSProperties} className={i === 0 ? "mt-10" : "mt-8 border-t border-line pt-8"}>
@@ -267,7 +265,7 @@ export default async function CoursePage({ params }: PageProps<"/[curso]">) {
         <div className="container-site">
           <div className="mb-14 grid gap-5 lg:grid-cols-[1fr_1fr] lg:items-end" data-reveal>
             <h2 id="planos-titulo" className="text-title text-navy-900">
-              Planos e valores.
+              Planos e valores
             </h2>
             <p className="text-ink-soft lg:justify-self-end lg:text-right">
               Os três planos liberam o curso inteiro de {course.name}. Muda o tempo de acesso e o que vem junto.
@@ -284,7 +282,7 @@ export default async function CoursePage({ params }: PageProps<"/[curso]">) {
         <div className="container-site grid gap-10 lg:grid-cols-[1fr_1.6fr] lg:gap-16">
           <div className="lg:sticky lg:top-28 lg:self-start" data-reveal>
             <h2 id="faq-titulo" className="text-title text-navy-900">
-              Antes de você perguntar.
+              Antes de você perguntar
             </h2>
             <p className="mt-5 max-w-sm text-ink-soft">Acesso, pagamento, cancelamento e certificado. Se faltar algo, a equipe responde no WhatsApp.</p>
           </div>
@@ -298,7 +296,7 @@ export default async function CoursePage({ params }: PageProps<"/[curso]">) {
       <section aria-labelledby="cta-titulo" className="bg-primary text-on-primary">
         <div className="container-site grid gap-10 py-20 sm:py-28 lg:grid-cols-[1.3fr_1fr] lg:items-end">
           <h2 id="cta-titulo" className="text-display text-on-primary [font-size:clamp(2.5rem,6vw,5rem)]" data-reveal>
-            A próxima aprovação pode ser a sua.
+            A próxima aprovação pode ser a sua
           </h2>
           <div data-reveal style={{ "--i": 1 } as CSSProperties}>
             <p className="text-lg text-on-primary/85">
@@ -325,10 +323,10 @@ export default async function CoursePage({ params }: PageProps<"/[curso]">) {
       </section>
 
       {/* Barra fixa de matrícula no celular */}
-      <div className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-paper/90 px-4 py-3 backdrop-blur-xl lg:hidden">
+      <div className="glass glass-strong fixed inset-x-0 bottom-0 z-40 px-4 py-3 lg:hidden" style={{ borderRadius: 0 }}>
         <div className="mx-auto flex max-w-xl items-center justify-between gap-3">
           <p className="text-sm leading-tight text-ink-soft">
-            {course.name}
+            {courseLabel(course)}
             <br />
             <strong className="num text-base text-navy-900">a partir de {from}/mês</strong>
           </p>

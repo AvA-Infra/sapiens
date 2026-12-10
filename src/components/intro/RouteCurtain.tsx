@@ -66,7 +66,7 @@ export function RouteCurtain() {
       aria-hidden
       className="pointer-events-none fixed inset-0 z-[95]"
       style={{
-        background: `radial-gradient(circle at ${state.x}px ${state.y}px, ${state.color} 0, ${state.color} 18%, color-mix(in oklab, ${state.color} 30%, #061317) 70%)`,
+        background: `radial-gradient(circle at ${state.x}px ${state.y}px, ${state.color} 0, ${state.color} 18%, color-mix(in oklab, ${state.color} 30%, #061528) 70%)`,
         clipPath: big ? `circle(150% at ${state.x}px ${state.y}px)` : `circle(${state.r}px at ${state.x}px ${state.y}px)`,
         opacity: state.phase === "fade" ? 0 : 1,
         transition:

@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { ArrowLeft, Check, Clock, CreditCard, Loader2, Lock, QrCode, ShieldCheck } from "lucide-react";
-import { courses, type Course, type CourseId, type Plan } from "@/config/courses";
+import { courseLabel, courses, type Course, type CourseId, type Plan } from "@/config/courses";
 import { cn } from "@/lib/cn";
 import { firstName } from "@/lib/demo/store";
 import { DEMO_ACCOUNT, demoSignIn, demoSignInAsDemo, demoSignUp } from "@/lib/demo/account";
@@ -90,7 +90,7 @@ function Summary({ course, plan, compact }: { course: Course; plan: Plan; compac
       )}
       <div className={cn("p-6", !compact && "-mt-10 relative")}>
         <p className="flex items-center gap-2 text-sm font-semibold text-course">
-          <span aria-hidden className="size-2.5 rounded-full bg-course" /> Curso de {course.name}
+          <span aria-hidden className="size-2.5 rounded-full bg-course" /> {courseLabel(course)}
         </p>
         <p className="mt-1 font-display text-2xl font-bold text-ink">Plano {plan.name}</p>
         <dl className="mt-5 space-y-2.5 text-sm">
@@ -167,7 +167,7 @@ function StepPlan({
                 <input type="radio" name="curso" value={c.id} checked={on} onChange={() => onCourse(c.id)} className="sr-only peer" />
                 <span className="flex items-center justify-between">
                   <span className="flex items-center gap-2 font-semibold text-ink">
-                    <span aria-hidden className="size-3 rounded-full bg-course" /> {c.name}
+                    <span aria-hidden className="size-3 rounded-full bg-course" /> {courseLabel(c)}
                   </span>
                   <span
                     aria-hidden
@@ -176,7 +176,10 @@ function StepPlan({
                     {on && <Check className="size-3" />}
                   </span>
                 </span>
-                <span className="text-sm leading-snug text-ink-soft">{c.promise}</span>
+                <span className="text-sm leading-snug text-ink-soft">
+                  {c.brandPending ? <span className="block font-semibold">Nome a definir</span> : null}
+                  {c.promise}
+                </span>
                 <span aria-hidden className="pointer-events-none absolute inset-0 rounded-2xl peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-course" />
               </label>
             );
@@ -326,7 +329,7 @@ function StepAccount({ onDone }: { onDone: () => void }) {
               setError(null);
             }}
             className={cn(
-              "min-h-11 rounded-full px-5 text-sm font-semibold transition-colors",
+              "btn h-10 rounded-[12px] px-5 text-sm font-semibold transition-colors",
               mode === id ? "bg-course text-on-course" : "text-ink-soft hover:text-ink",
             )}
           >
@@ -372,7 +375,7 @@ function StepAccount({ onDone }: { onDone: () => void }) {
           </p>
         )}
         {error && (
-          <p role="alert" className="rounded-xl border border-red-400/40 bg-red-500/10 px-4 py-3 text-sm font-semibold text-red-200">
+          <p role="alert" className="rounded-xl border border-red-400/40 bg-red-500/10 px-4 py-3 text-sm font-semibold text-red-700 dark:text-red-200">
             {error}
           </p>
         )}
@@ -593,7 +596,7 @@ function StepPayment({
       )}
 
       {error && (
-        <p role="alert" className="rounded-xl border border-red-400/40 bg-red-500/10 px-4 py-3 text-sm font-semibold text-red-200">
+        <p role="alert" className="rounded-xl border border-red-400/40 bg-red-500/10 px-4 py-3 text-sm font-semibold text-red-700 dark:text-red-200">
           {error}
         </p>
       )}
@@ -655,17 +658,17 @@ function StepDone({ course, plan, payment, enrollment }: { course: Course; plan:
     <div className="text-center">
       <div className="relative mx-auto grid size-28 place-items-center">
         <Burst />
-        <span className="success-badge grid size-28 place-items-center rounded-full bg-course text-on-course shadow-[0_0_80px_-10px_var(--course)]">
+        <span className="success-badge grid size-28 place-items-center rounded-full bg-course text-on-course">
           <svg viewBox="0 0 24 24" className="size-14" fill="none" stroke="currentColor" strokeWidth={2.5} strokeLinecap="round" strokeLinejoin="round" aria-hidden>
             <path className="success-check" d="M5 12.5l4.5 4.5L19 7.5" />
           </svg>
         </span>
       </div>
       <h2 ref={heading} tabIndex={-1} className="mt-8 font-display text-3xl font-bold text-ink outline-none sm:text-4xl">
-        Matrícula confirmada.
+        Matrícula confirmada
       </h2>
       <p className="mx-auto mt-3 max-w-md text-lg text-ink-soft">
-        Boas-vindas ao curso de {course.name}. Suas {course.subjects.length} matérias já estão liberadas na área do aluno.
+        Boas-vindas ao {courseLabel(course)}. Suas {course.subjects.length} matérias já estão liberadas na área do aluno.
       </p>
 
       <dl className="mx-auto mt-8 grid max-w-lg gap-px overflow-hidden rounded-2xl border border-line bg-line text-left text-sm sm:grid-cols-2">
@@ -706,9 +709,9 @@ function StepDone({ course, plan, payment, enrollment }: { course: Course; plan:
 /* ------------------------------------------- Fluxo ---------------------------------------------- */
 
 const titles: Record<Step, { h: string; p: string }> = {
-  1: { h: "Monte a sua matrícula.", p: "Escolha o curso e o plano. Dá para trocar de plano depois, pela área do aluno." },
-  2: { h: "Crie o seu acesso.", p: "Nome, e-mail e senha. É com eles que você entra para assistir às aulas." },
-  3: { h: "Pagamento.", p: "Pix libera na hora. No cartão, os planos longos parcelam sem juros." },
+  1: { h: "Monte a sua matrícula", p: "Escolha o curso e o plano. Dá para trocar de plano depois, pela área do aluno." },
+  2: { h: "Crie o seu acesso", p: "Nome, e-mail e senha. É com eles que você entra para assistir às aulas." },
+  3: { h: "Pagamento", p: "Pix libera na hora. No cartão, os planos longos parcelam sem juros." },
   4: { h: "", p: "" },
 };
 

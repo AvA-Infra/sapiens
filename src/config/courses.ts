@@ -64,6 +64,10 @@ export type Course = {
   name: string;
   /** Nome curto, no seletor e nos núcleos da entrada. */
   short: string;
+  /** Marca do curso. Só Biomédicas é SAPIENS; os outros cursos ainda não têm nome. */
+  brand: string;
+  /** true enquanto o nome do curso não foi definido pela escola. */
+  brandPending?: boolean;
   /** Cor do curso (a mesma de [data-course] em globals.css), para o canvas da entrada animada. */
   color: string;
   /** Tom escuro da cor do curso: fundo da transição para a página do curso. */
@@ -98,7 +102,7 @@ const commonFaq: Faq[] = [
   },
   {
     q: "Quais formas de pagamento vocês aceitam?",
-    a: "Pix, com liberação imediata, e cartão de crédito, em até 12 vezes nos planos semestral e anual. O pagamento é processado por uma operadora certificada; o SAPIENS nunca vê o número do seu cartão.",
+    a: "Pix, com liberação imediata, e cartão de crédito, em até 12 vezes nos planos semestral e anual. O pagamento é processado por uma operadora certificada; a escola nunca vê o número do seu cartão.",
   },
   {
     q: "Posso cancelar?",
@@ -121,10 +125,11 @@ const biomedicas: Course = {
   id: "biomedicas",
   name: "Biomédicas",
   short: "Biomédicas",
-  color: "#4fd8c4",
-  deep: "#0c2f2c",
+  brand: "SAPIENS",
+  color: "#1f4fbf",
+  deep: "#0b2545",
   promise: "Medicina, Odontologia, Enfermagem e toda a área da saúde.",
-  heroTitle: "A vaga em Medicina começa na célula.",
+  heroTitle: "A vaga em Medicina começa na célula",
   heroLead:
     "Biologia, Química e Física com a profundidade que as federais cobram, organizadas aula por aula para quem disputa as notas de corte mais altas do país.",
   careers: ["Medicina", "Odontologia", "Enfermagem", "Farmácia", "Biomedicina", "Veterinária"],
@@ -512,10 +517,12 @@ const exatas: Course = {
   id: "exatas",
   name: "Exatas",
   short: "Exatas",
-  color: "#ffb547",
-  deep: "#33240c",
+  brand: "Nome a definir",
+  brandPending: true,
+  color: "#0b7563",
+  deep: "#06392f",
   promise: "Engenharias, Arquitetura, Computação e Economia.",
-  heroTitle: "Matemática com trajetória, não decoreba.",
+  heroTitle: "Matemática com trajetória, não decoreba",
   heroLead:
     "Matemática, Física e Química resolvidas passo a passo, com o raciocínio que as provas de Engenharia cobram: cada fórmula nasce de um problema.",
   careers: ["Engenharias", "Arquitetura", "Computação", "Economia", "Química", "Física"],
@@ -789,10 +796,12 @@ const humanas: Course = {
   id: "humanas",
   name: "Humanas",
   short: "Humanas",
-  color: "#ff8a72",
-  deep: "#3a1912",
+  brand: "Nome a definir",
+  brandPending: true,
+  color: "#b0412b",
+  deep: "#4a1a10",
   promise: "Direito, Psicologia, Jornalismo, Relações Internacionais.",
-  heroTitle: "Ler o mundo antes de escrever sobre ele.",
+  heroTitle: "Ler o mundo antes de escrever sobre ele",
   heroLead:
     "História, Geografia, Filosofia, Sociologia e Redação em aulas que conectam o fato ao mapa e à manchete: o repertório que a redação e as provas de Direito pedem.",
   careers: ["Direito", "Psicologia", "Jornalismo", "História", "Relações Internacionais", "Ciências Sociais"],
@@ -1071,3 +1080,7 @@ export function belongsTo(course: Course, graduation: string): boolean {
 export const courseOfApproval = (graduation: string): CourseId | null => courses.find((c) => belongsTo(c, graduation))?.id ?? null;
 
 export const isCourseId = (id: unknown): id is CourseId => typeof id === "string" && courseIds.includes(id as CourseId);
+
+/** "SAPIENS Biomédicas" para o SAPIENS; os outros cursos aparecem só pela área até ganharem nome. */
+export const courseLabel = (c: Pick<Course, "name" | "brand" | "brandPending">) =>
+  c.brandPending ? c.name : `${c.brand} ${c.name}`;

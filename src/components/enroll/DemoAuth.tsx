@@ -63,7 +63,7 @@ export function DemoLoginForm({ next }: { next: string }) {
         </Link>
       </p>
       {error && (
-        <p role="alert" className="rounded-xl border border-red-400/40 bg-red-500/10 px-4 py-3 text-sm font-semibold text-red-200">
+        <p role="alert" className="rounded-xl border border-red-400/40 bg-red-500/10 px-4 py-3 text-sm font-semibold text-red-700 dark:text-red-200">
           {error}
         </p>
       )}

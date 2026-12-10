@@ -22,91 +22,140 @@
     destaque #3E9BE0 / branco 3,0: NÃO usar como texto em fundo claro (só ícone, barra, sublinhado,
     número grande). Sobre o marinho ele passa (5,1).
 */
-:root,
-.dark {
-  /* Base escura profunda: azul-petróleo, nunca preto puro. Os nomes dos tokens continuam os mesmos
-     (navy-900 = texto forte, paper = fundo...) para que todas as páginas antigas herdem a paleta nova. */
-  --navy-950: #051115;
-  --navy-900: #f2f7f6; /* títulos e texto forte */
-  --navy-800: #dde8e6;
-  --navy-700: #bfd0cd;
+:root {
+  /* Marinho da marca: títulos e faixas escuras */
+  --navy-950: #061528;
+  --navy-900: #0b2545; /* títulos e texto forte */
+  --navy-800: #123158;
+  --navy-700: #1a3f6e; /* hover de botão marinho */
 
-  /* Ação: a cor do curso. Fora de uma página de curso, o verde-ciano da marca (o neon do cérebro). */
-  --primary: #4fd8c4;
-  --primary-hover: #7ce5d5;
-  --on-primary: #03201b;
+  /* Azul primário: a ação (botões, links, item ativo) */
+  --primary: #1f4fbf;
+  --primary-hover: #183e99;
+  --on-primary: #ffffff;
 
-  --brand: #7fe3d3; /* cor como TEXTO (links): 10+ sobre o fundo */
-  --highlight: #4fd8c4;
-  --highlight-soft: #14423d;
-  --tint: rgb(255 255 255 / 0.06);
-  --soft: #0d2127; /* superfície alternada */
+  --brand: #1f4fbf; /* azul como TEXTO (links, rótulos): mesma cor do primário no claro */
+  --highlight: #3e9be0; /* destaque claro: ícones, barras, sublinhados, números grandes */
+  --highlight-soft: #bfddf5;
+  --tint: #eaf0fb; /* fundo suave de chips e ícones */
+  --soft: #f5f7fa; /* superfície alternada (faixas de seção) */
 
-  --paper: #0a1a1f; /* fundo */
-  --ink: #e3ecea; /* texto de leitura: 14,8 sobre o fundo */
-  --ink-soft: #a3b6b5; /* secundário: 8,4 sobre o fundo */
-  --line: rgb(220 240 236 / 0.09);
-  --line-strong: rgb(220 240 236 / 0.18);
+  --paper: #ffffff;
+  --ink: #0f1b2d; /* texto de leitura */
+  --ink-soft: #5a6a7e; /* texto secundário */
+  --line: #e4e9f0; /* bordas de cartão */
+  --line-strong: #c3ccd8; /* bordas de campo de formulário */
 
-  --surface: #10262c; /* cartões: um degrau acima do fundo */
-  --surface-2: #163139;
-  --deep: #06141a;
-  --deep-2: #0b1e24;
-  --on-deep: #eef4f3;
-  --on-deep-soft: #a3b6b5;
+  --surface: #ffffff; /* cartões */
+  --deep: #0b2545; /* faixas marinho (números, CTA final, rodapé) */
+  --deep-2: #123158;
+  --on-deep: #f2f6fb;
+  --on-deep-soft: #a9b8cc;
 
-  --whatsapp: #0e7a3f; /* texto branco com contraste AA (5,4) */
+  --whatsapp: #0e7a3f; /* verde do WhatsApp escurecido: texto branco com contraste AA (5,4) */
 
-  --shadow-rgb: 1 8 10;
-  --elev-card: none;
-  --elev-pop: 0 24px 48px -20px rgb(var(--shadow-rgb) / 0.85);
+  /* Profundidade: sombras secas e curtas, tingidas de marinho (nunca neon) */
+  --shadow-rgb: 11 37 69;
+  --elev-card: 0 1px 2px rgb(var(--shadow-rgb) / 0.05), 0 2px 8px -2px rgb(var(--shadow-rgb) / 0.06);
+  --elev-pop: 0 1px 3px rgb(var(--shadow-rgb) / 0.06), 0 12px 28px -12px rgb(var(--shadow-rgb) / 0.18);
   --elev-glow: var(--elev-pop);
-  --grid-line: rgb(200 235 230 / 0.05);
+  --grid-line: rgb(11 37 69 / 0.045);
 
   --background: var(--paper);
   --foreground: var(--ink);
-  --ring: #4fd8c4;
-  color-scheme: dark;
+  --ring: var(--primary);
+  color-scheme: light;
 
   /* Menu: 56px no celular, 64px no desktop. Sem dock embaixo. */
   --nav-h: 3.5rem;
   --dock: 0px;
+  --surface-2: #eef2f7; /* um degrau abaixo do cartão (trilhos, skeleton) */
 }
 @media (width >= 64rem) {
   :root {
     --nav-h: 4rem;
   }
 }
-/* Página de curso no celular: barra fixa de compra (BuyBar). */
-@media (width < 64rem) {
-  .has-buybar {
-    --buybar: 4.75rem;
-  }
+
+.dark {
+  --navy-950: #040c18;
+  --navy-900: #f4f7fb;
+  --navy-800: #e2e9f3;
+  --navy-700: #c8d4e4;
+
+  --primary: #2f62d6; /* branco sobre ele: 5,5 */
+  --primary-hover: #3a6ee0;
+  --on-primary: #ffffff;
+
+  --brand: #8db2f5; /* 8,5 sobre o fundo */
+  --highlight: #5bb0ee;
+  --highlight-soft: #1d4569;
+  --tint: #132845;
+  --soft: #0d1a2d;
+
+  --paper: #0a1626;
+  --ink: #e6ecf4;
+  --ink-soft: #9aabc0; /* 7,7 sobre o fundo */
+  --line: #1c2f49;
+  --line-strong: #2c4466;
+
+  --surface: #0f1e33;
+  --deep: #0b2545;
+  --deep-2: #123158;
+
+  --shadow-rgb: 0 4 12;
+  --elev-card: 0 1px 2px rgb(var(--shadow-rgb) / 0.4), 0 2px 8px -2px rgb(var(--shadow-rgb) / 0.5);
+  --elev-pop: 0 1px 3px rgb(var(--shadow-rgb) / 0.5), 0 16px 32px -14px rgb(var(--shadow-rgb) / 0.8);
+  --grid-line: rgb(170 195 230 / 0.05);
+  --surface-2: #15263e;
+  color-scheme: dark;
 }
 
 /* ---------- Cores dos cursos ----------
-   Cada curso tem a sua cor e a sua matéria-prima visual. Tudo que estiver dentro de [data-course] herda.
-   A configuração dos cursos (src/config/courses.ts) aponta para um destes nomes. */
+   SAPIENS (Biomédicas) usa o azul da marca. Os outros cursos (nomes a definir) ganham um tom próprio,
+   discreto, só para diferenciar: botões, marcadores e detalhes. Tudo dentro de [data-course] herda.
+   Texto branco sobre cada cor passa no contraste AA. */
 [data-course="biomedicas"] {
-  --course: #4fd8c4;
-  --course-hover: #7ce5d5;
-  --course-text: #7fe3d3;
-  --on-course: #03201b;
-  --course-deep: #0c2f2c;
+  --course: #1f4fbf;
+  --course-hover: #183e99;
+  --course-text: #1f4fbf;
+  --on-course: #ffffff;
+  --course-deep: #eaf0fb;
 }
 [data-course="exatas"] {
-  --course: #ffb547;
-  --course-hover: #ffc979;
-  --course-text: #ffc66f;
-  --on-course: #2a1700;
-  --course-deep: #33240c;
+  --course: #0b7563;
+  --course-hover: #085c4e;
+  --course-text: #0b7563;
+  --on-course: #ffffff;
+  --course-deep: #e4f3ef;
 }
 [data-course="humanas"] {
-  --course: #ff8a72;
-  --course-hover: #ffa996;
-  --course-text: #ffa592;
-  --on-course: #2d0c05;
-  --course-deep: #3a1912;
+  --course: #b0412b;
+  --course-hover: #8e3321;
+  --course-text: #b0412b;
+  --on-course: #ffffff;
+  --course-deep: #fbeae5;
+}
+.dark [data-course="biomedicas"],
+.dark[data-course="biomedicas"] {
+  --course: #2f62d6;
+  --course-hover: #3a6ee0;
+  --course-text: #8db2f5;
+  --course-deep: #132845;
+}
+.dark [data-course="exatas"],
+.dark[data-course="exatas"] {
+  --course: #0f7f6c;
+  --course-hover: #13917c;
+  --course-text: #6fd3bf;
+  --course-deep: #0f2a2b;
+}
+.dark [data-course="humanas"],
+.dark[data-course="humanas"] {
+  --course: #b84a33;
+  --course-hover: #c9573e;
+  --course-text: #f2a08a;
+  --course-deep: #2e1813;
 }
 /* Variáveis que dependem de --course precisam ser declaradas de novo aqui: o var() é resolvido onde é declarado. */
 [data-course] {
@@ -116,6 +165,7 @@
   --brand: var(--course-text);
   --highlight: var(--course);
   --highlight-soft: var(--course-deep);
+  --tint: var(--course-deep);
   --ring: var(--course);
 }
 
@@ -594,16 +644,19 @@ html.lenis body {
    então os componentes de sempre (Logo, links, títulos, cartões, botões) funcionam sem classes extras. */
 .tone-deep {
   --navy-900: #ffffff;
-  --navy-700: #d7e4e1;
+  --navy-700: #d6e2f2;
   --paper: var(--deep);
-  --ink: #e3ecea;
-  --ink-soft: #a3b6b5;
-  --tint: rgb(255 255 255 / 0.07);
+  --ink: #e9eff7;
+  --ink-soft: #a9b8cc;
+  --brand: #8db2f5;
+  --highlight: #5bb0ee;
+  --tint: rgb(255 255 255 / 0.08);
   --soft: rgb(255 255 255 / 0.04);
-  --line: rgb(220 240 236 / 0.1);
-  --line-strong: rgb(220 240 236 / 0.2);
-  --surface: rgb(255 255 255 / 0.04);
+  --line: rgb(255 255 255 / 0.12);
+  --line-strong: rgb(255 255 255 / 0.22);
+  --surface: rgb(255 255 255 / 0.045);
   --elev-card: none;
+  --elev-pop: 0 16px 32px -18px rgb(0 0 0 / 0.6);
   background-color: var(--deep);
   color: var(--ink);
 }
@@ -637,52 +690,11 @@ html.lenis body {
   }
 }
 
-/* =====================================================================
-   Identidade 2027: base petróleo com textura (grão + luz difusa), cores por curso
-   ===================================================================== */
-
-/* Grão fixo sobre a página inteira (ruído em SVG, ~1 KB) e uma luz difusa no alto, na cor do curso.
-   Fica atrás de tudo e não recebe cliques. */
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background:
-    radial-gradient(70rem 40rem at 85% -10%, color-mix(in oklab, var(--glow, #4fd8c4) 9%, transparent), transparent 70%),
-    radial-gradient(50rem 36rem at -10% 110%, rgb(40 120 130 / 0.10), transparent 70%);
-}
-body::after {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: 90;
-  pointer-events: none;
-  opacity: 0.06;
-  mix-blend-mode: overlay;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-}
-html[data-glow="biomedicas"] { --glow: #4fd8c4; }
-html[data-glow="exatas"] { --glow: #ffb547; }
-html[data-glow="humanas"] { --glow: #ff8a72; }
-
-/* Matéria-prima de cada curso, como textura de fundo de seção (desenhada em CSS, sem imagem). */
-.tex-biomedicas {
-  background-image:
-    radial-gradient(circle at 20% 30%, color-mix(in oklab, var(--course) 14%, transparent) 0 2px, transparent 3px),
-    radial-gradient(circle at 70% 60%, color-mix(in oklab, var(--course) 10%, transparent) 0 1.5px, transparent 2.5px);
-  background-size: 46px 46px, 31px 31px;
-}
-.tex-exatas {
-  background-image:
-    linear-gradient(to right, color-mix(in oklab, var(--course) 9%, transparent) 1px, transparent 1px),
-    linear-gradient(to bottom, color-mix(in oklab, var(--course) 9%, transparent) 1px, transparent 1px);
-  background-size: 32px 32px;
-}
+/* Matéria-prima de cada curso: sem textura de fundo (fica limpo). Classes mantidas como ganchos. */
+.tex-biomedicas,
+.tex-exatas,
 .tex-humanas {
-  background-image:
-    repeating-linear-gradient(0deg, color-mix(in oklab, var(--course) 7%, transparent) 0 1px, transparent 1px 30px);
+  background-image: none;
 }
 
 /* Skeleton: nunca área em branco enquanto carrega. */
@@ -734,14 +746,14 @@ html[data-glow="humanas"] { --glow: #ff8a72; }
   animation-delay: calc(0.12s + var(--i, 0) * 45ms);
 }
 
-/* Formulários escuros */
+/* Campos de formulário */
 .input {
   display: block;
   width: 100%;
   min-height: 3rem;
   border-radius: 0.75rem;
   border: 1px solid var(--line-strong);
-  background: var(--deep);
+  background: var(--surface);
   padding: 0.75rem 1rem;
   color: var(--ink);
   transition: border-color 0.2s, box-shadow 0.2s;
@@ -786,7 +798,7 @@ html[data-intro="play"] .intro-cover {
   position: fixed;
   inset: 0;
   z-index: 89;
-  background: #061317;
+  background: #061528;
 }
 html[data-intro="play"] {
   overflow: hidden;
@@ -812,16 +824,16 @@ html[data-intro="play"] .intro-cover {
   li:nth-child(3) .nucleus-glow { animation-delay: -3s; }
 }
 
-/* Cartão desenhado do checkout: tinge com a cor do curso (fora de um curso, petróleo). */
+/* Cartão desenhado do checkout: tinge com a cor do curso (fora de um curso, azul da marca). */
 .card-skin {
   background:
-    radial-gradient(120% 90% at 100% 0%, color-mix(in oklab, var(--course, #4fd8c4) 55%, transparent), transparent 60%),
-    linear-gradient(135deg, #06141a 0%, var(--course-deep, #0c2f2c) 100%);
-  border: 1px solid color-mix(in oklab, var(--course, #4fd8c4) 30%, transparent);
+    radial-gradient(120% 90% at 100% 0%, color-mix(in oklab, var(--course, #1f4fbf) 55%, transparent), transparent 60%),
+    linear-gradient(135deg, #061528 0%, #0b2545 100%);
+  border: 1px solid color-mix(in oklab, var(--course, #1f4fbf) 30%, transparent);
 }
 .card-skin-back {
-  background: linear-gradient(135deg, var(--course-deep, #0c2f2c) 0%, #06141a 100%);
-  border: 1px solid color-mix(in oklab, var(--course, #4fd8c4) 30%, transparent);
+  background: linear-gradient(135deg, #0b2545 0%, #061528 100%);
+  border: 1px solid color-mix(in oklab, var(--course, #1f4fbf) 30%, transparent);
 }
 
 /* Troca de etapa (matrícula, área do aluno): sobe e aparece. */
@@ -834,4 +846,126 @@ html[data-intro="play"] .intro-cover {
 }
 @media (prefers-reduced-motion: reduce) {
   .reveal-in { animation: none; }
+}
+
+@layer components {
+/* ---------- Vidro líquido (no espírito do Liquid Glass da Apple / expo-glass-effect) ----------
+   Superfície translúcida que desfoca e satura o que passa por trás, com borda de luz em cima
+   (refração), sombra curta embaixo e um reflexo que acompanha o cursor (--gx, --gy, postos pelo
+   SiteEffects). Usado no menu fixo, menus suspensos, barras flutuantes, botão secundário e cartões
+   sobre fotos. Sem suporte a backdrop-filter, cai num fundo quase opaco. */
+.glass {
+  --glass-tint: color-mix(in oklab, var(--paper) 58%, transparent);
+  --glass-edge: rgb(255 255 255 / 0.65);
+  --glass-edge-low: rgb(255 255 255 / 0.18);
+  position: relative;
+  isolation: isolate;
+  background: var(--glass-tint);
+  -webkit-backdrop-filter: blur(22px) saturate(185%) brightness(1.04);
+  backdrop-filter: blur(22px) saturate(185%) brightness(1.04);
+  box-shadow:
+    inset 0 1px 0 var(--glass-edge),
+    inset 0 -1px 0 var(--glass-edge-low),
+    inset 0 0 0 1px rgb(255 255 255 / 0.22),
+    0 1px 2px rgb(var(--shadow-rgb) / 0.06),
+    0 10px 30px -14px rgb(var(--shadow-rgb) / 0.28);
+}
+.dark .glass,
+.tone-deep .glass {
+  --glass-tint: color-mix(in oklab, var(--paper) 52%, transparent);
+  --glass-edge: rgb(255 255 255 / 0.16);
+  --glass-edge-low: rgb(255 255 255 / 0.04);
+  box-shadow:
+    inset 0 1px 0 var(--glass-edge),
+    inset 0 -1px 0 var(--glass-edge-low),
+    inset 0 0 0 1px rgb(255 255 255 / 0.07),
+    0 12px 32px -14px rgb(0 0 0 / 0.6);
+}
+/* Reflexo: um brilho suave que segue o mouse dentro da peça (só onde há mouse). */
+.glass::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(
+    220px circle at var(--gx, 30%) var(--gy, -40%),
+    rgb(255 255 255 / 0.42),
+    transparent 65%
+  );
+  opacity: 0.55;
+  transition: opacity 0.4s;
+}
+.dark .glass::before,
+.tone-deep .glass::before {
+  background: radial-gradient(220px circle at var(--gx, 30%) var(--gy, -40%), rgb(255 255 255 / 0.12), transparent 65%);
+}
+@media (hover: hover) {
+  .glass:hover::before {
+    opacity: 1;
+  }
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .glass {
+    --glass-tint: color-mix(in oklab, var(--paper) 94%, transparent);
+  }
+}
+/* Vidro mais denso (menus e folhas com texto longo por cima de conteúdo). */
+.glass-strong,
+.nav-shell {
+  --glass-tint: color-mix(in oklab, var(--paper) 84%, transparent);
+}
+.dark .glass-strong,
+.dark .nav-shell {
+  --glass-tint: color-mix(in oklab, var(--paper) 82%, transparent);
+}
+
+/* ---------- Botões ----------
+   Formato único: retângulo com cantos de 14px (cápsula curta), três alturas fixas (40, 48, 56px).
+   Primário cheio; secundário em vidro; fantasma só texto. Ao pressionar, afunda; no hover, o
+   primário ganha um brilho que atravessa a superfície uma vez. */
+.btn {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  transition:
+    transform 0.2s var(--ease-out-expo),
+    background-color 0.2s,
+    color 0.2s,
+    box-shadow 0.25s;
+}
+.btn:active {
+  transform: scale(0.97);
+}
+.btn-primary::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(105deg, transparent 35%, rgb(255 255 255 / 0.28) 50%, transparent 65%);
+  transform: translateX(-110%);
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .btn-primary:hover::after {
+    transform: translateX(110%);
+    transition: transform 0.75s var(--ease-out-expo);
+  }
+}
+
+}
+
+/* Menu fixo: vidro só depois de rolar (no topo, fica limpo sobre a página). */
+.nav-shell {
+  transition: background-color 0.3s, box-shadow 0.3s, -webkit-backdrop-filter 0.3s, backdrop-filter 0.3s;
+}
+.nav-shell:not([data-scrolled="true"]) {
+  background: transparent;
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+.nav-shell:not([data-scrolled="true"])::before {
+  opacity: 0;
 }

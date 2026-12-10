@@ -25,7 +25,7 @@ export function LostPage({ code, title, lead, actions }: { code: string; title: 
                 className="group btn-press flex min-h-14 items-center justify-between gap-3 rounded-2xl border border-line px-4 text-left transition-colors hover:border-course"
               >
                 <span className="flex items-center gap-2.5 font-semibold text-ink">
-                  <span aria-hidden className="nucleus-glow size-3 rounded-full bg-course" /> {c.name}
+                  <span aria-hidden className="size-3 rounded-full bg-course" /> {c.name}
                 </span>
                 <ArrowRight className="size-4 text-ink-soft transition-transform group-hover:translate-x-1 group-hover:text-course" aria-hidden />
               </Link>

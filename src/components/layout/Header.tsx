@@ -5,8 +5,9 @@ import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useId, useRef, useState, type CSSProperties } from "react";
 import { ArrowUpRight, ChevronDown, LogIn, Menu, MessageCircle, UserRound, X } from "lucide-react";
 import { Logo } from "@/components/brand/Logo";
+import { ThemeToggle } from "@/components/theme/ThemeToggle";
 import { Button } from "@/components/ui/Button";
-import { courses, getCourse, type CourseId } from "@/config/courses";
+import { courseLabel, courses, getCourse, type CourseId } from "@/config/courses";
 import { whatsappLink } from "@/config/site";
 import { cn } from "@/lib/cn";
 import { chooseCourse, courseFromPath, useChosenCourse } from "@/lib/school/choice";
@@ -70,18 +71,17 @@ function CourseSelect({ current }: { current: CourseId | null }) {
         aria-controls={listId}
         onClick={() => setOpen((o) => !o)}
         className={cn(
-          "btn-press flex h-10 items-center gap-2.5 rounded-full border px-4 text-[0.95rem] font-semibold",
-          course ? "border-primary/40 bg-primary/10 text-navy-900 hover:border-primary" : "border-line-strong text-navy-900 hover:border-primary",
+          "btn glass flex h-10 items-center gap-2.5 rounded-[12px] px-4 text-[0.95rem] font-semibold text-navy-900 hover:text-primary",
         )}
       >
         {course ? <Dot id={course.id} /> : null}
-        <span>{course ? course.name : "Escolha o curso"}</span>
+        <span>{course ? courseLabel(course) : "Escolha o curso"}</span>
         <ChevronDown className={cn("size-4 transition-transform duration-300", open && "rotate-180")} aria-hidden />
       </button>
       <div
         id={listId}
         hidden={!open}
-        className="absolute left-1/2 top-[calc(100%+0.75rem)] w-[22rem] -translate-x-1/2 rounded-2xl border border-line bg-surface p-2 shadow-pop"
+        className="glass glass-strong absolute left-1/2 top-[calc(100%+0.75rem)] w-[23rem] -translate-x-1/2 rounded-[20px] p-2"
       >
         <ul>
           {courses.map((c) => (
@@ -99,9 +99,10 @@ function CourseSelect({ current }: { current: CourseId | null }) {
                 <Dot id={c.id} className="mt-2" />
                 <span className="min-w-0 flex-1">
                   <span className="flex items-center justify-between font-display text-lg font-bold text-navy-900 group-hover:text-primary">
-                    {c.name}
+                    {courseLabel(c)}
                     <ArrowUpRight className="nudge size-4 text-ink-soft" aria-hidden />
                   </span>
+                  {c.brandPending ? <span className="block text-xs font-semibold text-ink-soft">Nome do curso a definir</span> : null}
                   <span className="block text-sm text-ink-soft">{c.promise}</span>
                 </span>
               </Link>
@@ -176,13 +177,15 @@ export function Header() {
     >
       <div
         className={cn(
-          "border-b transition-[background-color,border-color,backdrop-filter] duration-300",
-          scrolled || open ? "border-line bg-paper/80 backdrop-blur-xl" : "border-transparent bg-transparent",
+          "nav-shell glass",
+          open && "!bg-paper",
         )}
+        data-scrolled={scrolled || open}
+        style={{ borderRadius: 0 }}
       >
         <div className="mx-auto flex h-[var(--nav-h)] max-w-[90rem] items-center gap-4 px-4 sm:px-6 lg:px-8">
           <Link href="/" aria-label="SAPIENS, página inicial" className="shrink-0 rounded-full">
-            <Logo size="sm" priority tag={course ? course.name : "Cursos preparatórios"} className="[&_.logo-word_span:first-child]:text-[1.2rem]" />
+            <Logo size="sm" priority tag="Curso de Biomédicas" className="[&_.logo-word_span:first-child]:text-[1.2rem]" />
           </Link>
 
           <nav aria-label="Principal" className="ml-6 hidden flex-1 items-center gap-1 lg:flex">
@@ -216,6 +219,7 @@ export function Header() {
           </nav>
 
           <div className="ml-auto hidden items-center gap-2 lg:flex">
+            <ThemeToggle className="max-xl:hidden" />
             <AccountAction />
             <Button href={enrollHref} size="sm" className="whitespace-nowrap">
               Matricule-se
@@ -227,7 +231,7 @@ export function Header() {
             {course ? (
               <Link
                 href={`/${course.id}`}
-                className="flex h-10 items-center gap-2 rounded-full border border-primary/40 bg-primary/10 px-3 text-sm font-semibold text-navy-900 max-[359px]:hidden"
+                className="glass flex h-10 items-center gap-2 rounded-[12px] px-3 text-sm font-semibold text-navy-900 max-[359px]:hidden"
               >
                 <Dot id={course.id} /> {course.short}
               </Link>
@@ -238,7 +242,7 @@ export function Header() {
               aria-controls="menu-celular"
               aria-label={open ? "Fechar menu" : "Abrir menu"}
               onClick={() => setOpen((o) => !o)}
-              className="btn-press grid size-12 place-items-center rounded-full text-navy-900 hover:bg-tint"
+              className="btn grid size-10 place-items-center rounded-[12px] text-navy-900 hover:bg-tint"
             >
               {open ? <X className="size-6" aria-hidden /> : <Menu className="size-6" aria-hidden />}
             </button>
@@ -271,7 +275,8 @@ export function Header() {
               >
                 <span className={cn("size-3 rounded-full", c.id === current ? "bg-on-primary" : "bg-primary")} aria-hidden />
                 <span className="flex-1">
-                  <span className="block font-display text-2xl font-bold">{c.name}</span>
+                  <span className="block font-display text-2xl font-bold">{courseLabel(c)}</span>
+                  {c.brandPending ? <span className={cn("block text-xs font-semibold", c.id === current ? "text-on-primary/80" : "text-ink-soft")}>Nome do curso a definir</span> : null}
                   <span className={cn("block text-sm", c.id === current ? "text-on-primary/80" : "text-ink-soft")}>{c.promise}</span>
                 </span>
               </Link>

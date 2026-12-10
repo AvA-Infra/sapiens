@@ -66,7 +66,7 @@ export function Exercises({ userId, items, answers }: { userId: string; items: E
           <button
             type="button"
             onClick={() => resetAnswers(userId, items.map((e) => e.id))}
-            className="inline-flex min-h-11 items-center gap-2 rounded-full px-4 text-sm font-semibold text-ink-soft hover:bg-surface-2 hover:text-ink"
+            className="btn inline-flex h-10 items-center gap-2 rounded-[12px] px-4 text-sm font-semibold text-ink-soft hover:bg-surface-2 hover:text-ink"
           >
             <RotateCcw className="size-4" aria-hidden /> Refazer a lista
           </button>
@@ -100,14 +100,14 @@ export function Exercises({ userId, items, answers }: { userId: string; items: E
                           !a && "border-line hover:border-course hover:bg-surface-2",
                           a && !right && !wrong && "border-line opacity-60",
                           right && "border-course bg-course-deep/70",
-                          wrong && "border-red-400/70 bg-red-500/10",
+                          wrong && "border-red-500/60 bg-red-500/8",
                         )}
                       >
                         <span
                           aria-hidden
                           className={cn(
                             "grid size-8 shrink-0 place-items-center rounded-full border text-sm font-bold uppercase",
-                            right ? "border-course bg-course text-on-course" : wrong ? "border-red-400 bg-red-400 text-black" : "border-line-strong text-ink-soft",
+                            right ? "border-course bg-course text-on-course" : wrong ? "border-red-600 bg-red-600 text-white" : "border-line-strong text-ink-soft",
                           )}
                         >
                           {right ? <Check className="size-4" /> : wrong ? <X className="size-4" /> : c.id}
@@ -123,7 +123,7 @@ export function Exercises({ userId, items, answers }: { userId: string; items: E
               </fieldset>
               {a && (
                 <div className="reveal-in mt-5 rounded-2xl bg-surface-2/70 p-4 text-sm leading-relaxed">
-                  <p className={cn("font-semibold", a.correct ? "text-course" : "text-red-300")}>
+                  <p className={cn("font-semibold", a.correct ? "text-course" : "text-red-700 dark:text-red-300")}>
                     {a.correct ? "Acertou." : `Não foi dessa vez. A correta é a ${e.answer.toUpperCase()}.`}
                   </p>
                   <p className="mt-1 text-ink-soft">{e.explanation}</p>

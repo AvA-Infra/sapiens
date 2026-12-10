@@ -14,9 +14,8 @@ export function AuthShell({ title, lead, children }: { title: string; lead: stri
       </div>
       <div className="relative hidden overflow-hidden lg:block">
         <Image src="/fotos/estudo-noite.jpg" alt="" fill sizes="50vw" className="object-cover" priority />
-        <div className="absolute inset-0 bg-gradient-to-r from-paper via-paper/40 to-transparent" />
-        <div className="absolute inset-x-12 bottom-12 max-w-md">
-          <p className="font-display text-3xl font-bold leading-snug text-ink">Uma aula por noite, no seu ritmo, até a prova.</p>
+        <div className="glass absolute inset-x-10 bottom-10 max-w-md rounded-[22px] p-7">
+          <p className="font-display text-2xl font-bold leading-snug text-navy-900">Uma aula por noite, no seu ritmo, até a prova.</p>
           <p className="mt-3 text-ink-soft">Videoaulas, listas com correção na hora e o seu progresso salvo em cada matéria.</p>
         </div>
       </div>

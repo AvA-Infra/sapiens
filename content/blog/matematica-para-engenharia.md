@@ -34,4 +34,4 @@ Questões de Exatas são longas. Depois que o conteúdo estiver firme, faça blo
 
 Guarde as questões que você errou e refaça uma semana depois, sem olhar a resolução. Se errar de novo, o problema é de conteúdo: volte à aula. Se acertar, o assunto está consolidado.
 
-No curso de Exatas do SAPIENS, as aulas seguem essa ordem: base, funções, geometria e trigonometria, sempre com listas em três níveis logo depois da teoria.
+No curso de Exatas, as aulas seguem essa ordem: base, funções, geometria e trigonometria, sempre com listas em três níveis logo depois da teoria.

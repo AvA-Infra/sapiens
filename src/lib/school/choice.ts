@@ -6,7 +6,7 @@ import { COURSE_STORAGE_KEY } from "@/components/theme/theme";
 
 /**
  * Curso escolhido na entrada animada (ou no seletor do menu). Fica no localStorage, para a pessoa
- * voltar ao site e encontrar o curso dela; também pinta a luz difusa do fundo (html[data-glow]).
+ * voltar ao site e encontrar o curso dela.
  */
 
 const EVENT = "sapiens:curso";
@@ -26,7 +26,6 @@ export function chooseCourse(id: CourseId) {
   } catch {
     /* sem localStorage: vale só nesta visita */
   }
-  document.documentElement.setAttribute("data-glow", id);
   window.dispatchEvent(new Event(EVENT));
 }
 

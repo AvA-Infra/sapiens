@@ -33,7 +33,7 @@ export function Catalog() {
               aria-pressed={on}
               onClick={() => setSubject(s.id)}
               className={cn(
-                "btn-press min-h-11 shrink-0 rounded-full border px-5 text-sm font-semibold transition-colors",
+                "btn h-10 shrink-0 rounded-[12px] border px-5 text-sm font-semibold transition-colors",
                 on ? "border-course bg-course text-on-course" : "border-line text-ink-soft hover:border-line-strong hover:text-ink",
               )}
             >

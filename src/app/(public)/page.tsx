@@ -6,7 +6,7 @@ import { CourseNuclei } from "@/components/home/CourseNuclei";
 import { IntroGate } from "@/components/intro/IntroGate";
 import { Counter } from "@/components/motion/Counter";
 import { Button } from "@/components/ui/Button";
-import { courses } from "@/config/courses";
+import { courseLabel, courses } from "@/config/courses";
 import { whatsappLink } from "@/config/site";
 import { totals, universityRanking } from "@/lib/approved-stats";
 import { formatDate, getPosts } from "@/lib/blog";
@@ -20,7 +20,7 @@ import { cheapestMonthly, courseStats, freeLessons, money } from "@/lib/school/c
 export default function HomePage() {
   const nuclei = courses.map((c) => {
     const st = courseStats(c);
-    return { id: c.id, name: c.name, promise: c.promise, color: c.color, lessons: st.lessons, hours: st.hours, from: money(cheapestMonthly(c)) };
+    return { id: c.id, name: courseLabel(c), pending: !!c.brandPending, promise: c.promise, color: c.color, lessons: st.lessons, hours: st.hours, from: money(cheapestMonthly(c)) };
   });
   const posts = getPosts().slice(0, 3);
   const plans = ["mensal", "semestral", "anual"] as const;
@@ -35,7 +35,7 @@ export default function HomePage() {
         <div className="container-site">
           <div className="grid gap-6 lg:grid-cols-[1.4fr_1fr] lg:items-end">
             <h1 id="home-titulo" className="rise-text text-display text-navy-900">
-              Escolha por onde a sua aprovação começa.
+              Escolha por onde a sua aprovação começa
             </h1>
             <div className="rise lg:pb-3" style={{ "--d": "0.1s" } as CSSProperties}>
               <p className="text-lead text-ink">
@@ -57,7 +57,7 @@ export default function HomePage() {
         <div className="container-site">
           <div className="grid gap-5 lg:grid-cols-[1fr_1fr] lg:items-end" data-reveal>
             <h2 id="comparar-titulo" className="text-title text-navy-900">
-              Os três cursos, lado a lado.
+              Os cursos, lado a lado
             </h2>
             <p className="text-ink-soft lg:justify-self-end lg:text-right">
               Preço por mês em cada plano. O plano semestral é o recomendado.
@@ -77,9 +77,10 @@ export default function HomePage() {
                   {courses.map((c) => (
                     <th key={c.id} scope="col" data-course={c.id} className="pb-6 align-bottom">
                       <Link href={`/${c.id}`} className="group inline-flex items-center gap-2.5 font-display text-2xl font-bold text-navy-900 hover:text-primary">
-                        <span className="size-3 rounded-full bg-primary" aria-hidden /> {c.name}
+                        <span className="size-3 rounded-full bg-primary" aria-hidden /> {courseLabel(c)}
                         <ArrowUpRight className="size-4 opacity-0 transition-opacity group-hover:opacity-100" aria-hidden />
                       </Link>
+                      {c.brandPending ? <span className="mt-1 block text-sm font-normal text-ink-soft">nome a definir</span> : null}
                     </th>
                   ))}
                 </tr>
@@ -159,7 +160,7 @@ export default function HomePage() {
           </div>
           <div>
             <h2 id="aprovados-titulo" className="text-title text-navy-900" data-reveal>
-              Quem estudou aqui, passou.
+              Quem estudou aqui, passou
             </h2>
             <p className="mt-5 max-w-lg text-lead text-ink-soft" data-reveal style={{ "--i": 1 } as CSSProperties}>
               Cada número abaixo é uma aprovação publicada no Instagram do SAPIENS, com nome, curso e faculdade.
@@ -197,7 +198,7 @@ export default function HomePage() {
         <div className="container-site grid gap-12 lg:grid-cols-[1.1fr_1fr] lg:gap-16">
           <div>
             <h2 id="como-titulo" className="text-title text-navy-900" data-reveal>
-              Da escolha à primeira aula em cinco minutos.
+              Da escolha à primeira aula em cinco minutos
             </h2>
             <ol className="mt-12 grid gap-10">
               {[
@@ -243,7 +244,7 @@ export default function HomePage() {
           <div className="container-site">
             <div className="flex flex-wrap items-end justify-between gap-6" data-reveal>
               <h2 id="blog-titulo" className="text-title text-navy-900">
-                Para estudar sabendo como a prova funciona.
+                Para estudar sabendo como a prova funciona
               </h2>
               <Link href="/blog" className="inline-flex min-h-12 items-center gap-2 font-semibold text-primary">
                 <span className="link-underline">Todos os artigos</span> <ArrowRight className="nudge size-4" aria-hidden />
@@ -275,10 +276,10 @@ export default function HomePage() {
       <section aria-labelledby="ajuda-titulo" className="tone-deep">
         <div className="container-site grid gap-8 py-20 sm:py-24 lg:grid-cols-[1.4fr_1fr] lg:items-center">
           <h2 id="ajuda-titulo" className="text-title text-navy-900" data-reveal>
-            Ainda em dúvida entre dois cursos? Fale com a gente.
+            Ainda em dúvida? Fale com a gente
           </h2>
           <div className="flex flex-wrap gap-3 lg:justify-end" data-reveal style={{ "--i": 1 } as CSSProperties}>
-            <Button href={whatsappLink("Olá! Estou em dúvida sobre qual curso do SAPIENS escolher.")} variant="whatsapp" size="lg">
+            <Button href={whatsappLink("Olá! Estou em dúvida sobre qual curso escolher.")} variant="whatsapp" size="lg">
               <MessageCircle className="size-5" aria-hidden /> Conversar no WhatsApp
             </Button>
           </div>

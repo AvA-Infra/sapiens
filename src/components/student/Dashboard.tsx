@@ -28,7 +28,7 @@ export function Dashboard() {
   return (
     <div className="mx-auto max-w-6xl px-4 py-8 sm:px-8 lg:py-12">
       <h1 className="font-display text-4xl font-bold text-ink sm:text-5xl">
-        {greeting(hour)}, {firstName(user.nome)}.
+        {greeting(hour)}, {firstName(user.nome)}
       </h1>
       <p className="mt-2 text-lg text-ink-soft">
         {fresh
@@ -46,8 +46,8 @@ export function Dashboard() {
         >
           <div className="relative aspect-video md:aspect-auto md:min-h-72">
             <Image src={lessonPoster(resume)} alt="" fill sizes="(min-width: 768px) 560px, 100vw" className="object-cover transition-transform duration-700 group-hover:scale-[1.03]" priority />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent md:bg-gradient-to-r md:from-transparent md:to-surface/90" />
-            <span className="absolute left-1/2 top-1/2 grid size-16 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-course text-on-course shadow-[0_0_60px_-8px_var(--course)] transition-transform group-hover:scale-110">
+            <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent" />
+            <span className="absolute left-1/2 top-1/2 grid size-16 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-course text-on-course transition-transform group-hover:scale-110">
               <Play className="size-7 translate-x-0.5 fill-current" aria-hidden />
             </span>
           </div>

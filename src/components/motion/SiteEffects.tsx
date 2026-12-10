@@ -10,6 +10,7 @@ import { setLenis } from "@/lib/lenis";
  *    (o CSS faz o fade + subida; `style={{ "--i": n }}` cria o escalonamento). Funciona em
  *    componentes de servidor, sem precisar de um wrapper cliente em cada seção.
  * 2) Rolagem suave (Lenis): só em desktop com mouse, sem "reduzir movimento" e fora de aparelho fraco.
+ * 3) Reflexo do vidro (.glass) acompanhando o mouse.
  */
 export function SiteEffects() {
   useEffect(() => {
@@ -59,6 +60,22 @@ export function SiteEffects() {
     });
     mo.observe(document.body, { childList: true, subtree: true });
 
+    // 3) Vidro: o reflexo segue o mouse dentro da peça (--gx/--gy, lidos pelo .glass::before).
+    let glassEl: HTMLElement | null = null;
+    const onMove = (e: PointerEvent) => {
+      const el = (e.target as Element | null)?.closest?.<HTMLElement>(".glass") ?? null;
+      if (glassEl && glassEl !== el) {
+        glassEl.style.removeProperty("--gx");
+        glassEl.style.removeProperty("--gy");
+      }
+      glassEl = el;
+      if (!el) return;
+      const r = el.getBoundingClientRect();
+      el.style.setProperty("--gx", `${e.clientX - r.left}px`);
+      el.style.setProperty("--gy", `${e.clientY - r.top}px`);
+    };
+    if (finePointer && !reduce) document.addEventListener("pointermove", onMove, { passive: true });
+
     // 2) Rolagem suave (carregada sob demanda: não pesa no celular)
     let destroyed = false;
     let lenis: { destroy: () => void } | null = null;
@@ -73,6 +90,7 @@ export function SiteEffects() {
 
     return () => {
       destroyed = true;
+      document.removeEventListener("pointermove", onMove);
       io.disconnect();
       mo.disconnect();
       lenis?.destroy();

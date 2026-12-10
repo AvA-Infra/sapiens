@@ -14,7 +14,7 @@ import { lessonVideo, moduleProgress, useStudent } from "./useStudent";
 
 /** Material de exemplo: gera um arquivo de texto com o resumo da aula (o protótipo não tem PDFs reais). */
 function download(name: string, lessonTitle: string, summary: string) {
-  const text = `SAPIENS · ${name}\nAula: ${lessonTitle}\n\n${summary}\n\n(Material de exemplo do protótipo. Na versão final, aqui vai o PDF da aula.)\n`;
+  const text = `${name}\nAula: ${lessonTitle}\n\n${summary}\n\n(Material de exemplo do protótipo. Na versão final, aqui vai o PDF da aula.)\n`;
   const url = URL.createObjectURL(new Blob([text], { type: "text/plain;charset=utf-8" }));
   const a = document.createElement("a");
   a.href = url;
@@ -30,7 +30,7 @@ function DoneButton({ done, onToggle }: { done: boolean; onToggle: () => void })
       onClick={onToggle}
       aria-pressed={done}
       className={cn(
-        "btn-press inline-flex min-h-12 items-center gap-3 rounded-full border px-5 font-semibold transition-colors",
+        "btn inline-flex h-12 items-center gap-3 rounded-[14px] border px-5 font-semibold transition-colors",
         done ? "border-course bg-course text-on-course" : "border-line-strong text-ink hover:border-course",
       )}
     >
@@ -65,7 +65,7 @@ export function LessonView({ id }: { id: string }) {
     return (
       <div className="mx-auto max-w-xl px-4 py-24 text-center sm:px-8">
         <Lock className="mx-auto size-10 text-course" aria-hidden />
-        <h1 className="mt-5 font-display text-3xl font-bold text-ink">Esta aula não faz parte do seu curso.</h1>
+        <h1 className="mt-5 font-display text-3xl font-bold text-ink">Esta aula não faz parte do seu curso</h1>
         <p className="mt-3 text-ink-soft">
           {found ? `Ela é do curso de ${found.course.name}.` : "O link pode estar errado ou a aula mudou de lugar."} As suas aulas estão no catálogo.
         </p>

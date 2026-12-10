@@ -19,7 +19,7 @@ export function useHour(): number | null {
 
 export function greeting(hour: number | null) {
   if (hour === null) return "Olá";
-  if (hour < 5) return "Boa madrugada";
+  if (hour < 5) return "Boa noite";
   if (hour < 12) return "Bom dia";
   if (hour < 18) return "Boa tarde";
   return "Boa noite";
@@ -108,7 +108,7 @@ export function LessonCard({ lesson, done, className, emphasis }: { lesson: Flat
           aria-hidden
           className={cn("absolute inset-0 size-full object-cover transition-opacity duration-500", hover ? "opacity-100" : "opacity-0")}
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-transparent" />
         <span className="absolute bottom-3 left-3 rounded-full bg-black/60 px-2.5 py-1 text-xs font-semibold text-white backdrop-blur">
           {lesson.minutes} min
         </span>

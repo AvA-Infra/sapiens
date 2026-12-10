@@ -30,4 +30,4 @@ Os temas de Humanas se cruzam. Industrialização, urbanização e movimentos so
 
 A linha do tempo funciona quando mostra relações: setas de causa, cores por tema. Uma por grande período é suficiente: Colônia, Império, República, e o século 20 no mundo.
 
-No curso de Humanas do SAPIENS, cada aula de História termina com questões que trazem fonte, e o material inclui linhas do tempo prontas para revisar.
+No curso de Humanas, cada aula de História termina com questões que trazem fonte, e o material inclui linhas do tempo prontas para revisar.

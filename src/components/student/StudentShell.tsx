@@ -8,6 +8,7 @@ import { Logo } from "@/components/brand/Logo";
 import { cn } from "@/lib/cn";
 import { firstName } from "@/lib/demo/store";
 import { chooseCourse } from "@/lib/school/choice";
+import { courseLabel } from "@/config/courses";
 import { signOutDemo } from "@/lib/school/store";
 import { useStudent } from "./useStudent";
 
@@ -82,7 +83,7 @@ export function StudentShell({ children }: { children: ReactNode }) {
             <p className="flex items-center gap-2 text-xs font-semibold text-course">
               <span aria-hidden className="size-2 rounded-full bg-course" /> Matrícula ativa
             </p>
-            <p className="mt-1 font-display text-lg font-bold text-ink">{course.name}</p>
+            <p className="mt-1 font-display text-lg font-bold text-ink">{courseLabel(course)}</p>
           </div>
         )}
         <nav aria-label="Área do aluno" className="mt-6 flex-1 px-3">
@@ -123,7 +124,7 @@ export function StudentShell({ children }: { children: ReactNode }) {
         <Link href="/aluno" aria-label="Painel do aluno">
           <Logo tag={course ? course.name : "Área do aluno"} />
         </Link>
-        <button type="button" onClick={exit} className="inline-flex min-h-11 items-center gap-2 rounded-full px-3 text-sm font-semibold text-ink-soft hover:text-ink">
+        <button type="button" onClick={exit} className="btn inline-flex h-10 items-center gap-2 rounded-[12px] px-3 text-sm font-semibold text-ink-soft hover:text-ink">
           <LogOut className="size-4" aria-hidden /> Sair
         </button>
       </header>

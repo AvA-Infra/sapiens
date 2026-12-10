@@ -4,6 +4,7 @@ import { InstagramIcon } from "@/components/brand/InstagramIcon";
 import { Logo } from "@/components/brand/Logo";
 import { CookiePreferencesButton } from "@/components/layout/CookieBanner";
 import { Button } from "@/components/ui/Button";
+import { ThemeToggle } from "@/components/theme/ThemeToggle";
 import { footerNav } from "@/config/nav";
 import { mapsLink, site, whatsappLink } from "@/config/site";
 
@@ -20,9 +21,9 @@ export function Footer() {
         <div className="col-span-2 lg:col-span-1">
           <Logo size="md" />
           <p className="mt-6 max-w-xs text-ink-soft">
-            Cursos preparatórios em Biomédicas, Exatas e Humanas, com videoaulas e exercícios corrigidos na hora. Desde Campos dos Goytacazes para o Brasil.
+            Curso preparatório de Biomédicas, com videoaulas e exercícios corrigidos na hora. Desde Campos dos Goytacazes para o Brasil.
           </p>
-          <p className="mt-5 inline-flex items-center gap-2 rounded-full border border-line px-3 py-1.5 text-sm text-ink">
+          <p className="mt-5 inline-flex items-center gap-2 rounded-[12px] glass px-3 py-1.5 text-sm text-ink">
             <Star className="size-4 fill-current text-highlight" aria-hidden />
             Nota {rating} no Google
           </p>
@@ -59,7 +60,7 @@ export function Footer() {
                 <MessageCircle className="mt-1 size-4 shrink-0 text-highlight" aria-hidden />
                 <span>
                   <span className="block text-sm text-on-deep-soft">WhatsApp</span>
-                  <span className="font-mono text-[0.95rem] text-ink">{contact.phoneDisplay}</span>
+                  <span className="text-[0.95rem] tabular-nums text-ink">{contact.phoneDisplay}</span>
                 </span>
               </a>
             </li>
@@ -68,7 +69,7 @@ export function Footer() {
                 <Phone className="mt-1 size-4 shrink-0 text-highlight" aria-hidden />
                 <span>
                   <span className="block text-sm text-on-deep-soft">Telefone</span>
-                  <span className="font-mono text-[0.95rem] text-ink">{contact.phoneDisplay}</span>
+                  <span className="text-[0.95rem] tabular-nums text-ink">{contact.phoneDisplay}</span>
                 </span>
               </a>
             </li>
@@ -115,6 +116,8 @@ export function Footer() {
             </Link>
             <CookiePreferencesButton className={small} />
           </p>
+          {/* Tema claro/escuro: no desktop também fica no menu do topo. */}
+          <ThemeToggle withLabel className="mt-3 w-full sm:mt-0 sm:w-auto" />
         </div>
       </div>
     </footer>

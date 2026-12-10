@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { courses } from "@/config/courses";
+import { courseLabel, courses } from "@/config/courses";
 import { chooseCourse } from "@/lib/school/choice";
 import { openCurtain } from "./RouteCurtain";
 
@@ -34,7 +34,7 @@ const easeIO = (t: number) => {
   return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
 };
 const hexToRgb = (h: string) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16)) as [number, number, number];
-const BASE: [number, number, number] = [214, 250, 244];
+const BASE: [number, number, number] = [226, 234, 250];
 
 /** Onde fica cada núcleo: em linha no desktop, em coluna no celular. */
 function layout(w: number, h: number, n: number) {
@@ -107,7 +107,8 @@ export function Intro({ onDone }: { onDone: () => void }) {
     const lite = document.documentElement.classList.contains("lite");
     const dpr = Math.min(window.devicePixelRatio || 1, small || lite ? 1.5 : 2);
     const N = courses.length;
-    const colors = courses.map((c) => hexToRgb(c.color));
+    // Sobre o fundo azul-marinho, as cores dos cursos entram clareadas para os pontos aparecerem.
+    const colors = courses.map((c) => hexToRgb(c.color).map((v) => Math.round(v + (255 - v) * 0.45)) as [number, number, number]);
     let w = 0;
     let h = 0;
     let nodes = layout(1, 1, N);
@@ -344,7 +345,7 @@ export function Intro({ onDone }: { onDone: () => void }) {
       aria-label="SAPIENS: escolha o seu curso"
       ref={rootRef}
       tabIndex={-1}
-      className="intro-root outline-none fixed inset-0 z-[90] overflow-hidden bg-[#061317] transition-opacity duration-500"
+      className="intro-root outline-none fixed inset-0 z-[90] overflow-hidden bg-[#061528] transition-opacity duration-500"
       style={{ opacity: leaving ? 0 : 1 }}
     >
       <canvas ref={canvasRef} aria-hidden className="absolute inset-0" />
@@ -352,14 +353,14 @@ export function Intro({ onDone }: { onDone: () => void }) {
         ref={wordRef}
         aria-hidden
         className="pointer-events-none absolute inset-x-0 text-center font-display font-bold leading-none tracking-[-0.01em] text-white opacity-0"
-        style={{ textShadow: "0 0 40px rgba(79,216,196,0.55)" }}
+       
       >
         SAPIENS
       </p>
 
       {/* Barra de progresso fina */}
       <div aria-hidden className="absolute inset-x-0 top-0 h-[3px] bg-white/5">
-        <div ref={barRef} className="h-full origin-left scale-x-0 bg-[#4fd8c4]" />
+        <div ref={barRef} className="h-full origin-left scale-x-0 bg-[#7ea6ff]" />
       </div>
 
       <p
@@ -378,15 +379,16 @@ export function Intro({ onDone }: { onDone: () => void }) {
           type="button"
           onClick={() => pick(i)}
           tabIndex={ready ? 0 : -1}
-          aria-label={`${c.name}: ${c.promise}`}
+          aria-label={`${courseLabel(c)}${c.brandPending ? " (nome a definir)" : ""}: ${c.promise}`}
           className="group absolute left-0 top-0 rounded-full outline-offset-8 transition-[opacity] duration-500 focus-visible:outline-2 focus-visible:outline-white"
           style={{ opacity: ready ? 1 : 0, pointerEvents: ready ? "auto" : "none" }}
         >
           <span
             className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 whitespace-nowrap font-display text-[clamp(1.4rem,2.6vw,2.4rem)] font-bold text-white transition-transform duration-300 group-hover:scale-105"
-            style={{ textShadow: `0 0 28px ${c.color}` }}
           >
+            {c.brandPending ? null : <span className="mb-1 block text-center font-sans text-xs font-bold tracking-[0.04em] text-white/70">{c.brand}</span>}
             {c.name}
+            {c.brandPending ? <span className="mt-1 block text-center font-sans text-xs font-semibold text-white/60">nome a definir</span> : null}
           </span>
           <span
             className="absolute left-1/2 top-[calc(100%+0.75rem)] w-[min(16rem,80vw)] -translate-x-1/2 text-center text-sm leading-snug text-white/70 max-[719px]:hidden"
@@ -399,7 +401,7 @@ export function Intro({ onDone }: { onDone: () => void }) {
       <button
         type="button"
         onClick={skip}
-        className="btn-press absolute bottom-[max(1.5rem,env(safe-area-inset-bottom))] right-4 min-h-12 rounded-full border border-white/20 px-6 text-[0.95rem] font-semibold text-white/85 hover:border-white/60 hover:text-white sm:right-8"
+        className="btn glass absolute bottom-[max(1.5rem,env(safe-area-inset-bottom))] right-4 h-12 rounded-[14px] !bg-white/10 px-6 text-[0.95rem] font-semibold text-white/85 hover:border-white/60 hover:text-white sm:right-8"
       >
         Pular
       </button>

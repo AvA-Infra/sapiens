@@ -1,6 +1,6 @@
 # SAPIENS
 
-Portal de cursos preparatórios do SAPIENS (Campos dos Goytacazes - RJ), com venda de videoaulas em duas partes:
+Portal do SAPIENS, curso preparatório de Biomédicas (Campos dos Goytacazes - RJ), e dos cursos de Exatas e Humanas (nomes a definir), com venda de videoaulas em duas partes:
 
 1. **Site público** (sem login): entrada animada (célula que se divide em um núcleo por curso), páginas `/biomedicas`, `/exatas` e `/humanas` (aulas grátis, matérias, professores, aprovados, planos, FAQ), comparação de valores na home, Aprovados e Blog com filtro por curso, e a matrícula em `/matricula` (curso e plano → conta → Pix ou cartão → confirmação).
 2. **Área do aluno** (`/aluno`, só com matrícula ativa): painel com "continuar de onde parei", catálogo matéria > módulo > aula, página da aula com player, materiais e exercícios corrigidos na hora, progresso e perfil com histórico de pagamentos.
