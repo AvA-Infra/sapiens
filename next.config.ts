@@ -65,10 +65,9 @@ const nextConfig: NextConfig = {
     return [
       { source: "/aprovados", destination: "/quem-cursa-aprova", permanent: true },
       { source: "/calculadora", destination: "/calculadora-pism", permanent: true },
-      // Site antigo (cursos, planos, checkout): tudo virou o preparatório PISM.
+      // Site antigo (cursos, planos, checkout): tudo virou o preparatório PISM. /matricula agora é a matrícula do PISM.
       { source: "/cursos/:path*", destination: "/#turmas", permanent: false },
       { source: "/planos", destination: "/#turmas", permanent: false },
-      { source: "/matricula", destination: "/#turmas", permanent: false },
       { source: "/checkout/:path*", destination: "/#turmas", permanent: false },
       { source: "/cadastrar", destination: "/ativar", permanent: false },
       { source: "/biomedicas", destination: "/", permanent: false },

@@ -87,12 +87,49 @@ export const isPlaceholder = (s: string) => s.includes("[PREENCHER");
    A data da próxima prova e as notas máximas da calculadora ficam no painel do admin (Configurações).
 ============================================================================================= */
 
-export type PismModule = { n: 1 | 2 | 3; name: string; year: string; weight: number; text: string };
+/** `color`: cor do módulo no design (a mesma de [data-module] no globals.css), usada na abertura animada. */
+export type PismModule = { n: 1 | 2 | 3; name: string; year: string; weight: number; text: string; color: string };
 
 export const pismModules: PismModule[] = [
-  { n: 1, name: "Módulo I", year: "1º ano do ensino médio", weight: 2, text: "A primeira prova já entra na sua pontuação final. Começar bem aqui alivia os próximos anos." },
-  { n: 2, name: "Módulo II", year: "2º ano do ensino médio", weight: 3, text: "O peso aumenta. É o ano de consolidar a base e corrigir o que ficou para trás no Módulo I." },
-  { n: 3, name: "Módulo III", year: "3º ano do ensino médio", weight: 5, text: "O maior peso da conta. A reta final decide a vaga, por isso chegar com folga faz diferença." },
+  { n: 1, name: "Módulo I", year: "1º ano do ensino médio", weight: 2, text: "A primeira prova já entra na sua pontuação final. Começar bem aqui alivia os próximos anos.", color: "#0b7563" },
+  { n: 2, name: "Módulo II", year: "2º ano do ensino médio", weight: 3, text: "O peso aumenta. É o ano de consolidar a base e corrigir o que ficou para trás no Módulo I.", color: "#1f4fbf" },
+  { n: 3, name: "Módulo III", year: "3º ano do ensino médio", weight: 5, text: "O maior peso da conta. A reta final decide a vaga, por isso chegar com folga faz diferença.", color: "#b0412b" },
+];
+
+/**
+ * Página de cada módulo (/modulo/1, /2, /3), no layout da página de curso do design original.
+ * Só textos que já valem para o site (pesos, turma, plataforma); detalhes do edital ficam no guia do PISM.
+ */
+export type PismModulePage = {
+  n: 1 | 2 | 3;
+  title: string;
+  lead: string;
+  photo: { src: string; alt: string };
+  second: { src: string; alt: string };
+};
+
+export const pismModulePages: PismModulePage[] = [
+  {
+    n: 1,
+    title: "Comece o PISM com pontos na mão",
+    lead: "O Módulo I é a primeira das três provas e já entra na sua pontuação final. A turma PISM I monta a base do 1º ano e treina você no formato da prova desde cedo.",
+    photo: { src: "/fotos/livros.jpg", alt: "Livros enfileirados em pé, vistos pela borda das páginas" },
+    second: { src: "/fotos/compasso.jpg", alt: "Mãos traçam circunferências com um compasso em um caderno" },
+  },
+  {
+    n: 2,
+    title: "O ano de consolidar a base",
+    lead: "No Módulo II o peso sobe para 3. A turma PISM II cobre o conteúdo do 2º ano e revisa o que pesou no Módulo I, com um plano de estudos semanal.",
+    photo: { src: "/fotos/quadro-matematica.jpg", alt: "Quadro-negro cheio de fórmulas e figuras de matemática escritas a giz" },
+    second: { src: "/fotos/quadro-formulas.jpg", alt: "Mão escreve fórmulas de limite a giz em um quadro-negro" },
+  },
+  {
+    n: 3,
+    title: "A reta final que decide a vaga",
+    lead: "O Módulo III tem peso 5, o maior da conta. A turma PISM III junta o conteúdo do 3º ano, simulados com correção de discursivas e aulas ao vivo de revisão.",
+    photo: { src: "/fotos/redacao.jpg", alt: "Mão segura uma caneta vermelha e escreve num caderno quadriculado" },
+    second: { src: "/fotos/estudo-noite.jpg", alt: "Estudante à noite, sob a luz de um abajur, fazendo anotações ao lado do notebook" },
+  },
 ];
 
 export const pismGuide = {

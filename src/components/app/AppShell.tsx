@@ -94,18 +94,19 @@ function SideNav({ groups, onNavigate }: { groups: NavGroup[]; onNavigate?: () =
                     onClick={onNavigate}
                     aria-current={on ? "page" : undefined}
                     className={cn(
-                      "flex min-h-11 items-center gap-3 rounded-xl px-3 font-semibold transition-colors",
-                      on ? "bg-navy-900 text-paper dark:bg-primary" : "text-ink hover:bg-tint hover:text-navy-900",
+                      "relative flex min-h-11 items-center gap-3 rounded-xl px-4 font-semibold transition-colors",
+                      on ? "bg-surface-2 text-ink" : "text-ink-soft hover:bg-surface hover:text-ink",
                     )}
                   >
-                    <Icon className="size-5 shrink-0" aria-hidden />
+                    {on ? <span aria-hidden className="absolute inset-y-2.5 left-0 w-1 rounded-full bg-primary" /> : null}
+                    <Icon className={cn("size-5 shrink-0", on && "text-primary")} aria-hidden />
                     <span className="min-w-0 flex-1 truncate">{it.label}</span>
                     {it.live ? (
                       <span className="rounded-[6px] bg-red-600 px-1.5 py-0.5 text-[0.65rem] font-bold uppercase tracking-wide text-white">
                         ao vivo
                       </span>
                     ) : null}
-                    <Badge n={it.badge} on={on} />
+                    <Badge n={it.badge} />
                   </Link>
                 </li>
               );
@@ -120,12 +121,12 @@ function SideNav({ groups, onNavigate }: { groups: NavGroup[]; onNavigate?: () =
 function SideFooter({ onNavigate }: { onNavigate?: () => void }) {
   return (
     <div className="space-y-1 border-t border-line p-3">
-      <Link href="/" onClick={onNavigate} className="flex min-h-11 items-center gap-3 rounded-xl px-3 font-semibold text-ink hover:bg-tint">
+      <Link href="/" onClick={onNavigate} className="flex min-h-12 items-center gap-3 rounded-xl px-4 text-sm font-semibold text-ink-soft hover:bg-surface hover:text-ink">
         <Globe className="size-5 shrink-0" aria-hidden /> Voltar ao site
       </Link>
       <div className="flex items-center gap-2">
         <form action={signOut} className="flex-1">
-          <button type="submit" className="flex min-h-11 w-full items-center gap-3 rounded-xl px-3 font-semibold text-ink hover:bg-tint">
+          <button type="submit" className="flex min-h-12 w-full items-center gap-3 rounded-xl px-4 text-sm font-semibold text-ink-soft hover:bg-surface hover:text-ink">
             <LogOut className="size-5 shrink-0" aria-hidden /> Sair
           </button>
         </form>
@@ -180,7 +181,12 @@ export function AppShell({
   const pathname = usePathname();
   const active = useActive();
 
-  useEffect(() => setOpen(false), [pathname]);
+  // Trocou de página: fecha a gaveta. Ajuste durante a renderização (padrão do React), sem efeito em cascata.
+  const [navPath, setNavPath] = useState(pathname);
+  if (navPath !== pathname) {
+    setNavPath(pathname);
+    setOpen(false);
+  }
   useEffect(() => {
     if (!open) return;
     closeRef.current?.focus();
@@ -193,10 +199,17 @@ export function AppShell({
     };
   }, [open]);
 
-  const who = (
-    <div className="mx-4 mb-4 rounded-2xl bg-soft px-4 py-3">
-      <p className="truncate font-semibold text-navy-900">{user.nome}</p>
-      <p className="text-sm text-ink-soft">{user.papel}</p>
+  // Cartão de quem está logado (o cartão "Matrícula ativa" do design original).
+  const area = bottom?.length ? "Área do aluno" : "Painel da equipe";
+  const who = (bell: boolean) => (
+    <div className="mx-4 mb-5 flex items-center gap-2 rounded-2xl border border-line p-4">
+      <div className="min-w-0 flex-1">
+        <p className="flex items-center gap-2 text-xs font-semibold text-brand">
+          <span aria-hidden className="size-2 rounded-full bg-primary" /> {user.papel}
+        </p>
+        <p className="mt-1 truncate font-display text-lg font-bold text-ink">{user.nome}</p>
+      </div>
+      {bell ? <Bellink href={notificationsHref} unread={unread} /> : null}
     </div>
   );
 
@@ -207,22 +220,21 @@ export function AppShell({
       </a>
 
       {/* Desktop: barra lateral */}
-      <aside className="fixed inset-y-0 left-0 z-40 hidden w-72 flex-col border-r border-line bg-surface lg:flex">
-        <div className="flex items-center justify-between px-5 pb-4 pt-5">
+      <aside className="fixed inset-y-0 left-0 z-40 hidden w-72 flex-col border-r border-line bg-soft/80 backdrop-blur-xl lg:flex">
+        <div className="flex items-center justify-between px-5 pb-5 pt-6">
           <Link href={groups[0]?.items[0]?.href ?? "/"} aria-label="Início da plataforma">
-            <Logo size="sm" />
+            <Logo size="sm" tag={area} />
           </Link>
-          <Bellink href={notificationsHref} unread={unread} />
         </div>
-        {who}
+        {who(true)}
         <SideNav groups={groups} />
         <SideFooter />
       </aside>
 
       {/* Celular: barra no topo */}
-      <header className="sticky top-0 z-40 flex h-16 items-center justify-between border-b border-line bg-surface/90 px-3 backdrop-blur lg:hidden">
+      <header className="sticky top-0 z-40 flex h-14 items-center justify-between border-b border-line bg-paper/85 px-3 backdrop-blur-xl lg:hidden">
         <Link href={groups[0]?.items[0]?.href ?? "/"} aria-label="Início da plataforma" className="px-1">
-          <Logo size="sm" />
+          <Logo size="sm" tag={area} />
         </Link>
         <div className="flex items-center">
           <Bellink href={notificationsHref} unread={unread} />
@@ -250,7 +262,7 @@ export function AppShell({
                 <X className="size-6" aria-hidden />
               </button>
             </div>
-            {who}
+            {who(false)}
             <SideNav groups={groups} onNavigate={() => setOpen(false)} />
             <SideFooter onNavigate={() => setOpen(false)} />
           </div>
@@ -267,7 +279,7 @@ export function AppShell({
       {bottom?.length ? (
         <nav
           aria-label="Atalhos"
-          className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-surface/95 pb-[env(safe-area-inset-bottom)] backdrop-blur lg:hidden"
+          className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-paper/90 pb-[env(safe-area-inset-bottom)] backdrop-blur-xl lg:hidden"
         >
           <ul className="grid grid-cols-5">
             {bottom.map((it) => {
@@ -278,9 +290,9 @@ export function AppShell({
                   <Link
                     href={it.href}
                     aria-current={on ? "page" : undefined}
-                    className={cn("relative flex min-h-16 flex-col items-center justify-center gap-1 text-[0.7rem] font-semibold", on ? "text-primary" : "text-ink-soft")}
+                    className={cn("btn-press relative flex min-h-16 flex-col items-center justify-center gap-1 text-xs font-semibold", on ? "text-primary" : "text-ink-soft")}
                   >
-                    <Icon className="size-6" aria-hidden />
+                    <Icon className="size-5" aria-hidden />
                     {it.label}
                     {it.live ? <span className="absolute right-[28%] top-2.5 size-2.5 rounded-full bg-red-600 ring-2 ring-surface" aria-label="ao vivo agora" /> : null}
                   </Link>
@@ -291,10 +303,10 @@ export function AppShell({
               <button
                 type="button"
                 onClick={() => setOpen(true)}
-                className="flex min-h-16 w-full flex-col items-center justify-center gap-1 text-[0.7rem] font-semibold text-ink-soft"
+                className="btn-press flex min-h-16 w-full flex-col items-center justify-center gap-1 text-xs font-semibold text-ink-soft"
                 aria-label="Mais opções"
               >
-                <Menu className="size-6" aria-hidden />
+                <Menu className="size-5" aria-hidden />
                 Mais
               </button>
             </li>

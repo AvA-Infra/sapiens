@@ -115,21 +115,25 @@
    SAPIENS (Biomédicas) usa o azul da marca. Os outros cursos (nomes a definir) ganham um tom próprio,
    discreto, só para diferenciar: botões, marcadores e detalhes. Tudo dentro de [data-course] herda.
    Texto branco sobre cada cor passa no contraste AA. */
-[data-course="biomedicas"] {
+/* No Aprovação PISM, os três módulos usam as mesmas três cores: I verde, II azul, III terracota (data-module). */
+[data-course="biomedicas"],
+[data-module="2"] {
   --course: #1f4fbf;
   --course-hover: #183e99;
   --course-text: #1f4fbf;
   --on-course: #ffffff;
   --course-deep: #eaf0fb;
 }
-[data-course="exatas"] {
+[data-course="exatas"],
+[data-module="1"] {
   --course: #0b7563;
   --course-hover: #085c4e;
   --course-text: #0b7563;
   --on-course: #ffffff;
   --course-deep: #e4f3ef;
 }
-[data-course="humanas"] {
+[data-course="humanas"],
+[data-module="3"] {
   --course: #b0412b;
   --course-hover: #8e3321;
   --course-text: #b0412b;
@@ -137,28 +141,32 @@
   --course-deep: #fbeae5;
 }
 .dark [data-course="biomedicas"],
-.dark[data-course="biomedicas"] {
+.dark[data-course="biomedicas"],
+.dark [data-module="2"] {
   --course: #2f62d6;
   --course-hover: #3a6ee0;
   --course-text: #8db2f5;
   --course-deep: #132845;
 }
 .dark [data-course="exatas"],
-.dark[data-course="exatas"] {
+.dark[data-course="exatas"],
+.dark [data-module="1"] {
   --course: #0f7f6c;
   --course-hover: #13917c;
   --course-text: #6fd3bf;
   --course-deep: #0f2a2b;
 }
 .dark [data-course="humanas"],
-.dark[data-course="humanas"] {
+.dark[data-course="humanas"],
+.dark [data-module="3"] {
   --course: #b84a33;
   --course-hover: #c9573e;
   --course-text: #f2a08a;
   --course-deep: #2e1813;
 }
 /* Variáveis que dependem de --course precisam ser declaradas de novo aqui: o var() é resolvido onde é declarado. */
-[data-course] {
+[data-course],
+[data-module] {
   --primary: var(--course);
   --primary-hover: var(--course-hover);
   --on-primary: var(--on-course);

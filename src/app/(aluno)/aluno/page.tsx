@@ -81,13 +81,15 @@ export default async function AlunoHome() {
   return (
     <div className="space-y-10">
       {/* Cabeçalho: cumprimento, turma e contagem para a prova */}
-      <section className="grid gap-6 rounded-3xl bg-deep p-6 text-on-deep sm:p-8 lg:grid-cols-[1.3fr_1fr] lg:items-center">
+      <section className="grid gap-6 lg:grid-cols-[1.3fr_1fr] lg:items-end">
         <div>
-          <p className="text-sm font-semibold text-on-deep-soft">{turma?.nome ?? "Aprovação PISM"}</p>
-          <h1 className="mt-1 font-display text-3xl font-bold leading-tight sm:text-4xl">
+          <p className="flex items-center gap-2 text-sm font-semibold text-brand">
+            <span aria-hidden className="size-2 rounded-full bg-primary" /> {turma?.nome ?? "Aprovação PISM"}
+          </p>
+          <h1 className="mt-2 font-display text-4xl font-bold text-ink sm:text-5xl">
             {greeting()}, {firstName(user.apelido || user.nome)}.
           </h1>
-          <p className="mt-2 text-on-deep-soft">
+          <p className="mt-2 text-lg text-ink-soft">
             {tasks.length
               ? feitas === tasks.length
                 ? "Tudo feito por hoje. Mandou bem."
@@ -95,7 +97,11 @@ export default async function AlunoHome() {
               : "Bora estudar um pouco hoje?"}
           </p>
         </div>
-        <Countdown target={config.provaData} label={`Faltam para o ${config.provaRotulo}`} compact tone="deep" className="lg:justify-self-end" />
+        {config.provaData && new Date(config.provaData).getTime() > Date.now() ? (
+          <div className="rounded-3xl border border-line bg-surface/60 p-5 lg:justify-self-end">
+            <Countdown target={config.provaData} label={`Faltam para o ${config.provaRotulo}`} compact />
+          </div>
+        ) : null}
       </section>
 
       {/* Números rápidos */}
