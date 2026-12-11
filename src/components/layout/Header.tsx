@@ -3,14 +3,13 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useId, useRef, useState, type CSSProperties } from "react";
-import { ArrowUpRight, ChevronDown, KeyRound, LogIn, Menu, MessageCircle, X } from "lucide-react";
+import { ArrowRight, ArrowUpRight, ChevronDown, KeyRound, LogIn, Menu, X } from "lucide-react";
 import { Logo } from "@/components/brand/Logo";
 import { ThemeToggle } from "@/components/theme/ThemeToggle";
 import { Button } from "@/components/ui/Button";
 import { brand } from "@/config/brand";
 import { pismModules } from "@/config/content";
 import { nav } from "@/config/nav";
-import { whatsappLink } from "@/config/site";
 import { cn } from "@/lib/cn";
 
 const isActive = (pathname: string, href: string) =>
@@ -59,7 +58,7 @@ function ModuleSelect() {
         <ul>
           {pismModules.map((m) => (
             <li key={m.n} data-module={m.n}>
-              <Link href={`/#turma-${m.n}`} onClick={() => setOpen(false)} className="group flex items-start gap-3 rounded-xl px-3 py-3 hover:bg-tint">
+              <Link href={`/modulo/${m.n}`} onClick={() => setOpen(false)} className="group flex items-start gap-3 rounded-xl px-3 py-3 hover:bg-tint">
                 <Dot n={m.n} className="mt-2" />
                 <span className="min-w-0 flex-1">
                   <span className="flex items-center justify-between font-display text-lg font-bold text-navy-900 group-hover:text-primary">
@@ -166,7 +165,7 @@ export function Header() {
             <Button href="/ativar" variant="secondary" size="sm" className="whitespace-nowrap px-3">
               <KeyRound className="size-4" aria-hidden /> <span className="max-2xl:sr-only">Ativar acesso</span>
             </Button>
-            <Button href={whatsappLink()} size="sm" className="whitespace-nowrap">
+            <Button href="/matricula" size="sm" className="whitespace-nowrap">
               Quero me matricular
             </Button>
           </div>
@@ -202,7 +201,7 @@ export function Header() {
         <ul className="mt-3 grid gap-2">
           {pismModules.map((m, i) => (
             <li key={m.n} data-module={m.n} className="menu-item" style={{ "--i": i + 1 } as CSSProperties}>
-              <Link href={`/#turma-${m.n}`} onClick={() => setOpen(false)} className="flex items-center gap-4 rounded-2xl bg-surface px-4 py-4 text-navy-900">
+              <Link href={`/modulo/${m.n}`} onClick={() => setOpen(false)} className="flex items-center gap-4 rounded-2xl bg-surface px-4 py-4 text-navy-900">
                 <span className="size-3 rounded-full bg-primary" aria-hidden />
                 <span className="flex-1">
                   <span className="block font-display text-2xl font-bold">{m.name}</span>
@@ -235,8 +234,8 @@ export function Header() {
           })}
         </ul>
         <div className="menu-item mt-8 grid gap-3 sm:grid-cols-2" style={{ "--i": 12 } as CSSProperties}>
-          <Button href={whatsappLink()} size="lg">
-            <MessageCircle className="size-5" aria-hidden /> Quero me matricular
+          <Button href="/matricula" size="lg">
+            Quero me matricular <ArrowRight className="nudge size-5" aria-hidden />
           </Button>
           <Button href="/ativar" variant="secondary" size="lg">
             <KeyRound className="size-5" aria-hidden /> Ativar acesso

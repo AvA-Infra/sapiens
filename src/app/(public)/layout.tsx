@@ -3,6 +3,7 @@ import { AssistantWidget } from "@/components/AssistantWidget";
 import { CookieBanner } from "@/components/layout/CookieBanner";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
+import { RouteCurtain } from "@/components/intro/RouteCurtain";
 import { WhatsAppFab } from "@/components/WhatsAppFab";
 
 /**
@@ -27,6 +28,8 @@ export default function PublicLayout({ children }: LayoutProps<"/">) {
         {children}
       </main>
       <Footer />
+      {/* Cortina na cor do módulo: sobrevive à navegação (abertura e núcleos → página do módulo). */}
+      <RouteCurtain />
       <WhatsAppFab />
       {/* Assistente virtual (IA): só existe quando a chave da API está configurada no servidor. */}
       {process.env.ANTHROPIC_API_KEY ? <AssistantWidget /> : null}

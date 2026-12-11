@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { openCurtain } from "@/components/intro/RouteCurtain";
 import { pismModules } from "@/config/content";
 
 /** Os três núcleos da abertura: os módulos do PISM, cada um na sua cor. */
@@ -12,7 +13,7 @@ const courses = pismModules;
  *   0,0s  partículas soltas convergem e formam a palavra PISM (com ligações de molécula) + barra de progresso
  *   1,1s  a palavra se recolhe numa célula luminosa, que pulsa
  *   1,7s  mitose: a célula se divide em um núcleo por módulo (I, II e III), cada um ganha a sua cor e o seu peso
- *   2,6s  pronto: os núcleos flutuam e reagem ao cursor; clicar num deles leva à turma daquele módulo
+ *   2,6s  pronto: os núcleos flutuam e reagem ao cursor; clicar num deles abre a página daquele módulo (cortina)
  *
  * - Canvas 2D (leve, sem biblioteca). No celular, menos partículas e resolução limitada.
  * - "Pular" sempre visível (e Esc). Com "reduzir movimento", mostra os núcleos parados, sem a animação.
@@ -83,12 +84,18 @@ export function Intro({ onDone }: { onDone: () => void }) {
   function pick(i: number) {
     if (chosen.current) return;
     chosen.current = true;
+    const c = courses[i];
+    const box = nodeRefs.current[i]?.getBoundingClientRect();
     finish();
-    setLeaving(true);
-    window.setTimeout(() => {
-      onDone();
-      document.getElementById(`turma-${courses[i].n}`)?.scrollIntoView({ behavior: "smooth", block: "start" });
-    }, 450);
+    // Como no design original: o núcleo escolhido cresce como uma cortina na cor do módulo e abre a página dele.
+    openCurtain({
+      x: box ? box.left + box.width / 2 : window.innerWidth / 2,
+      y: box ? box.top + box.height / 2 : window.innerHeight / 2,
+      r: box ? box.width / 2 : 80,
+      color: c.color,
+      href: `/modulo/${c.n}`,
+    });
+    window.setTimeout(onDone, 700);
   }
 
   useEffect(() => {

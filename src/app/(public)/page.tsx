@@ -14,6 +14,7 @@ import { pismClasses, pismGuide, pismModules, platformFeatures } from "@/config/
 import { faqs } from "@/config/faq";
 import { whatsappLink } from "@/config/site";
 import { ufjfApproved } from "@/lib/approved-stats";
+import { formatDate, getPosts } from "@/lib/blog";
 import { getPismConfig } from "@/lib/pism/config";
 
 /**
@@ -24,6 +25,7 @@ import { getPismConfig } from "@/lib/pism/config";
  */
 export default async function HomePage() {
   const config = await getPismConfig();
+  const posts = getPosts().slice(0, 3);
 
   return (
     <>
@@ -49,7 +51,7 @@ export default async function HomePage() {
                 simulados no formato da prova e um plano de estudos feito para a sua rotina.
               </p>
               <div className="mt-7 flex flex-wrap gap-3">
-                <Button href={whatsappLink()} size="lg">
+                <Button href="/matricula" size="lg">
                   Quero me matricular <ArrowRight className="nudge size-5" aria-hidden />
                 </Button>
                 <Button href="/pism" size="lg" variant="secondary">
@@ -185,7 +187,7 @@ export default async function HomePage() {
                   </th>
                   {pismClasses.map((c, i) => (
                     <td key={c.id} data-module={i + 1} className="!border-t-0">
-                      <Button href={whatsappLink(whatsappMessages.turma(c.name))} size="sm">
+                      <Button href={`/matricula?modulo=${i + 1}`} size="sm">
                         Quero me matricular
                       </Button>
                     </td>
@@ -270,7 +272,7 @@ export default async function HomePage() {
               ))}
             </ol>
             <div className="mt-12 flex flex-wrap gap-3" data-reveal>
-              <Button href={whatsappLink()} size="lg">
+              <Button href="/matricula" size="lg">
                 Quero me matricular <ArrowRight className="nudge size-5" aria-hidden />
               </Button>
               <Button href="/ativar" variant="ghost" size="lg">
@@ -335,6 +337,40 @@ export default async function HomePage() {
           </div>
         </div>
       </section>
+
+      {/* Blog (design original): o artigo mais novo em destaque, os outros ao lado */}
+      {posts.length > 0 && (
+        <section aria-labelledby="blog-titulo" className="py-section">
+          <div className="container-site">
+            <div className="flex flex-wrap items-end justify-between gap-6" data-reveal>
+              <h2 id="blog-titulo" className="text-title text-navy-900">
+                Para estudar sabendo como a prova funciona
+              </h2>
+              <Link href="/blog" className="inline-flex min-h-12 items-center gap-2 font-semibold text-primary">
+                <span className="link-underline">Todos os artigos</span> <ArrowRight className="nudge size-4" aria-hidden />
+              </Link>
+            </div>
+            <ul className="mt-12 grid gap-4 md:grid-cols-[1.4fr_1fr]">
+              {posts.map((p, i) => (
+                <li key={p.slug} className={i === 0 ? "md:row-span-2" : ""} data-reveal style={{ "--i": i } as CSSProperties}>
+                  <Link
+                    href={`/blog/${p.slug}`}
+                    className={`group flex h-full flex-col justify-between rounded-3xl p-6 transition-colors sm:p-8 ${i === 0 ? "bg-primary text-on-primary" : "bg-surface hover:bg-surface-2"}`}
+                  >
+                    <p className={`text-sm ${i === 0 ? "text-on-primary/75" : "text-ink-soft"}`}>
+                      {p.topic} · {formatDate(p.date)} · {p.minutes} min
+                    </p>
+                    <h3 className={`mt-6 font-display font-bold ${i === 0 ? "text-4xl text-on-primary sm:text-5xl" : "text-2xl text-navy-900 group-hover:text-primary"}`}>
+                      {p.title}
+                    </h3>
+                    {i === 0 && <p className="mt-6 max-w-lg text-on-primary/85">{p.description}</p>}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      )}
 
       {/* 7. Dúvidas */}
       <section aria-labelledby="faq-titulo" className="py-section">

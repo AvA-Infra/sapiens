@@ -181,7 +181,12 @@ export function AppShell({
   const pathname = usePathname();
   const active = useActive();
 
-  useEffect(() => setOpen(false), [pathname]);
+  // Trocou de página: fecha a gaveta. Ajuste durante a renderização (padrão do React), sem efeito em cascata.
+  const [navPath, setNavPath] = useState(pathname);
+  if (navPath !== pathname) {
+    setNavPath(pathname);
+    setOpen(false);
+  }
   useEffect(() => {
     if (!open) return;
     closeRef.current?.focus();
