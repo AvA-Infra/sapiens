@@ -18,11 +18,13 @@ export function Countdown({
   label,
   className,
   compact = false,
+  tone = "light",
 }: {
   target: string | null;
   label?: string;
   className?: string;
   compact?: boolean;
+  tone?: "light" | "deep";
 }) {
   const [now, setNow] = useState<number | null>(null);
   useEffect(() => {
@@ -42,7 +44,7 @@ export function Countdown({
   ];
   return (
     <div className={cn("inline-flex flex-col gap-2", className)} aria-live="off">
-      {label ? <p className="text-sm font-semibold text-ink-soft">{label}</p> : null}
+      {label ? <p className={cn("text-sm font-semibold", tone === "deep" ? "text-on-deep-soft" : "text-ink-soft")}>{label}</p> : null}
       <dl className="flex gap-2" aria-label={now === null ? undefined : `Faltam ${p.dias} dias, ${p.horas} horas e ${p.min} minutos`}>
         {items.map((i) => (
           <div key={i.l} className={cn("flex min-w-[3.75rem] flex-col items-center rounded-[14px] bg-surface px-2 py-2 shadow-card", compact && "min-w-12 py-1.5")}>

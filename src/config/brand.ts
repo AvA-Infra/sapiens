@@ -37,6 +37,7 @@ export const whatsappMessages = {
   calculadora: (total: string) =>
     `Olá! Usei a Calculadora PISM no site do ${brand.name} e minha estimativa deu ${total} pontos. Quero saber como a preparação pode me ajudar.`,
   renovar: (nome: string) => `Olá! Sou ${nome}, aluno(a) do ${brand.name}. Meu acesso venceu e quero renovar.`,
+  vencendo: (nome: string) => `Olá! Sou ${nome}, aluno(a) do ${brand.name}. Meu acesso está para vencer e quero renovar.`,
   tokenInvalido: `Olá! Estou tentando ativar meu acesso ao ${brand.name}, mas o código não funcionou. Pode me ajudar?`,
   dispositivos: (nome: string) =>
     `Olá! Sou ${nome}, aluno(a) do ${brand.name}. Minha conta foi bloqueada por troca de aparelho. Pode liberar?`,
