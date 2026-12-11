@@ -4,6 +4,7 @@ import { Analytics } from "@vercel/analytics/next";
 import { JsonLd } from "@/components/JsonLd";
 import { SiteEffects } from "@/components/motion/SiteEffects";
 import { themeScript } from "@/components/theme/theme";
+import { brand } from "@/config/brand";
 import { site } from "@/config/site";
 import "./globals.css";
 
@@ -26,18 +27,12 @@ const body = Hanken_Grotesk({
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: `${site.name} | Preparatório em Campos dos Goytacazes`,
+    default: `${site.name} | Preparatório para o PISM da UFJF`,
     template: `%s | ${site.name}`,
   },
   description: site.description,
   applicationName: site.name,
-  keywords: [
-    "pré-vestibular Campos dos Goytacazes",
-    "curso preparatório Medicina Campos",
-    "cursinho ENEM Campos dos Goytacazes",
-    "Sapiens Biomédicas",
-    "curso de Biomédicas",
-  ],
+  keywords: [...brand.keywords, `preparatório PISM ${site.address.city}`],
   alternates: { canonical: "/" },
   formatDetection: { telephone: false },
   openGraph: {
@@ -54,7 +49,10 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#ffffff",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
+    { media: "(prefers-color-scheme: dark)", color: "#0b2545" },
+  ],
   // Sem viewportFit "cover" de propósito: com ele o Safari do iPhone estende a página por trás da própria
   // barra inferior (flutuante nas versões novas do iOS) e o dock de navegação fica embaixo dela, onde o
   // Safari captura os toques. Sem "cover", o Safari mantém a página acima das barras dele. Os paddings com

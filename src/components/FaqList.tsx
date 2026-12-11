@@ -67,7 +67,7 @@ export function FaqList({ items }: { items: Faq[] }) {
                     <>
                       <p>Essa a gente responde na conversa, porque muda de turma para turma.</p>
                       <a
-                        href={whatsappLink(`Olá! Vim pelo site da Sapiens. ${f.question}`)}
+                        href={whatsappLink(`Olá! Vim pelo site do Aprovação PISM. ${f.question}`)}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="mt-3 inline-flex min-h-11 items-center gap-2 font-semibold text-brand hover:text-navy-900"

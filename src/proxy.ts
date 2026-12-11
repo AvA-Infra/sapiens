@@ -1,45 +1,35 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
-import { isDemoMode } from "@/lib/demo/mode";
 import { isSupabaseConfigured, supabaseAnonKey, supabaseUrl } from "@/lib/supabase/env";
 
-/** Áreas que exigem login. O papel (aluno/admin) é checado no servidor, em lib/auth.ts, e pelo RLS. */
-const PROTECTED = ["/aluno", "/admin"];
-
-/** Cookie gravado pela demonstração (src/lib/school/store.ts): "ativa:<curso>" ou "pendente:<curso>". */
-const ACCESS_COOKIE = "sapiens-acesso";
-
-const isStudentArea = (p: string) => p === "/aluno" || (p.startsWith("/aluno/") && !p.startsWith("/aluno/curso/"));
-
 /**
- * Área do aluno na DEMONSTRAÇÃO: sem login vai para /entrar; matrícula não paga volta para os planos
- * do curso; só "ativa" entra. A sessão mora no navegador, então isto é uma porta da frente, não um cofre:
- * no modo real quem decide é o Supabase (logo abaixo) e o RLS do banco.
+ * Porta da frente da plataforma. Em cada navegação da área logada confere, no banco (pism_estado_sessao):
+ *  - login válido (JWT) — sem login, vai para /entrar;
+ *  - conta bloqueada — sai e avisa;
+ *  - sessão única do aluno — se a conta foi aberta em outro aparelho, esta sessão cai;
+ *    se o login ainda espera a confirmação de troca de aparelho, vai para /entrar/dispositivo;
+ *  - validade do acesso — vencido ou ainda sem acesso, vai para /aluno/acesso-vencido;
+ *  - papel — aluno não entra no /painel; professor e admin vão para o /painel.
+ * O servidor confere o papel de novo em cada página (lib/auth.ts) e o RLS protege os dados.
  */
-function demoGate(request: NextRequest): NextResponse {
-  const { pathname } = request.nextUrl;
-  const [status, course] = (request.cookies.get(ACCESS_COOKIE)?.value ?? "").split(":");
-  if (status === "ativa") return NextResponse.next();
-  if (status === "pendente" && course) {
-    const url = new URL(`/${course}`, request.url);
-    url.hash = "planos";
-    return NextResponse.redirect(url);
-  }
-  const url = new URL("/entrar", request.url);
-  url.searchParams.set("next", pathname);
-  return NextResponse.redirect(url);
-}
+
+type Estado = {
+  papel: "aluno" | "professor" | "admin" | null;
+  bloqueado?: boolean;
+  sessao?: "ok" | "pendente" | "encerrada";
+  acesso?: "ok" | "sem_acesso" | "bloqueado" | "vencido" | "nao_iniciado";
+};
+
+const TOUCH_COOKIE = "pism_toque";
+const under = (p: string, base: string) => p === base || p.startsWith(`${base}/`);
 
 export async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
-  const needsLogin = PROTECTED.some((p) => pathname === p || pathname.startsWith(`${p}/`));
-
-  if (isStudentArea(pathname) && (isDemoMode || !isSupabaseConfigured)) return demoGate(request);
+  const area = under(pathname, "/aluno") ? "aluno" : under(pathname, "/painel") ? "painel" : null;
+  const isDeviceScreen = pathname === "/entrar/dispositivo";
 
   if (!isSupabaseConfigured) {
-    // Sem Supabase não há login: manda para a página que explica o que falta configurar.
-    if (needsLogin) return NextResponse.redirect(new URL("/entrar", request.url));
-    return NextResponse.next();
+    return area || isDeviceScreen ? NextResponse.redirect(new URL("/entrar", request.url)) : NextResponse.next();
   }
 
   let response = NextResponse.next({ request });
@@ -54,27 +44,63 @@ export async function proxy(request: NextRequest) {
     },
   });
 
+  /** Redireciona levando junto os cookies que o Supabase acabou de renovar ou apagar. */
+  const go = (path: string) => {
+    const r = NextResponse.redirect(new URL(path, request.url));
+    response.cookies.getAll().forEach((c) => r.cookies.set(c));
+    return r;
+  };
+
   // getClaims valida o JWT e renova a sessão quando preciso.
   const { data } = await supabase.auth.getClaims();
-  const loggedIn = Boolean(data?.claims);
+  const loggedIn = Boolean(data?.claims?.sub);
 
-  if (needsLogin && !loggedIn) {
-    const url = new URL("/entrar", request.url);
-    url.searchParams.set("next", pathname);
-    return NextResponse.redirect(url);
+  if (!loggedIn) {
+    if (area) return go(`/entrar?next=${encodeURIComponent(pathname)}`);
+    if (isDeviceScreen) return go("/entrar");
+    return response;
   }
-  // Logado, mas sem matrícula ativa: volta para os planos.
-  if (loggedIn && isStudentArea(pathname)) {
-    const { data: ativa } = await supabase.from("enrollments").select("id").eq("status", "ativa").limit(1);
-    if (!ativa?.length) return NextResponse.redirect(new URL("/matricula", request.url));
+
+  const { data: raw } = await supabase.rpc("pism_estado_sessao");
+  const estado = (raw ?? { papel: null }) as Estado;
+  const home = estado.papel === "aluno" ? "/aluno" : "/painel";
+
+  if (!estado.papel) {
+    await supabase.auth.signOut({ scope: "local" });
+    return area ? go("/entrar") : response;
   }
-  if (loggedIn && (pathname === "/entrar" || pathname === "/cadastrar")) {
-    return NextResponse.redirect(new URL("/aluno", request.url));
+  if (estado.bloqueado || estado.acesso === "bloqueado") {
+    await supabase.auth.signOut({ scope: "local" });
+    return go("/entrar?motivo=bloqueado");
+  }
+  if (estado.sessao === "encerrada") {
+    await supabase.auth.signOut({ scope: "local" });
+    return go("/entrar?motivo=outro-dispositivo");
+  }
+  if (estado.sessao === "pendente") {
+    return isDeviceScreen ? response : area ? go("/entrar/dispositivo") : response;
+  }
+
+  // Sessão em ordem.
+  if (isDeviceScreen || pathname === "/entrar" || pathname === "/ativar") return go(home);
+  if (area === "painel" && estado.papel === "aluno") return go("/aluno");
+  if (area === "aluno" && estado.papel !== "aluno") return go("/painel");
+
+  if (area === "aluno") {
+    const expiredScreen = pathname === "/aluno/acesso-vencido";
+    if (estado.acesso !== "ok" && !expiredScreen) return go("/aluno/acesso-vencido");
+    if (estado.acesso === "ok" && expiredScreen) return go("/aluno");
+  }
+
+  // "Último acesso" da sessão, no máximo a cada 5 minutos (para o admin e o relatório de inativos).
+  if (area && !request.cookies.get(TOUCH_COOKIE)) {
+    await supabase.rpc("pism_tocar_sessao");
+    response.cookies.set(TOUCH_COOKIE, "1", { maxAge: 300, httpOnly: true, sameSite: "lax", path: "/" });
   }
   return response;
 }
 
 export const config = {
   // Só onde há sessão envolvida; páginas públicas ficam fora e continuam estáticas.
-  matcher: ["/aluno/:path*", "/admin/:path*", "/entrar", "/cadastrar", "/nova-senha", "/auth/:path*"],
+  matcher: ["/aluno/:path*", "/painel/:path*", "/entrar", "/entrar/dispositivo", "/ativar", "/nova-senha", "/auth/:path*"],
 };

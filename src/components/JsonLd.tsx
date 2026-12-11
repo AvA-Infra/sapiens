@@ -1,3 +1,4 @@
+import { brand } from "@/config/brand";
 import { answeredFaqs } from "@/config/faq";
 import { isPlaceholder } from "@/config/content";
 import { mapsLink, site } from "@/config/site";
@@ -29,11 +30,12 @@ export function JsonLd() {
         "@type": ["EducationalOrganization", "LocalBusiness"],
         "@id": orgId,
         name: site.name,
-        alternateName: "Sapiens Vestibulares",
+        alternateName: brand.shortName,
+        slogan: brand.slogan,
         description: site.description,
         url: site.url,
-        logo: `${site.url}/marca/logo-sapiens-biomedicas.png`,
-        image: [`${site.url}/opengraph-image`, `${site.url}/marca/logo-sapiens-biomedicas.png`],
+        logo: `${site.url}/marca/simbolo.svg`,
+        image: [`${site.url}/opengraph-image`],
         telephone: "+" + site.contact.whatsappNumber,
         email,
         sameAs: [site.contact.instagram],
@@ -51,7 +53,7 @@ export function JsonLd() {
             addressCountry: "BR",
           },
         },
-        knowsAbout: ["Vestibular de Medicina", "ENEM", "Pré-vestibular", "Carreiras da saúde"],
+        knowsAbout: ["PISM", "Programa de Ingresso Seletivo Misto", "UFJF", "Universidade Federal de Juiz de Fora", "Avaliação seriada", "Vestibular"],
         address: {
           "@type": "PostalAddress",
           streetAddress: `${site.address.street}, ${site.address.district}`,

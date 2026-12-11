@@ -11,7 +11,7 @@ import { pageMetadata } from "@/lib/seo";
 export const metadata: Metadata = pageMetadata({
   title: "Dúvidas frequentes",
   description:
-    "Onde fica a Sapiens, para quais provas o curso prepara, como fazer a matrícula e outras perguntas de quem está escolhendo um preparatório em Campos.",
+    "Onde fica o Aprovação PISM, para quais provas o curso prepara, como fazer a matrícula e outras perguntas de quem está escolhendo um preparatório em Campos.",
   path: "/duvidas",
 });
 
@@ -34,7 +34,7 @@ export default function DuvidasPage() {
             <p className="relative text-eyebrow text-brand">Ainda com dúvida?</p>
             <p className="relative mt-3 font-display text-2xl font-bold leading-tight text-navy-900">Pergunte direto para a escola.</p>
             <p className="relative mt-3 text-ink-soft">Mande sua pergunta pelo WhatsApp. A gente responde.</p>
-            <Button href={whatsappLink("Olá! Vim pelo site da Sapiens e tenho uma dúvida.")} className="relative mt-7 w-full">
+            <Button href={whatsappLink("Olá! Vim pelo site do Aprovação PISM e tenho uma dúvida.")} className="relative mt-7 w-full">
               <MessageCircle className="size-5" aria-hidden /> Perguntar no WhatsApp
             </Button>
           </aside>

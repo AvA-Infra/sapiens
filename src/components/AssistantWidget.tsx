@@ -8,7 +8,7 @@ import { cn } from "@/lib/cn";
 
 type Msg = { role: "user" | "assistant"; content: string };
 
-const suggestions = ["Onde fica a Sapiens?", "Como faço a matrícula?", "Para quais provas o curso prepara?"];
+const suggestions = ["Onde fica o Aprovação PISM?", "Como faço a matrícula?", "Para quais provas o curso prepara?"];
 const MAX_TURNS = 6; // 6 perguntas por conversa (o servidor aceita até 12 mensagens)
 
 /**
@@ -97,7 +97,7 @@ export function AssistantWidget() {
         <section
           id="assistente"
           role="dialog"
-          aria-label="Assistente virtual da Sapiens"
+          aria-label="Assistente virtual do Aprovação PISM"
           className="page-in fixed inset-x-3 bottom-[calc(var(--dock)+var(--buybar,0px)+10rem)] z-[46] flex max-h-[min(34rem,calc(100dvh-14rem-var(--dock)))] flex-col overflow-hidden rounded-3xl border border-line bg-surface shadow-pop sm:inset-x-auto sm:right-6 sm:w-[24rem]"
         >
           <header className="border-b border-line bg-soft px-5 py-3.5">

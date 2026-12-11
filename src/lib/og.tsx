@@ -1,44 +1,37 @@
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { ImageResponse } from "next/og";
-import { totals } from "@/lib/approved-stats";
-import { site } from "@/config/site";
+import { brand } from "@/config/brand";
+import { pismModules } from "@/config/content";
 
 /** Tamanho padrão da prévia de compartilhamento (WhatsApp, Instagram, LinkedIn, X). */
 export const ogSize = { width: 1200, height: 630 };
 
 /**
- * Fontes e logo lidas do disco uma vez e guardadas em cache ("use cache"): assim a imagem é gerada no build
+ * Fontes lidas do disco uma vez e guardadas em cache ("use cache"): assim a imagem é gerada no build
  * (estática) mesmo com Cache Components. Caminhos literais para o bundler incluir só estes arquivos.
  */
 async function loadAssets() {
   "use cache";
-  const [extraBold, medium, brain] = await Promise.all([
+  const [extraBold, medium] = await Promise.all([
     readFile(join(process.cwd(), "src/assets/og/SchibstedGrotesk-ExtraBold.woff")),
     readFile(join(process.cwd(), "src/assets/og/HankenGrotesk-Medium.woff")),
-    readFile(join(process.cwd(), "public/marca/cerebro-2x.png")),
   ]);
   return {
     extraBold: extraBold.toString("base64"),
     medium: medium.toString("base64"),
-    logo: `data:image/png;base64,${brain.toString("base64")}`,
   };
 }
 
 /**
  * Prévia de compartilhamento gerada no build (next/og), no visual do site:
- * azul-marinho com grid, cérebro da logo, título em Schibsted Grotesk e os números reais.
+ * azul-marinho com grid, o símbolo da marca, o título em Schibsted Grotesk e os pesos do PISM.
  */
 export async function renderOg({ eyebrow, title }: { eyebrow: string; title: string }) {
   const assets = await loadAssets();
   const extraBold = Buffer.from(assets.extraBold, "base64");
   const medium = Buffer.from(assets.medium, "base64");
-  const logo = assets.logo;
-  const stats = [
-    [totals.approvals, "aprovações"],
-    [totals.medicine, "em Medicina"],
-    [totals.institutions, "instituições"],
-  ] as const;
+  const stats = pismModules.map((m) => [`× ${m.weight}`, m.name] as const);
 
   return new ImageResponse(
     (
@@ -59,12 +52,15 @@ export async function renderOg({ eyebrow, title }: { eyebrow: string; title: str
         }}
       >
         <div style={{ display: "flex", alignItems: "center", gap: 20 }}>
-          {/* eslint-disable-next-line @next/next/no-img-element -- ImageResponse só aceita <img> */}
-          <img src={logo} width={58} height={73} alt="" />
+          <div style={{ width: 64, height: 64, borderRadius: 16, background: "#1f4fbf", display: "flex", alignItems: "flex-end", gap: 6, padding: "0 13px 13px" }}>
+            <div style={{ width: 9, height: 13, borderRadius: 3, background: "rgba(255,255,255,0.72)" }} />
+            <div style={{ width: 9, height: 19, borderRadius: 3, background: "rgba(255,255,255,0.86)" }} />
+            <div style={{ width: 9, height: 32, borderRadius: 3, background: "#bfddf5" }} />
+          </div>
           <div style={{ display: "flex", flexDirection: "column" }}>
-            <span style={{ fontSize: 34, fontWeight: 800, letterSpacing: 1, lineHeight: 1 }}>SAPIENS</span>
+            <span style={{ fontSize: 34, fontWeight: 800, letterSpacing: 1, lineHeight: 1 }}>{brand.logo.main}</span>
             <span style={{ fontSize: 16, fontWeight: 500, letterSpacing: 4, color: "#8db2f5", marginTop: 6, fontFamily: "Hanken Grotesk" }}>
-              CURSO DE BIOMÉDICAS
+              {brand.logo.top.toUpperCase()}
             </span>
           </div>
         </div>
@@ -88,7 +84,7 @@ export async function renderOg({ eyebrow, title }: { eyebrow: string; title: str
             ))}
           </div>
           <span style={{ fontSize: 20, fontWeight: 500, color: "#a9b8cc", fontFamily: "Hanken Grotesk" }}>
-            {site.address.reference} · Campos dos Goytacazes
+            {brand.logo.tagline}
           </span>
         </div>
       </div>

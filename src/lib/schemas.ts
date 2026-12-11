@@ -56,3 +56,29 @@ export const commentSchema = z.object({
   lessonId: z.string().uuid(),
   body: z.string().trim().min(1, "Escreva sua dúvida").max(2000, "Texto muito longo"),
 });
+
+/**
+ * Senha forte (ativação de conta e troca de senha): 8+ caracteres, com letra e número,
+ * sem sequências óbvias. Mensagens curtas e diretas, mostradas embaixo do campo.
+ */
+const weak = ["12345678", "123456789", "password", "senha123", "qwerty123", "abc12345", "11111111", "aprovacao", "pism1234"];
+export const strongPassword = z
+  .string()
+  .min(8, "Use ao menos 8 caracteres")
+  .max(200)
+  .refine((s) => /[a-zA-Z]/.test(s) && /\d/.test(s), "Misture letras e números")
+  .refine((s) => !weak.some((w) => s.toLowerCase().includes(w)), "Essa senha é fácil de adivinhar")
+  .refine((s) => !/^(.)\1+$/.test(s), "Não repita o mesmo caractere");
+
+/** Ativação por token: o código e, depois, a conta. */
+export const tokenSchema = z.object({ token: z.string().trim().min(8, "Digite o código completo").max(40) });
+
+export const activationSchema = z
+  .object({
+    token: z.string().trim().min(8).max(40),
+    email: z.string().trim().toLowerCase().email("E-mail inválido").max(160),
+    password: strongPassword,
+    confirm: z.string().max(200),
+    consent: z.literal(true, { error: "É preciso aceitar os termos de uso e a política de privacidade" }),
+  })
+  .refine((d) => d.password === d.confirm, { path: ["confirm"], message: "As duas senhas não são iguais" });

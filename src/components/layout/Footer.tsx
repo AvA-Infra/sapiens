@@ -5,6 +5,7 @@ import { Logo } from "@/components/brand/Logo";
 import { CookiePreferencesButton } from "@/components/layout/CookieBanner";
 import { Button } from "@/components/ui/Button";
 import { ThemeToggle } from "@/components/theme/ThemeToggle";
+import { brand } from "@/config/brand";
 import { footerNav } from "@/config/nav";
 import { mapsLink, site, whatsappLink } from "@/config/site";
 
@@ -21,7 +22,7 @@ export function Footer() {
         <div className="col-span-2 lg:col-span-1">
           <Logo size="md" />
           <p className="mt-6 max-w-xs text-ink-soft">
-            Curso preparatório de Biomédicas, com videoaulas e exercícios corrigidos na hora. Desde Campos dos Goytacazes para o Brasil.
+            {brand.logo.tagline}. {brand.slogan}
           </p>
           <p className="mt-5 inline-flex items-center gap-2 rounded-[12px] glass px-3 py-1.5 text-sm text-ink">
             <Star className="size-4 fill-current text-highlight" aria-hidden />
@@ -103,7 +104,7 @@ export function Footer() {
       <div className="border-t border-line">
         {/* pb extra no celular: o botão flutuante do WhatsApp não cobre os links */}
         <div className="container-site flex flex-wrap items-center justify-between gap-x-6 gap-y-1 pb-24 pt-4 text-sm text-ink-soft sm:pb-4">
-          <p>© {site.copyrightYear} SAPIENS</p>
+          <p>© {site.copyrightYear} {site.name}</p>
           <p className="flex flex-wrap gap-x-5">
             <Link href="/privacidade" className={small}>
               Privacidade

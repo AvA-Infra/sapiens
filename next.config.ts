@@ -11,33 +11,50 @@ const supabaseHost = supabaseUrl ? new URL(supabaseUrl).host : "";
  * Limitação conhecida: 'unsafe-inline' em script-src (o Next injeta scripts inline de hidratação).
  * Em troca, tudo o mais é restrito: origens de frame, imagem e conexão são listadas uma a uma,
  * sem 'unsafe-eval' em produção, sem plugins, sem <base> externo e sem ser embutido em outros sites.
+ * `live`: a sala da aula ao vivo, onde o Zoom Meeting SDK carrega scripts e WebAssembly do CDN da Zoom.
  */
-const csp = [
-  "default-src 'self'",
-  `script-src 'self' 'unsafe-inline' https://challenges.cloudflare.com${isDev ? " 'unsafe-eval'" : ""}`,
-  "style-src 'self' 'unsafe-inline'",
-  `img-src 'self' data: blob:${supabaseHost ? ` https://${supabaseHost}` : ""}`,
-  "font-src 'self' data:",
-  `connect-src 'self' https://challenges.cloudflare.com${supabaseHost ? ` https://${supabaseHost} wss://${supabaseHost}` : ""}${isDev ? " ws://localhost:* http://localhost:*" : ""}`,
-  // Quem pode ser embutido por nós: Instagram (publicações), Google Maps, Bunny (vídeo) e Turnstile.
-  "frame-src https://www.instagram.com https://www.google.com https://maps.google.com https://iframe.mediadelivery.net https://challenges.cloudflare.com",
-  "media-src 'self' blob: https:",
-  "object-src 'none'",
-  "base-uri 'self'",
-  "form-action 'self'",
-  "frame-ancestors 'none'",
-  ...(isDev ? [] : ["upgrade-insecure-requests"]),
-].join("; ");
+function buildCsp(live = false) {
+  const zoomScript = live ? " https://source.zoom.us 'wasm-unsafe-eval'" : "";
+  const zoomConnect = live ? " https://*.zoom.us wss://*.zoom.us https://source.zoom.us" : "";
+  return [
+    "default-src 'self'",
+    `script-src 'self' 'unsafe-inline' https://challenges.cloudflare.com${zoomScript}${isDev ? " 'unsafe-eval'" : ""}`,
+    `style-src 'self' 'unsafe-inline'${live ? " https://source.zoom.us" : ""}`,
+    `img-src 'self' data: blob: https://i.ytimg.com${supabaseHost ? ` https://${supabaseHost}` : ""}${live ? " https://*.zoom.us" : ""}`,
+    `font-src 'self' data:${live ? " https://source.zoom.us" : ""}`,
+    `connect-src 'self' https://challenges.cloudflare.com${supabaseHost ? ` https://${supabaseHost} wss://${supabaseHost}` : ""}${zoomConnect}${isDev ? " ws://localhost:* http://localhost:*" : ""}`,
+    // Quem pode ser embutido: vídeo (YouTube não listado, Bunny, Panda), Instagram, Google Maps, Turnstile e Zoom.
+    "frame-src https://www.youtube-nocookie.com https://www.youtube.com https://iframe.mediadelivery.net https://*.pandavideo.com.br https://www.instagram.com https://www.google.com https://maps.google.com https://challenges.cloudflare.com https://*.zoom.us",
+    "media-src 'self' blob: https:",
+    "worker-src 'self' blob:",
+    "object-src 'none'",
+    "base-uri 'self'",
+    "form-action 'self'",
+    "frame-ancestors 'none'",
+    ...(isDev ? [] : ["upgrade-insecure-requests"]),
+  ].join("; ");
+}
 
-const securityHeaders = [
-  { key: "Content-Security-Policy", value: csp },
+const baseHeaders = [
   // Só vale em HTTPS (Vercel). preload: só envie o domínio à lista depois de testar.
   { key: "Strict-Transport-Security", value: "max-age=63072000; includeSubDomains; preload" },
   { key: "X-Frame-Options", value: "DENY" },
   { key: "X-Content-Type-Options", value: "nosniff" },
   { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
-  { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(), payment=(), interest-cohort=()" },
   { key: "X-DNS-Prefetch-Control", value: "off" },
+];
+
+const securityHeaders = [
+  { key: "Content-Security-Policy", value: buildCsp() },
+  { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(), payment=(), interest-cohort=()" },
+  ...baseHeaders,
+];
+
+// Sala da aula ao vivo: o Zoom precisa de câmera e microfone (o aluno fala quando o professor libera).
+const liveHeaders = [
+  { key: "Content-Security-Policy", value: buildCsp(true) },
+  { key: "Permissions-Policy", value: "camera=(self), microphone=(self), display-capture=(self), geolocation=(), payment=()" },
+  ...baseHeaders,
 ];
 
 const nextConfig: NextConfig = {
@@ -47,17 +64,28 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       { source: "/aprovados", destination: "/quem-cursa-aprova", permanent: true },
-      // Catálogo e planos antigos: agora cada curso tem a própria página e a home compara os valores.
-      { source: "/cursos", destination: "/#comparar", permanent: false },
-      { source: "/planos", destination: "/#comparar", permanent: false },
-      // O painel do professor virou parte do painel admin (todo professor é admin).
-      { source: "/professor", destination: "/admin/cursos", permanent: false },
-      { source: "/professor/curso/:id", destination: "/admin/cursos/:id", permanent: false },
-      { source: "/professor/aula/:id", destination: "/admin/aulas/:id", permanent: false },
+      { source: "/calculadora", destination: "/calculadora-pism", permanent: true },
+      // Site antigo (cursos, planos, checkout): tudo virou o preparatório PISM.
+      { source: "/cursos/:path*", destination: "/#turmas", permanent: false },
+      { source: "/planos", destination: "/#turmas", permanent: false },
+      { source: "/matricula", destination: "/#turmas", permanent: false },
+      { source: "/checkout/:path*", destination: "/#turmas", permanent: false },
+      { source: "/cadastrar", destination: "/ativar", permanent: false },
+      { source: "/biomedicas", destination: "/", permanent: false },
+      { source: "/exatas", destination: "/", permanent: false },
+      { source: "/humanas", destination: "/", permanent: false },
+      { source: "/demo/:path*", destination: "/", permanent: false },
+      { source: "/admin", destination: "/painel", permanent: false },
+      { source: "/admin/:path*", destination: "/painel", permanent: false },
+      { source: "/professor", destination: "/painel", permanent: false },
+      { source: "/professor/:path*", destination: "/painel", permanent: false },
     ];
   },
   async headers() {
-    return [{ source: "/:path*", headers: securityHeaders }];
+    return [
+      { source: "/((?!aluno/ao-vivo/).*)", headers: securityHeaders },
+      { source: "/aluno/ao-vivo/:path*", headers: liveHeaders },
+    ];
   },
   turbopack: {
     rules: {

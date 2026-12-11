@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { brand } from "@/config/brand";
 import { site } from "@/config/site";
 
 // A imagem do app/opengraph-image.tsx só é herdada por quem não define openGraph; aqui ela vai explícita.
@@ -6,7 +7,7 @@ const ogImage = {
   url: "/opengraph-image",
   width: 1200,
   height: 630,
-  alt: "SAPIENS Biomédicas: a vaga na área da saúde começa em Campos.",
+  alt: `${brand.name}: ${brand.slogan}`,
 };
 
 /**

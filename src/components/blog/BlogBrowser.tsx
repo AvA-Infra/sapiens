@@ -1,10 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useState, useSyncExternalStore } from "react";
 import { ArrowRight, Clock } from "lucide-react";
-import { courses, isCourseId, type CourseId } from "@/config/courses";
-import { cn } from "@/lib/cn";
 
 export type PostCard = {
   slug: string;
@@ -17,66 +14,14 @@ export type PostCard = {
   courses: string[];
 };
 
-const noSubscribe = () => () => {};
-const readCourse = () => {
-  const c = new URLSearchParams(window.location.search).get("curso");
-  return isCourseId(c) ? c : null;
-};
-
-const fits = (p: PostCard, c: CourseId | null) => !c || p.courses.length === 0 || p.courses.includes(c);
-
-function Dots({ ids }: { ids: string[] }) {
-  const list = ids.length ? courses.filter((c) => ids.includes(c.id)) : courses;
-  return (
-    <span className="inline-flex items-center gap-1" title={ids.length ? list.map((c) => c.name).join(", ") : "Todos os cursos"}>
-      {list.map((c) => (
-        <span key={c.id} aria-hidden className="size-2 rounded-full" style={{ background: c.color }} />
-      ))}
-      <span className="sr-only">{ids.length ? list.map((c) => c.name).join(", ") : "Todos os cursos"}</span>
-    </span>
-  );
-}
-
-/** Lista do blog com filtro por curso (?curso=exatas). Artigos sem curso definido aparecem em todos. */
+/** Lista do blog: o artigo mais recente em destaque e os outros em lista. */
 export function BlogBrowser({ posts }: { posts: PostCard[] }) {
-  const fromUrl = useSyncExternalStore(noSubscribe, readCourse, () => null);
-  const [picked, setPicked] = useState<CourseId | null | undefined>(undefined);
-  const course = picked === undefined ? fromUrl : picked;
-
-  function choose(c: CourseId | null) {
-    setPicked(c);
-    window.history.replaceState(window.history.state, "", c ? `?curso=${c}` : window.location.pathname);
-  }
-
-  const list = posts.filter((p) => fits(p, course));
-  const [first, ...rest] = list;
+  const [first, ...rest] = posts;
 
   return (
     <div>
-      <div role="group" aria-label="Filtrar por curso" className="flex flex-wrap gap-2">
-        {[{ id: null, name: "Todos", color: undefined as string | undefined }, ...courses].map((c) => {
-          const on = course === c.id;
-          return (
-            <button
-              key={c.id ?? "todos"}
-              type="button"
-              aria-pressed={on}
-              onClick={() => choose(c.id as CourseId | null)}
-              className={cn(
-                "btn-press inline-flex min-h-11 items-center gap-2 rounded-full border px-5 text-sm font-semibold transition-colors",
-                on ? "border-primary bg-primary text-on-primary" : "border-line text-ink-soft hover:border-line-strong hover:text-ink",
-              )}
-              data-course={c.id ?? undefined}
-            >
-              {c.color && <span aria-hidden className="size-2 rounded-full" style={{ background: on ? "currentColor" : c.color }} />}
-              {c.name}
-            </button>
-          );
-        })}
-      </div>
-
       {!first ? (
-        <p className="mt-12 text-ink-soft">Nenhum artigo para este curso ainda.</p>
+        <p className="mt-12 text-ink-soft">Nenhum artigo publicado ainda.</p>
       ) : (
         <>
           <Link
@@ -88,7 +33,6 @@ export function BlogBrowser({ posts }: { posts: PostCard[] }) {
             </h2>
             <div>
               <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-ink-soft">
-                <Dots ids={first.courses} />
                 <span className="font-semibold text-ink">{first.topic}</span>
                 <time dateTime={first.date}>{first.dateLabel}</time>
                 <span className="inline-flex items-center gap-1">
@@ -108,7 +52,6 @@ export function BlogBrowser({ posts }: { posts: PostCard[] }) {
                 <li key={p.slug}>
                   <Link href={`/blog/${p.slug}`} className="group grid gap-3 py-7 sm:grid-cols-[11rem_1fr_auto] sm:items-baseline sm:gap-8">
                     <p className="flex items-center gap-3 text-sm text-ink-soft">
-                      <Dots ids={p.courses} />
                       <time dateTime={p.date}>{p.dateLabel}</time>
                     </p>
                     <div>

@@ -7,7 +7,7 @@ import { pageMetadata } from "@/lib/seo";
 export const metadata: Metadata = pageMetadata({
   title: "Blog",
   description:
-    "Artigos do SAPIENS sobre ENEM, redação e preparação para Biomédicas, Exatas e Humanas: como a prova funciona e como organizar os estudos.",
+    "Artigos do Aprovação PISM sobre o PISM da UFJF, redação e organização dos estudos: como a prova funciona e como se preparar para cada módulo.",
   path: "/blog",
 });
 
@@ -27,7 +27,7 @@ export default function BlogPage() {
     <>
       <PageHeader
         title="Para estudar sabendo como a prova funciona."
-        intro="Guias diretos sobre ENEM, redação e a rotina de estudo de cada curso. Filtre pelo seu."
+        intro="Guias diretos sobre o PISM, redação e a rotina de estudo de cada módulo."
         crumbs={[{ label: "Blog", href: "/blog" }]}
       />
       <Section compactTop>

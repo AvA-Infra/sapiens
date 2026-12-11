@@ -72,3 +72,6 @@ export const universityRanking = tally(approved.flatMap((a) => a.university.spli
   label,
   count,
 }));
+
+/** Aprovações na UFJF (destaque do Aprovação PISM). */
+export const ufjfApproved = recentApproved.filter((a) => /\bUFJF\b/i.test(a.university));

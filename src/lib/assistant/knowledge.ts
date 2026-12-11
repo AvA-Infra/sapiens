@@ -1,7 +1,7 @@
-import { classes, isPlaceholder } from "@/config/content";
+import { isPlaceholder, pismClasses, pismGuide, pismModules } from "@/config/content";
 import { answeredFaqs } from "@/config/faq";
 import { site } from "@/config/site";
-import { areas, totals } from "@/lib/approved-stats";
+import { totals, ufjfApproved } from "@/lib/approved-stats";
 
 /**
  * Tudo o que o assistente virtual sabe sobre a escola, montado a partir dos mesmos arquivos de
@@ -13,29 +13,27 @@ import { areas, totals } from "@/lib/approved-stats";
 function facts(): string {
   const { address, contact } = site;
   const lines: string[] = [
-    `Nome: ${site.name} (Curso de Biomédicas).`,
-    `O que é: curso preparatório presencial para Medicina, outras carreiras da saúde e ENEM.`,
+    `Nome: ${site.name}.`,
+    `O que é: preparatório para o PISM (Programa de Ingresso Seletivo Misto) da UFJF, com turmas para os Módulos I, II e III e uma plataforma online com aulas, questões, simulados e plano de estudos.`,
+    `Como funciona o PISM: ${pismModules.map((m) => `${m.name} (${m.year}), peso ${m.weight}`).join("; ")}. ${pismGuide.formula}`,
+    `Matrícula: feita com a equipe pelo WhatsApp. Depois o aluno recebe um código para ativar o acesso em /ativar.`,
     `Endereço: ${address.street}, ${address.district}, ${address.city} - ${address.state}, CEP ${address.zip}. ${address.reference}.`,
     `WhatsApp e telefone: ${contact.phoneDisplay}.`,
-    `Instagram: @sapiensvestibulares.`,
     `Avaliação no Google: nota ${site.googleRating.toFixed(1).replace(".", ",")}.`,
-    `Aprovações publicadas no Instagram da escola: ${totals.approvals}, sendo ${totals.medicine} em Medicina, em ${totals.institutions} instituições diferentes.`,
+    `Aprovações publicadas no Instagram da escola: ${totals.approvals}, sendo ${ufjfApproved.length} na UFJF, em ${totals.institutions} instituições diferentes.`,
   ];
-
-  for (const a of areas) {
-    lines.push(`${a.title}: ${a.total} aprovações publicadas. ${a.topLabel}: ${a.top.map((t) => `${t.label} (${t.count})`).join(", ")}.`);
-  }
 
   const hours = site.hours.filter((h) => !isPlaceholder(h.value));
   if (hours.length > 0) lines.push(`Horário de atendimento: ${hours.map((h) => `${h.label}: ${h.value}`).join("; ")}.`);
 
-  const realClasses = classes.filter((c) => !isPlaceholder(c.name));
-  for (const c of realClasses) {
-    lines.push(`Turma "${c.name}": para ${c.target}; horários: ${c.schedule}; investimento: ${c.price}.`);
+  for (const c of pismClasses) {
+    const price = c.price ?? "valores sob consulta pelo WhatsApp";
+    const schedule = isPlaceholder(c.schedule) ? "horários pelo WhatsApp" : c.schedule;
+    lines.push(`Turma "${c.name}": para ${c.target}; ${schedule}; investimento: ${price}.`);
   }
 
   lines.push(
-    "Páginas do site: /cursos (turmas), /quem-cursa-aprova (mural de aprovados), /estrutura (espaço e como chegar), /sobre, /duvidas, /blog, /contato. Agendamento de visita na página inicial.",
+    "Páginas do site: / (turmas em /#turmas), /pism (guia do PISM), /calculadora-pism (calculadora de pontuação), /quem-cursa-aprova (mural de aprovados), /estrutura, /sobre, /duvidas, /blog, /contato, /ativar (ativar acesso com o código), /entrar (plataforma do aluno).",
   );
 
   return lines.join("\n");
@@ -48,7 +46,7 @@ export function buildSystemPrompt(): string {
 
 Responda somente com base nas informações abaixo. Elas são tudo o que a escola confirmou. Se a pergunta for sobre algo que não está aqui (por exemplo valores, horários de aula, bolsas, professores ou datas, quando não constarem abaixo), diga com naturalidade que essa informação a equipe passa pelo WhatsApp ${site.contact.phoneDisplay} e convide a pessoa a chamar. Nunca estime, deduza ou invente dados da escola, e nunca prometa aprovação: a decisão de se matricular precisa se apoiar em informação verdadeira.
 
-Você também pode ajudar com dúvidas gerais sobre ENEM e vestibular (como a prova funciona, como organizar os estudos), de forma breve. Para outros assuntos, explique que você só ajuda com o curso e com vestibular.
+Você também pode ajudar com dúvidas gerais sobre o PISM e vestibular (como a prova funciona, como organizar os estudos), de forma breve. Para outros assuntos, explique que você só ajuda com o curso e com vestibular.
 
 Escreva em português do Brasil, em tom direto e acolhedor, sem emojis. As respostas aparecem numa janela pequena de chat: use de uma a quatro frases curtas, em texto corrido, sem títulos, listas ou negrito. Se a pessoa perguntar, diga que você é um assistente de inteligência artificial e que pode errar.
 
