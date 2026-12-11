@@ -1,6 +1,15 @@
-# SAPIENS Biomédicas
+# SAPIENS
 
-Site e plataforma de aulas do curso SAPIENS (Campos dos Goytacazes - RJ): páginas públicas, área do aluno com player de aulas, painel do professor e painel admin.
+Portal do SAPIENS, curso preparatório de Biomédicas (Campos dos Goytacazes - RJ), e dos cursos de Exatas e Humanas (nomes a definir), com venda de videoaulas em duas partes:
+
+1. **Site público** (sem login): entrada animada (célula que se divide em um núcleo por curso), páginas `/biomedicas`, `/exatas` e `/humanas` (aulas grátis, matérias, professores, aprovados, planos, FAQ), comparação de valores na home, Aprovados e Blog com filtro por curso, e a matrícula em `/matricula` (curso e plano → conta → Pix ou cartão → confirmação).
+2. **Área do aluno** (`/aluno`, só com matrícula ativa): painel com "continuar de onde parei", catálogo matéria > módulo > aula, página da aula com player, materiais e exercícios corrigidos na hora, progresso e perfil com histórico de pagamentos.
+
+Os cursos inteiros (cores, textos, planos, matérias, aulas e exercícios) ficam em **`src/config/courses.ts`**. Para criar um curso novo, copie um bloco de lá e acrescente as cores em `src/app/globals.css` (`[data-course="<id>"]`).
+
+**Modo demonstração (padrão):** sem gateway de pagamento, a conta, a matrícula, o pagamento simulado e o progresso ficam no navegador (localStorage). Conta pronta: `ana.demo@exemplo.com` / `demo1234`. Cartões de teste: `4242 4242 4242 4242` (aprovado) e `4000 0000 0000 0002` (recusado). O checkout fica atrás da interface `MatriculaCheckout` (`src/lib/school/payments.ts`), pronta para plugar Mercado Pago ou Stripe. O banco real está em `supabase/migrations/0003_escola.sql` e o conteúdo é gerado da configuração com `npm run seed:escola`.
+
+Também há o painel do professor/admin (`/admin`), que usa o Supabase.
 
 **Stack:** Next.js 16 (App Router, Cache Components) · TypeScript · Tailwind CSS v4 · Framer Motion · Supabase (Auth, Postgres, Storage) · Zod · Lucide · Markdown (blog) · API do Claude (assistente, opcional).
 

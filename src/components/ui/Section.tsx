@@ -11,9 +11,10 @@ import { cn } from "@/lib/cn";
 type Tone = "light" | "soft" | "deep";
 
 const tones: Record<Tone, string> = {
-  light: "bg-paper text-ink",
-  soft: "bg-soft text-ink",
-  deep: "tone-deep bg-deep-grid",
+  // Transparente: deixa ver a textura (grão e luz difusa) do fundo da página.
+  light: "text-ink",
+  soft: "bg-soft/70 text-ink",
+  deep: "tone-deep",
 };
 
 export function Section({

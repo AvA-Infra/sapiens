@@ -1,11 +1,15 @@
 import type { Metadata } from "next";
 import { SignupForm } from "@/components/AuthForm";
 import { PageHeader, Pending, Section } from "@/components/ui/Section";
+import { redirect } from "next/navigation";
+import { isDemoMode } from "@/lib/demo/mode";
 import { isSupabaseConfigured } from "@/lib/supabase/env";
 
 export const metadata: Metadata = { title: "Criar conta", robots: { index: false } };
 
 export default function CadastrarPage() {
+  // Na demonstração, a conta é criada dentro da matrícula (curso e plano → conta → pagamento).
+  if (isDemoMode || !isSupabaseConfigured) redirect("/matricula");
   return (
     <>
       <PageHeader

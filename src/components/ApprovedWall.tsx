@@ -6,29 +6,33 @@ import { ChevronDown, Play, Search, SearchX, X } from "lucide-react";
 import { ApprovedTile } from "@/components/approved/ApprovedTile";
 import { InstagramIcon } from "@/components/brand/InstagramIcon";
 import type { Approved } from "@/config/content";
-import { areaOf, type AreaId } from "@/lib/areas";
+import { courseOfApproval, courses } from "@/config/courses";
 import { cn } from "@/lib/cn";
 
 const PAGE = 24;
 const ease = [0.16, 1, 0.3, 1] as const;
 
-const areaLabels: { id: AreaId | null; label: string }[] = [
-  { id: null, label: "Todas" },
-  { id: "medicina", label: "Medicina" },
-  { id: "saude", label: "Outras da saúde" },
-  { id: "outros", label: "Demais cursos" },
+/** Grupos do filtro: os cursos do SAPIENS (src/config/courses.ts) e "outros" para o que não se encaixa. */
+type AreaId = string;
+const areaOf = (graduation: string): AreaId => courseOfApproval(graduation) ?? "outros";
+const areaLabels: { id: AreaId | null; label: string; color?: string }[] = [
+  { id: null, label: "Todos" },
+  ...courses.map((c) => ({ id: c.id, label: c.name, color: c.color })),
+  { id: "outros", label: "Outros cursos" },
 ];
+const areaIds = new Set(areaLabels.map((a) => a.id).filter(Boolean));
 
 type Filters = { area: AreaId | null; uni: string; year: number | null; q: string };
 const empty: Filters = { area: null, uni: "", year: null, q: "" };
 
-/** Lê os filtros do endereço (?area=medicina&faculdade=FMC&ano=2026&q=ana). Os cartões da home usam ?area=. */
+/** Lê os filtros do endereço (?curso=biomedicas&faculdade=FMC&ano=2026&q=ana). ?area=medicina|saude (links antigos) vira Biomédicas. */
 function parse(search: string): Filters {
   const p = new URLSearchParams(search);
-  const area = p.get("area");
+  const legacy = p.get("area");
+  const area = p.get("curso") ?? (legacy === "medicina" || legacy === "saude" ? "biomedicas" : legacy);
   const year = Number(p.get("ano"));
   return {
-    area: area === "medicina" || area === "saude" || area === "outros" ? area : null,
+    area: area && areaIds.has(area) ? area : null,
     uni: p.get("faculdade") ?? "",
     year: Number.isInteger(year) && year > 2000 ? year : null,
     q: p.get("q") ?? "",
@@ -38,7 +42,7 @@ function parse(search: string): Filters {
 /** Guarda os filtros no endereço sem recarregar: dá para compartilhar o link já filtrado. */
 function writeUrl(f: Filters) {
   const p = new URLSearchParams();
-  if (f.area) p.set("area", f.area);
+  if (f.area) p.set("curso", f.area);
   if (f.uni) p.set("faculdade", f.uni);
   if (f.year) p.set("ano", String(f.year));
   if (f.q.trim()) p.set("q", f.q.trim());
@@ -64,8 +68,8 @@ function tally(values: string[]) {
 function AreaTabs({ value, onChange, counts }: { value: AreaId | null; onChange: (a: AreaId | null) => void; counts: Record<string, number> }) {
   const reduce = useReducedMotion();
   return (
-    <div role="group" aria-label="Filtrar por área" className="flex gap-1 overflow-x-auto rounded-control border border-line bg-soft p-1 [scrollbar-width:none]">
-      {areaLabels.map((a) => {
+    <div role="group" aria-label="Filtrar por curso" className="flex gap-1 overflow-x-auto rounded-control border border-line bg-soft p-1 [scrollbar-width:none]">
+      {areaLabels.filter((a) => a.id === null || (counts[a.id] ?? 0) > 0).map((a) => {
         const active = value === a.id;
         return (
           <button
@@ -86,6 +90,7 @@ function AreaTabs({ value, onChange, counts }: { value: AreaId | null; onChange:
                 transition={reduce ? { duration: 0 } : { type: "spring", stiffness: 420, damping: 36 }}
               />
             )}
+            {a.color && <span aria-hidden className="relative size-2 rounded-full" style={{ background: a.color }} />}
             <span className="relative">{a.label}</span>
             <span className={cn("relative font-mono text-xs", active ? "text-brand" : "text-ink-soft")}>
               {counts[a.id ?? "all"] ?? 0}
@@ -210,8 +215,8 @@ export function ApprovedWall({ items }: { items: Approved[] }) {
   return (
     <div>
       {/* Barra de filtros: fica presa no topo ao rolar o mural */}
-      {/* top = altura da navbar encolhida: 48px no celular, 72px no desktop */}
-      <div className="sticky top-12 z-30 lg:top-[4.5rem] -mx-4 border-y border-line bg-paper/85 px-4 py-3 backdrop-blur-xl sm:mx-0 sm:rounded-card sm:border sm:p-3 sm:shadow-card">
+      {/* top = altura da navbar fixa (--nav-h) */}
+      <div className="sticky top-[var(--nav-h)] z-30 -mx-4 border-y border-line bg-paper/85 px-4 py-3 backdrop-blur-xl sm:mx-0 sm:rounded-card sm:border sm:p-3 sm:shadow-card">
         <div className="grid gap-3 lg:grid-cols-[minmax(0,1fr)_auto]">
           <div className="relative">
             <label htmlFor="busca-aprovados" className="sr-only">

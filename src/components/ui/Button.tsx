@@ -5,29 +5,30 @@ import { cn } from "@/lib/cn";
 type Variant = "primary" | "secondary" | "ghost" | "accent" | "navy" | "whatsapp";
 type Size = "default" | "sm" | "lg";
 
-// Alvo de toque mínimo de 44 px; leve "afundar" ao pressionar. Botões são sempre pílula (999px).
+/**
+ * Botão do site. Um formato só (cantos de 14px) e três alturas fixas, para botões lado a lado ficarem
+ * sempre do mesmo tamanho: sm 40px (barras e tabelas), default 48px, lg 56px (chamadas principais).
+ * Primário cheio, secundário em vidro (.glass), fantasma só texto. Afunda ao pressionar.
+ */
 const base =
-  "relative inline-flex select-none items-center justify-center gap-2 rounded-full font-semibold " +
-  "transition-[background-color,color,box-shadow,transform,border-color] duration-200 ease-out " +
-  "active:scale-[0.97] disabled:pointer-events-none disabled:opacity-50";
+  "btn inline-flex shrink-0 select-none items-center justify-center gap-2 whitespace-nowrap rounded-[14px] font-semibold tracking-[-0.01em] " +
+  "focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-primary " +
+  "disabled:pointer-events-none disabled:opacity-50";
 
 const sizes: Record<Size, string> = {
-  sm: "min-h-11 px-4 text-[0.95rem]",
-  default: "min-h-12 px-6 text-base",
-  lg: "min-h-14 px-7 text-[1.05rem]",
+  sm: "h-10 px-4 text-[0.9375rem]",
+  default: "h-12 px-5 text-base",
+  lg: "h-14 px-7 text-[1.0625rem]",
 };
 
 const variants: Record<Variant, string> = {
-  // Ação principal: azul primário chapado, sem brilho.
-  primary: "bg-primary text-on-primary hover:bg-primary-hover",
-  // Contorno: funciona sobre branco e sobre azul-marinho (.tone-deep).
-  secondary: "border border-line-strong bg-surface text-navy-900 hover:border-navy-900 hover:text-navy-900",
+  primary:
+    "btn-primary bg-primary text-on-primary shadow-[inset_0_1px_0_rgb(255_255_255/0.22),0_1px_2px_rgb(var(--shadow-rgb)/0.18)] hover:bg-primary-hover",
+  secondary: "glass text-navy-900 hover:text-primary",
   ghost: "text-navy-900 hover:bg-tint",
-  // Azul-marinho cheio (inverte no tema escuro).
   navy: "bg-navy-900 text-paper hover:bg-navy-700",
-  // Destaque suave (fundo azul bem claro, texto azul): ações secundárias dentro de cartões.
   accent: "bg-tint text-brand hover:bg-highlight-soft",
-  whatsapp: "bg-whatsapp text-white hover:brightness-110",
+  whatsapp: "btn-primary bg-whatsapp text-white shadow-[inset_0_1px_0_rgb(255_255_255/0.2)] hover:brightness-110",
 };
 
 type Props = { variant?: Variant; size?: Size } & (

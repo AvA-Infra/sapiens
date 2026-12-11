@@ -29,7 +29,7 @@ export default function QuemCursaAprovaPage() {
     <>
       <PageHeader
         title="Quem cursa, aprova."
-        intro="Cada aprovação abaixo foi publicada no Instagram da Sapiens. Busque pelo nome, filtre por área, faculdade e ano, e abra a publicação original em cada cartão."
+        intro="Cada aprovação abaixo foi publicada no Instagram da Sapiens. Busque pelo nome, filtre por curso, faculdade e ano, e abra a publicação original em cada cartão."
         crumbs={[{ label: "Quem cursa, aprova", href: "/quem-cursa-aprova" }]}
         below={
           <dl className="grid grid-cols-3 border-t-2 border-navy-900 lg:max-w-3xl">
