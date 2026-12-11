@@ -96,8 +96,8 @@ export function Footer() {
 
       {/* Assinatura tipográfica: o nome em tamanho de cartaz, quase transparente */}
       <div aria-hidden className="pointer-events-none select-none overflow-hidden">
-        <p className="container-site -mb-[0.22em] font-display text-[clamp(3rem,13.2vw,12.25rem)] font-extrabold uppercase leading-none tracking-[-0.02em] text-white/[0.05]">
-          Sapiens
+        <p className="container-site -mb-[0.22em] font-display text-[clamp(2.5rem,9.6vw,9rem)] font-extrabold uppercase leading-none tracking-[-0.02em] text-white/[0.05]">
+          {brand.name}
         </p>
       </div>
 
