@@ -7,9 +7,9 @@
  * (scripts/seed-from-config.ts) leem daqui.
  *
  * O QUE É EXEMPLO (trocar antes de publicar):
- *  - preços dos planos (valores de exemplo, editáveis em `plans`);
+ *  - preços dos planos (`plans`), marcados com `sample: true`: ficam escondidos ("Valores sob consulta") até virarem false;
  *  - nomes e minibios dos professores (`teachers`), marcados com `sample: true`;
- *  - depoimentos (`testimonials`), marcados com `sample: true` e sinalizados na página;
+ *  - depoimentos (`testimonials`), marcados com `sample: true`: a seção some até haver um com `sample: false`;
  *  - os vídeos das aulas são clipes de exemplo de acervos abertos (créditos na página /creditos, src/app/(public)/creditos/page.tsx).
  * O QUE É REAL: os aprovados vêm das publicações do Instagram da escola (src/config/approved-data.ts).
  */
@@ -43,7 +43,8 @@ export type Module = { id: string; title: string; lessons: Lesson[]; exercises: 
 export type Subject = { id: string; name: string; modules: Module[] };
 
 export type Teacher = { id: string; name: string; subject: string; bio: string; sample: true };
-export type Testimonial = { id: string; author: string; detail: string; text: string; sample: true };
+/** sample: true = depoimento de exemplo, que não aparece no site. A seção de depoimentos só aparece quando houver um real (sample: false). */
+export type Testimonial = { id: string; author: string; detail: string; text: string; sample: boolean };
 
 export type Plan = {
   id: "mensal" | "semestral" | "anual";
@@ -55,6 +56,11 @@ export type Plan = {
   pitch: string;
   includes: string[];
   recommended?: boolean;
+  /**
+   * true = preço de EXEMPLO: o site não mostra o valor (mostra "Valores sob consulta" e leva ao WhatsApp)
+   * e o plano não entra na matrícula. Ao pôr o preço real, troque para false: valor e checkout voltam sozinhos.
+   */
+  sample: boolean;
 };
 
 export type Faq = { q: string; a: string };
@@ -496,9 +502,9 @@ const biomedicas: Course = {
     },
   ],
   plans: [
-    { id: "mensal", name: "Mensal", months: 1, monthlyCents: 18990, pitch: "Para começar agora e testar o ritmo.", includes: ["Todas as videoaulas do curso", "Material em PDF", "Exercícios com correção na hora"] },
-    { id: "semestral", name: "Semestral", months: 6, monthlyCents: 14990, pitch: "Um semestre inteiro de preparação.", includes: ["Tudo do mensal", "Simulados mensais", "Certificado de horas"], recommended: true },
-    { id: "anual", name: "Anual", months: 12, monthlyCents: 11990, pitch: "Do primeiro dia de aula até a prova.", includes: ["Tudo do semestral", "Correção de 2 redações por mês", "Plano de estudos até o ENEM"] },
+    { id: "mensal", name: "Mensal", months: 1, monthlyCents: 18990, pitch: "Para começar agora e testar o ritmo.", includes: ["Todas as videoaulas do curso", "Material em PDF", "Exercícios com correção na hora"], sample: true },
+    { id: "semestral", name: "Semestral", months: 6, monthlyCents: 14990, pitch: "Um semestre inteiro de preparação.", includes: ["Tudo do mensal", "Simulados mensais", "Certificado de horas"], recommended: true, sample: true },
+    { id: "anual", name: "Anual", months: 12, monthlyCents: 11990, pitch: "Do primeiro dia de aula até a prova.", includes: ["Tudo do semestral", "Correção de 2 redações por mês", "Plano de estudos até o ENEM"], sample: true },
   ],
   faq: [
     {
@@ -775,9 +781,9 @@ const exatas: Course = {
     },
   ],
   plans: [
-    { id: "mensal", name: "Mensal", months: 1, monthlyCents: 16990, pitch: "Para começar agora e testar o ritmo.", includes: ["Todas as videoaulas do curso", "Listas em três níveis", "Exercícios com correção na hora"] },
-    { id: "semestral", name: "Semestral", months: 6, monthlyCents: 13490, pitch: "Um semestre inteiro de preparação.", includes: ["Tudo do mensal", "Simulados mensais", "Certificado de horas"], recommended: true },
-    { id: "anual", name: "Anual", months: 12, monthlyCents: 10990, pitch: "Do primeiro dia de aula até a prova.", includes: ["Tudo do semestral", "Plantão de dúvidas semanal", "Plano de estudos até o ENEM"] },
+    { id: "mensal", name: "Mensal", months: 1, monthlyCents: 16990, pitch: "Para começar agora e testar o ritmo.", includes: ["Todas as videoaulas do curso", "Listas em três níveis", "Exercícios com correção na hora"], sample: true },
+    { id: "semestral", name: "Semestral", months: 6, monthlyCents: 13490, pitch: "Um semestre inteiro de preparação.", includes: ["Tudo do mensal", "Simulados mensais", "Certificado de horas"], recommended: true, sample: true },
+    { id: "anual", name: "Anual", months: 12, monthlyCents: 10990, pitch: "Do primeiro dia de aula até a prova.", includes: ["Tudo do semestral", "Plantão de dúvidas semanal", "Plano de estudos até o ENEM"], sample: true },
   ],
   faq: [
     {
@@ -1048,9 +1054,9 @@ const humanas: Course = {
     },
   ],
   plans: [
-    { id: "mensal", name: "Mensal", months: 1, monthlyCents: 14990, pitch: "Para começar agora e testar o ritmo.", includes: ["Todas as videoaulas do curso", "Material em PDF", "Exercícios com correção na hora"] },
-    { id: "semestral", name: "Semestral", months: 6, monthlyCents: 11990, pitch: "Um semestre inteiro de preparação.", includes: ["Tudo do mensal", "Tema de redação semanal", "Certificado de horas"], recommended: true },
-    { id: "anual", name: "Anual", months: 12, monthlyCents: 9990, pitch: "Do primeiro dia de aula até a prova.", includes: ["Tudo do semestral", "Correção de 2 redações por mês", "Plano de estudos até o ENEM"] },
+    { id: "mensal", name: "Mensal", months: 1, monthlyCents: 14990, pitch: "Para começar agora e testar o ritmo.", includes: ["Todas as videoaulas do curso", "Material em PDF", "Exercícios com correção na hora"], sample: true },
+    { id: "semestral", name: "Semestral", months: 6, monthlyCents: 11990, pitch: "Um semestre inteiro de preparação.", includes: ["Tudo do mensal", "Tema de redação semanal", "Certificado de horas"], recommended: true, sample: true },
+    { id: "anual", name: "Anual", months: 12, monthlyCents: 9990, pitch: "Do primeiro dia de aula até a prova.", includes: ["Tudo do semestral", "Correção de 2 redações por mês", "Plano de estudos até o ENEM"], sample: true },
   ],
   faq: [
     {

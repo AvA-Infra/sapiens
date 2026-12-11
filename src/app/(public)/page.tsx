@@ -6,24 +6,48 @@ import { CourseNuclei } from "@/components/home/CourseNuclei";
 import { IntroGate } from "@/components/intro/IntroGate";
 import { Counter } from "@/components/motion/Counter";
 import { Button } from "@/components/ui/Button";
-import { courseLabel, courses } from "@/config/courses";
+import { courseLabel, courses, type Course } from "@/config/courses";
 import { whatsappLink } from "@/config/site";
 import { totals, universityRanking } from "@/lib/approved-stats";
 import { formatDate, getPosts } from "@/lib/blog";
-import { cheapestMonthly, courseStats, freeLessons, money } from "@/lib/school/catalog";
+import { cheapestMonthly, consultMessage, courseStats, freeLessons, money, onSale, sellablePlans } from "@/lib/school/catalog";
 
 /**
  * HOME (hub). Na primeira visita da sessão, a entrada animada cobre a página (IntroGate);
  * "Pular" ou escolher um curso fecha a entrada. A home mostra os três cursos como núcleos,
  * a comparação rápida de valores, as aprovações reais, como funciona e o blog.
  */
+/** "a partir de" com o menor preço real; null enquanto os preços do curso são de exemplo. */
+function fromPrice(c: Course) {
+  const cents = cheapestMonthly(c);
+  return cents === null ? null : money(cents);
+}
+
+/** Célula da comparação para plano sem preço real: "Sob consulta", que abre o WhatsApp. */
+function ConsultCell({ course }: { course: Course }) {
+  return (
+    <td data-course={course.id}>
+      <a
+        href={whatsappLink(consultMessage(course))}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="inline-flex min-h-12 items-center gap-2 font-semibold text-navy-900 hover:text-primary"
+      >
+        <MessageCircle className="size-4 text-primary" aria-hidden /> Sob consulta
+      </a>
+    </td>
+  );
+}
+
 export default function HomePage() {
   const nuclei = courses.map((c) => {
     const st = courseStats(c);
-    return { id: c.id, name: courseLabel(c), pending: !!c.brandPending, promise: c.promise, color: c.color, lessons: st.lessons, hours: st.hours, from: money(cheapestMonthly(c)) };
+    return { id: c.id, name: courseLabel(c), pending: !!c.brandPending, promise: c.promise, color: c.color, lessons: st.lessons, hours: st.hours, from: fromPrice(c) };
   });
   const posts = getPosts().slice(0, 3);
-  const plans = ["mensal", "semestral", "anual"] as const;
+  // Só as linhas de plano que algum curso vende com preço real; os de exemplo (sample) ficam "sob consulta".
+  const plans = (["mensal", "semestral", "anual"] as const).filter((pid) => courses.some((c) => sellablePlans(c).some((p) => p.id === pid)));
+  const anyOnSale = courses.some(onSale);
 
   return (
     <>
@@ -60,9 +84,7 @@ export default function HomePage() {
               Os cursos, lado a lado
             </h2>
             <p className="text-ink-soft lg:justify-self-end lg:text-right">
-              Preço por mês em cada plano. O plano semestral é o recomendado.
-              <br />
-              <span className="text-sm">Valores de exemplo do protótipo.</span>
+              {anyOnSale ? "Preço por mês em cada plano. O plano semestral é o recomendado." : "Valores sob consulta: fale com a equipe no WhatsApp."}
             </p>
           </div>
 
@@ -93,7 +115,8 @@ export default function HomePage() {
                       {pid === "semestral" && <span className="ml-2 text-sm font-normal text-ink-soft">recomendado</span>}
                     </th>
                     {courses.map((c) => {
-                      const p = c.plans.find((x) => x.id === pid)!;
+                      const p = sellablePlans(c).find((x) => x.id === pid);
+                      if (!p) return <ConsultCell key={c.id} course={c} />;
                       return (
                         <td key={c.id} data-course={c.id}>
                           <Link
@@ -111,6 +134,14 @@ export default function HomePage() {
                     })}
                   </tr>
                 ))}
+                {plans.length === 0 && (
+                  <tr>
+                    <th scope="row" className="font-semibold text-navy-900">Valores</th>
+                    {courses.map((c) => (
+                      <ConsultCell key={c.id} course={c} />
+                    ))}
+                  </tr>
+                )}
                 <tr>
                   <th scope="row" className="font-semibold text-navy-900">Conteúdo</th>
                   {courses.map((c) => {
@@ -202,7 +233,7 @@ export default function HomePage() {
             </h2>
             <ol className="mt-12 grid gap-10">
               {[
-                { t: "Escolha o curso e o plano", d: "Compare os valores acima ou entre na página do curso. Antes, assista às aulas grátis." },
+                { t: "Escolha o curso e o plano", d: anyOnSale ? "Compare os valores acima ou entre na página do curso. Antes, assista às aulas grátis." : "Entre na página do curso e assista às aulas grátis. Os valores, a equipe passa no WhatsApp." },
                 { t: "Crie a conta e pague", d: "Nome, e-mail e senha. Pix libera na hora; cartão em até 12 vezes nos planos longos." },
                 { t: "Comece de onde quiser", d: "A área do aluno abre na hora, com o curso inteiro, o material em PDF e os exercícios." },
               ].map((s, i) => (
@@ -218,7 +249,7 @@ export default function HomePage() {
               ))}
             </ol>
             <div className="mt-12 flex flex-wrap gap-3" data-reveal>
-              <Button href="/matricula" size="lg">
+              <Button href={anyOnSale ? "/matricula" : whatsappLink("Olá! Quero me matricular. Quais são os valores dos cursos?")} size="lg">
                 Quero me matricular <ArrowRight className="nudge size-5" aria-hidden />
               </Button>
               <Button href="/entrar" variant="ghost" size="lg">

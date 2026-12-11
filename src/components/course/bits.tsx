@@ -1,9 +1,28 @@
 import Link from "next/link";
 import type { CSSProperties } from "react";
-import { Check, ChevronDown } from "lucide-react";
+import { Check, ChevronDown, MessageCircle } from "lucide-react";
+import { Button } from "@/components/ui/Button";
 import type { Course, CourseId, Faq } from "@/config/courses";
+import { whatsappLink } from "@/config/site";
 import { cn } from "@/lib/cn";
-import { money, planSaving, planTotal } from "@/lib/school/catalog";
+import { consultMessage, enrollHref, money, planSaving, planTotal, sellablePlans } from "@/lib/school/catalog";
+
+/** No lugar dos planos, enquanto os preços do curso são de exemplo: valores e matrícula pelo WhatsApp. */
+export function ConsultPrices({ course, id }: { course: Course; id?: string }) {
+  return (
+    <div id={id} className="flex flex-col gap-6 rounded-3xl bg-surface p-7 sm:p-10 lg:flex-row lg:items-center lg:justify-between">
+      <div>
+        <p className="font-display text-3xl font-bold text-navy-900 sm:text-4xl">Valores sob consulta</p>
+        <p className="mt-3 max-w-xl text-ink-soft">
+          Fale com a equipe no WhatsApp para saber os valores e as formas de pagamento do curso de {course.name}.
+        </p>
+      </div>
+      <Button href={whatsappLink(consultMessage(course))} variant="whatsapp" size="lg" className="shrink-0">
+        <MessageCircle className="size-5" aria-hidden /> Falar no WhatsApp
+      </Button>
+    </div>
+  );
+}
 
 /** Iniciais do nome (até duas letras). */
 export const initials = (name: string) =>
@@ -57,9 +76,11 @@ export function FaqAccordion({ items }: { items: Faq[] }) {
  * Cada botão já leva para a matrícula com o curso e o plano escolhidos.
  */
 export function PlansTable({ course, id }: { course: Course; id?: string }) {
+  const plans = sellablePlans(course);
+  if (plans.length === 0) return <ConsultPrices course={course} id={id} />;
   return (
-    <div id={id} className="grid items-stretch gap-4 lg:grid-cols-3">
-      {course.plans.map((p, i) => {
+    <div id={id} className={cn("grid items-stretch gap-4", plans.length === 3 ? "lg:grid-cols-3" : plans.length === 2 && "lg:grid-cols-2")}>
+      {plans.map((p, i) => {
         const featured = Boolean(p.recommended);
         const saving = planSaving(course, p);
         return (
@@ -100,7 +121,7 @@ export function PlansTable({ course, id }: { course: Course; id?: string }) {
             </ul>
             <div className="mt-auto pt-10">
             <Link
-              href={`/matricula?curso=${course.id}&plano=${p.id}`}
+              href={enrollHref(course, p.id)}
               className={cn(
                 "btn-press flex min-h-14 items-center justify-center rounded-full px-6 font-semibold",
                 featured

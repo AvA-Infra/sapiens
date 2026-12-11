@@ -10,6 +10,7 @@ import { Button } from "@/components/ui/Button";
 import { courseLabel, courses, getCourse, type CourseId } from "@/config/courses";
 import { whatsappLink } from "@/config/site";
 import { cn } from "@/lib/cn";
+import { enrollHref } from "@/lib/school/catalog";
 import { chooseCourse, courseFromPath, useChosenCourse } from "@/lib/school/choice";
 import { currentEnrollment, useSchool } from "@/lib/school/store";
 import { firstName } from "@/lib/demo/store";
@@ -147,7 +148,7 @@ export function Header() {
   const [open, setOpen] = useState(false);
   const sheetRef = useRef<HTMLDivElement>(null);
   const course = getCourse(current);
-  const enrollHref = current ? `/matricula?curso=${current}` : "/matricula";
+  const enrollTo = course ? enrollHref(course) : "/matricula";
 
   // Fecha o menu ao trocar de página (ajuste de estado durante o render, sem efeito).
   const [lastPath, setLastPath] = useState(pathname);
@@ -221,7 +222,7 @@ export function Header() {
           <div className="ml-auto hidden items-center gap-2 lg:flex">
             <ThemeToggle className="max-xl:hidden" />
             <AccountAction />
-            <Button href={enrollHref} size="sm" className="whitespace-nowrap">
+            <Button href={enrollTo} size="sm" className="whitespace-nowrap">
               Matricule-se
             </Button>
           </div>
@@ -303,7 +304,7 @@ export function Header() {
           })}
         </ul>
         <div className="menu-item mt-8 grid gap-3 sm:grid-cols-2" style={{ "--i": 10 } as CSSProperties}>
-          <Button href={enrollHref} size="lg">
+          <Button href={enrollTo} size="lg">
             Quero me matricular
           </Button>
           <Button href="/entrar" variant="secondary" size="lg">

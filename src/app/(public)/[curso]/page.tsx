@@ -13,7 +13,7 @@ import { Button } from "@/components/ui/Button";
 import { approved } from "@/config/content";
 import { belongsTo, courseLabel, courses, getCourse } from "@/config/courses";
 import { whatsappLink } from "@/config/site";
-import { cheapestMonthly, courseStats, freeLessons, money } from "@/lib/school/catalog";
+import { cheapestMonthly, courseStats, enrollHref, freeLessons, money, onSale, realTestimonials } from "@/lib/school/catalog";
 import { pageMetadata } from "@/lib/seo";
 
 // Os três cursos são pré-renderizados no build (generateStaticParams); curso desconhecido vira 404.
@@ -39,8 +39,11 @@ export default async function CoursePage({ params }: PageProps<"/[curso]">) {
   const free = freeLessons(course);
   const mine = approved.filter((a) => belongsTo(course, a.course)).sort((a, b) => (b.year ?? 0) - (a.year ?? 0));
   const institutions = new Set(mine.flatMap((a) => a.university.split(/\s+e\s+/))).size;
-  const from = money(cheapestMonthly(course));
-  const enroll = `/matricula?curso=${course.id}`;
+  const cheapest = cheapestMonthly(course);
+  const from = cheapest === null ? null : money(cheapest);
+  const selling = onSale(course);
+  const enroll = enrollHref(course);
+  const testimonials = realTestimonials(course);
 
   return (
     <div data-course={course.id} className="has-buybar">
@@ -68,7 +71,15 @@ export default async function CoursePage({ params }: PageProps<"/[curso]">) {
               </Button>
             </div>
             <p className="rise mt-5 text-sm text-ink-soft" style={{ "--d": "0.26s" } as CSSProperties}>
-              A partir de <strong className="num text-navy-900">{from}/mês</strong> no plano anual. 7 dias para desistir com reembolso.
+              {from ? (
+                <>
+                  A partir de <strong className="num text-navy-900">{from}/mês</strong>. 7 dias para desistir com reembolso.
+                </>
+              ) : (
+                <>
+                  <strong className="text-navy-900">Valores sob consulta</strong> pelo WhatsApp.
+                </>
+              )}
             </p>
 
             <dl className="rise mt-12 grid max-w-xl grid-cols-2 gap-x-6 gap-y-6 sm:grid-cols-4" style={{ "--d": "0.32s" } as CSSProperties}>
@@ -234,14 +245,15 @@ export default async function CoursePage({ params }: PageProps<"/[curso]">) {
         </section>
       )}
 
-      {/* 7. Depoimentos */}
+      {/* 7. Depoimentos: só os reais (sample: false); sem nenhum, a seção não aparece */}
+      {testimonials.length > 0 && (
       <section aria-labelledby="depoimentos-titulo" className="bg-soft/70 py-section">
         <div className="container-site grid gap-10 lg:grid-cols-[1.3fr_1fr] lg:items-center lg:gap-16">
           <div>
             <h2 id="depoimentos-titulo" className="text-title text-navy-900" data-reveal>
               O que dizem os alunos
             </h2>
-            {course.testimonials.map((t, i) => (
+            {testimonials.map((t, i) => (
               <figure key={t.id} data-reveal style={{ "--i": i + 1 } as CSSProperties} className={i === 0 ? "mt-10" : "mt-8 border-t border-line pt-8"}>
                 {i === 0 && <Quote className="mb-4 size-8 text-primary" aria-hidden />}
                 <blockquote className={i === 0 ? "font-display text-2xl font-semibold leading-snug text-navy-900 sm:text-3xl" : "text-lg text-ink"}>
@@ -252,13 +264,13 @@ export default async function CoursePage({ params }: PageProps<"/[curso]">) {
                 </figcaption>
               </figure>
             ))}
-            <p className="mt-8 text-sm text-ink-soft">Depoimentos ilustrativos do protótipo, a serem trocados pelos reais e autorizados.</p>
           </div>
           <div className="relative aspect-[4/5] overflow-hidden rounded-3xl" data-reveal style={{ "--i": 2 } as CSSProperties}>
             <Image src={course.images.third} alt={course.images.thirdAlt} fill sizes="(min-width: 1024px) 40vw, 100vw" className="object-cover" />
           </div>
         </div>
       </section>
+      )}
 
       {/* 8. Planos e valores */}
       <section id="planos" aria-labelledby="planos-titulo" className={`tex-${course.id} scroll-mt-20 py-section`}>
@@ -268,9 +280,9 @@ export default async function CoursePage({ params }: PageProps<"/[curso]">) {
               Planos e valores
             </h2>
             <p className="text-ink-soft lg:justify-self-end lg:text-right">
-              Os três planos liberam o curso inteiro de {course.name}. Muda o tempo de acesso e o que vem junto.
-              <br />
-              <span className="text-sm">Valores de exemplo do protótipo.</span>
+              {selling
+                ? `Todos os planos liberam o curso inteiro de ${course.name}. Muda o tempo de acesso e o que vem junto.`
+                : `O curso inteiro de ${course.name}, com videoaulas, material e exercícios.`}
             </p>
           </div>
           <PlansTable course={course} />
@@ -300,7 +312,9 @@ export default async function CoursePage({ params }: PageProps<"/[curso]">) {
           </h2>
           <div data-reveal style={{ "--i": 1 } as CSSProperties}>
             <p className="text-lg text-on-primary/85">
-              Escolha o plano, crie a sua conta e comece a assistir hoje. Pix libera na hora.
+              {selling
+                ? "Escolha o plano, crie a sua conta e comece a assistir hoje. Pix libera na hora."
+                : "Fale com a equipe no WhatsApp: a gente passa os valores e faz a sua matrícula."}
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Link
@@ -309,6 +323,7 @@ export default async function CoursePage({ params }: PageProps<"/[curso]">) {
               >
                 Quero me matricular <ArrowRight className="nudge size-5" aria-hidden />
               </Link>
+              {selling && (
               <a
                 href={whatsappLink(course.whatsapp)}
                 target="_blank"
@@ -317,6 +332,7 @@ export default async function CoursePage({ params }: PageProps<"/[curso]">) {
               >
                 <MessageCircle className="size-5" aria-hidden /> WhatsApp
               </a>
+              )}
             </div>
           </div>
         </div>
@@ -328,7 +344,7 @@ export default async function CoursePage({ params }: PageProps<"/[curso]">) {
           <p className="text-sm leading-tight text-ink-soft">
             {courseLabel(course)}
             <br />
-            <strong className="num text-base text-navy-900">a partir de {from}/mês</strong>
+            <strong className="num text-base text-navy-900">{from ? `a partir de ${from}/mês` : "Valores sob consulta"}</strong>
           </p>
           <Button href={enroll} size="sm">
             Matricular

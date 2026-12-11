@@ -17,7 +17,8 @@ export type NucleusData = {
   color: string;
   lessons: number;
   hours: number;
-  from: string;
+  /** Menor preço mensal real; null = valores sob consulta. */
+  from: string | null;
 };
 
 /**
@@ -63,7 +64,7 @@ export function CourseNuclei({ items }: { items: NucleusData[] }) {
               </span>
               {n.pending ? <span className="mt-1 block text-sm font-semibold text-ink-soft">Nome do curso a definir</span> : null}
               <span className="mt-1 block text-ink-soft">{n.promise}</span>
-              <span className="num mt-3 block text-sm font-semibold text-primary">a partir de {n.from}/mês</span>
+              <span className="num mt-3 block text-sm font-semibold text-primary">{n.from ? `a partir de ${n.from}/mês` : "Valores sob consulta"}</span>
             </span>
           </Link>
         </li>

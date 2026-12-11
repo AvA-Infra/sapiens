@@ -10,11 +10,12 @@ import { cn } from "@/lib/cn";
 import { firstName } from "@/lib/demo/store";
 import { DEMO_ACCOUNT, demoSignIn, demoSignInAsDemo, demoSignUp } from "@/lib/demo/account";
 import { installmentLabel } from "@/lib/money";
-import { getCourse, getPlan, money, planSaving } from "@/lib/school/catalog";
+import { getCourse, getSellablePlan, money, planSaving, sellablePlans } from "@/lib/school/catalog";
 import { chooseCourse } from "@/lib/school/choice";
 import { chargeNow, checkout, maxInstallments, type PixCharge } from "@/lib/school/payments";
 import { signOutDemo, syncAccessCookie, useSchool, type Enrollment, type Payment } from "@/lib/school/store";
 import { CardForm, cardErrors, emptyCard, type CardData } from "@/components/demo/checkout/CardForm";
+import { ConsultPrices } from "@/components/course/bits";
 import { PixQr } from "@/components/demo/PixQr";
 import { CopyField, Field } from "@/components/demo/ui";
 import { Button } from "@/components/ui/Button";
@@ -143,7 +144,8 @@ function StepPlan({
   onNext,
 }: {
   course: Course;
-  plan: Plan;
+  /** null: curso sem preço real (sob consulta), sem planos nem botão de continuar. */
+  plan: Plan | null;
   onCourse: (id: CourseId) => void;
   onPlan: (id: Plan["id"]) => void;
   onNext: () => void;
@@ -187,10 +189,12 @@ function StepPlan({
         </div>
       </fieldset>
 
+      {plan ? (
+      <>
       <fieldset>
         <legend className="font-display text-xl font-bold text-ink">Qual plano?</legend>
         <div className="mt-4 space-y-3">
-          {course.plans.map((p) => {
+          {sellablePlans(course).map((p) => {
             const on = p.id === plan.id;
             const saving = planSaving(course, p);
             return (
@@ -229,12 +233,15 @@ function StepPlan({
             );
           })}
         </div>
-        <p className="mt-3 text-sm text-ink-soft">Valores de exemplo do protótipo.</p>
       </fieldset>
 
       <Button type="button" size="lg" onClick={onNext} className="w-full sm:w-auto">
         Continuar com {course.name} {plan.name.toLowerCase()}
       </Button>
+      </>
+      ) : (
+        <ConsultPrices course={course} />
+      )}
     </div>
   );
 }
@@ -719,8 +726,9 @@ export function EnrollFlow({ initialCourse, initialPlan }: { initialCourse: stri
   const { ready, user } = useSchool();
   const [courseId, setCourseId] = useState<CourseId>(() => getCourse(initialCourse)?.id ?? "biomedicas");
   const course = getCourse(courseId)!;
-  const [planId, setPlanId] = useState<Plan["id"]>(() => getPlan(course, initialPlan).id);
-  const plan = getPlan(course, planId);
+  const [planId, setPlanId] = useState<Plan["id"]>(() => getSellablePlan(course, initialPlan)?.id ?? "semestral");
+  // null: o curso está sob consulta (preços de exemplo). A matrícula fica na etapa 1, com o WhatsApp.
+  const plan = getSellablePlan(course, planId);
   const [step, setStep] = useState<Step>(1);
   const [paid, setPaid] = useState<{ payment: Payment; enrollment: Enrollment } | null>(null);
   const top = useRef<HTMLDivElement>(null);
@@ -743,12 +751,12 @@ export function EnrollFlow({ initialCourse, initialPlan }: { initialCourse: stri
     setCourseId(id);
     chooseCourse(id);
     const c = getCourse(id)!;
-    setPlanId(getPlan(c, planId).id);
+    setPlanId(getSellablePlan(c, planId)?.id ?? planId);
   }
 
   const t = titles[step];
   let body: ReactNode;
-  if (step === 1) body = <StepPlan course={course} plan={plan} onCourse={pickCourse} onPlan={setPlanId} onNext={() => go(ready && user ? 3 : 2)} />;
+  if (step === 1 || !plan) body = <StepPlan course={course} plan={plan} onCourse={pickCourse} onPlan={setPlanId} onNext={() => go(ready && user ? 3 : 2)} />;
   else if (step === 2 || (step === 3 && ready && !user)) body = <StepAccount onDone={() => go(3)} />;
   else if (step === 3)
     body = (
@@ -789,7 +797,7 @@ export function EnrollFlow({ initialCourse, initialPlan }: { initialCourse: stri
               <div className="mt-9">{body}</div>
             </div>
             <div className="lg:sticky lg:top-[calc(var(--nav-h)+2rem)] lg:self-start">
-              <Summary course={course} plan={plan} compact={step === 3} />
+              {plan && <Summary course={course} plan={plan} compact={step === 3} />}
             </div>
           </div>
         )}
