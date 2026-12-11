@@ -25,41 +25,46 @@ export function LogoMark({ className, title }: { className?: string; title?: str
   );
 }
 
+/** Medidas do design original (nome em caixa alta e linha de apoio fina embaixo). */
 const sizes = {
-  sm: { mark: "size-9", top: "text-[0.62rem]", main: "text-[1.3rem]" },
-  md: { mark: "size-11", top: "text-[0.7rem]", main: "text-[1.6rem]" },
-  lg: { mark: "size-14", top: "text-[0.85rem]", main: "text-[2.1rem]" },
+  sm: { mark: "size-10", name: "text-[1.2rem]", tag: "text-[0.5rem]" },
+  md: { mark: "size-12", name: "text-[1.45rem]", tag: "text-[0.58rem]" },
+  lg: { mark: "size-16", name: "text-[2.1rem]", tag: "text-[0.64rem]" },
 } as const;
 
 /**
- * Símbolo + nome. `compact`: o nome recolhe (com mola) e fica só o símbolo (navbar ao rolar).
+ * Símbolo + nome, no formato do design original: nome em caixa alta e a linha de apoio embaixo. `compact`: o nome recolhe (com mola) e fica só o símbolo (navbar ao rolar).
  * O nome continua no HTML (só recortado), então o link segue com o mesmo nome acessível.
  */
 export function Logo({
   className,
   size = "md",
   compact = false,
+  tag = brand.logo.tagline,
 }: {
   className?: string;
   size?: keyof typeof sizes;
   compact?: boolean;
-  /** Mantido por compatibilidade; o logo do PISM não usa linha de baixo. */
+  /** Mantido por compatibilidade. */
   priority?: boolean;
+  /** Linha de baixo do logo (ex.: "Área do aluno"). */
   tag?: string;
 }) {
   const s = sizes[size];
   return (
     <span className={cn("inline-flex items-center text-navy-900", className)}>
-      <LogoMark className={s.mark} />
+      <span className="inline-flex shrink-0 drop-shadow-[0_1px_3px_rgb(27_155_224/0.3)] dark:drop-shadow-none">
+        <LogoMark className={s.mark} />
+      </span>
       <span
         className={cn(
           "logo-word grid transition-[grid-template-columns,opacity,margin] duration-500 ease-[var(--ease-spring)]",
-          compact ? "ml-0 grid-cols-[0fr] opacity-0" : "ml-2.5 grid-cols-[1fr] opacity-100",
+          compact ? "ml-0 grid-cols-[0fr] opacity-0" : "ml-3 grid-cols-[1fr] opacity-100",
         )}
       >
         <span className="flex min-w-0 flex-col overflow-hidden whitespace-nowrap leading-none">
-          <span className={cn("font-semibold uppercase tracking-[0.2em] text-brand", s.top)}>{brand.logo.top}</span>
-          <span className={cn("font-display font-extrabold tracking-[-0.02em]", s.main)}>{brand.logo.main}</span>
+          <span className={cn("font-display font-bold uppercase tracking-[0.04em]", s.name)}>{brand.name}</span>
+          <span className={cn("mt-1 whitespace-nowrap font-semibold uppercase tracking-[0.18em] text-brand", s.tag)}>{tag}</span>
         </span>
       </span>
     </span>

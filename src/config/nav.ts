@@ -1,7 +1,6 @@
 /** Menu principal do site público (navbar e menu do celular). */
 export const nav = [
   { href: "/pism", label: "O PISM" },
-  { href: "/#turmas", label: "Turmas" },
   { href: "/calculadora-pism", label: "Calculadora" },
   { href: "/quem-cursa-aprova", label: "Aprovados" },
   { href: "/duvidas", label: "Dúvidas" },

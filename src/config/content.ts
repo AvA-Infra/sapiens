@@ -87,12 +87,13 @@ export const isPlaceholder = (s: string) => s.includes("[PREENCHER");
    A data da próxima prova e as notas máximas da calculadora ficam no painel do admin (Configurações).
 ============================================================================================= */
 
-export type PismModule = { n: 1 | 2 | 3; name: string; year: string; weight: number; text: string };
+/** `color`: cor do módulo no design (a mesma de [data-module] no globals.css), usada na abertura animada. */
+export type PismModule = { n: 1 | 2 | 3; name: string; year: string; weight: number; text: string; color: string };
 
 export const pismModules: PismModule[] = [
-  { n: 1, name: "Módulo I", year: "1º ano do ensino médio", weight: 2, text: "A primeira prova já entra na sua pontuação final. Começar bem aqui alivia os próximos anos." },
-  { n: 2, name: "Módulo II", year: "2º ano do ensino médio", weight: 3, text: "O peso aumenta. É o ano de consolidar a base e corrigir o que ficou para trás no Módulo I." },
-  { n: 3, name: "Módulo III", year: "3º ano do ensino médio", weight: 5, text: "O maior peso da conta. A reta final decide a vaga, por isso chegar com folga faz diferença." },
+  { n: 1, name: "Módulo I", year: "1º ano do ensino médio", weight: 2, text: "A primeira prova já entra na sua pontuação final. Começar bem aqui alivia os próximos anos.", color: "#0b7563" },
+  { n: 2, name: "Módulo II", year: "2º ano do ensino médio", weight: 3, text: "O peso aumenta. É o ano de consolidar a base e corrigir o que ficou para trás no Módulo I.", color: "#1f4fbf" },
+  { n: 3, name: "Módulo III", year: "3º ano do ensino médio", weight: 5, text: "O maior peso da conta. A reta final decide a vaga, por isso chegar com folga faz diferença.", color: "#b0412b" },
 ];
 
 export const pismGuide = {

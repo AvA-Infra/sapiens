@@ -2,18 +2,82 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useRef, useState, type CSSProperties } from "react";
-import { KeyRound, LogIn, Menu, MessageCircle, X } from "lucide-react";
+import { useEffect, useId, useRef, useState, type CSSProperties } from "react";
+import { ArrowUpRight, ChevronDown, KeyRound, LogIn, Menu, MessageCircle, X } from "lucide-react";
 import { Logo } from "@/components/brand/Logo";
 import { ThemeToggle } from "@/components/theme/ThemeToggle";
 import { Button } from "@/components/ui/Button";
 import { brand } from "@/config/brand";
+import { pismModules } from "@/config/content";
 import { nav } from "@/config/nav";
 import { whatsappLink } from "@/config/site";
 import { cn } from "@/lib/cn";
 
 const isActive = (pathname: string, href: string) =>
   !href.includes("#") && (pathname === href || pathname.startsWith(`${href}/`));
+
+/** Bolinha na cor do módulo (data-module define a cor). */
+function Dot({ n, className }: { n: number; className?: string }) {
+  return <span data-module={n} aria-hidden className={cn("inline-block size-2.5 shrink-0 rounded-full bg-primary", className)} />;
+}
+
+/**
+ * Seletor de módulo: o seletor de vidro do design original (que lá escolhia o curso). Abre a lista dos
+ * três módulos do PISM e leva à turma de cada um na home.
+ */
+function ModuleSelect() {
+  const [open, setOpen] = useState(false);
+  const ref = useRef<HTMLDivElement>(null);
+  const listId = useId();
+
+  useEffect(() => {
+    if (!open) return;
+    const onDown = (e: PointerEvent) => !ref.current?.contains(e.target as Node) && setOpen(false);
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    document.addEventListener("pointerdown", onDown);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("pointerdown", onDown);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [open]);
+
+  return (
+    <div ref={ref} className="relative">
+      <button
+        type="button"
+        aria-expanded={open}
+        aria-controls={listId}
+        onClick={() => setOpen((o) => !o)}
+        className="btn glass flex h-10 items-center gap-2.5 whitespace-nowrap rounded-[12px] px-4 text-[0.95rem] font-semibold text-navy-900 hover:text-primary"
+      >
+        <span className="xl:hidden">Módulos</span>
+        <span className="max-xl:hidden">Escolha o módulo</span>
+        <ChevronDown className={cn("size-4 transition-transform duration-300", open && "rotate-180")} aria-hidden />
+      </button>
+      <div id={listId} hidden={!open} className="glass glass-strong absolute left-1/2 top-[calc(100%+0.75rem)] w-[23rem] -translate-x-1/2 rounded-[20px] p-2">
+        <ul>
+          {pismModules.map((m) => (
+            <li key={m.n} data-module={m.n}>
+              <Link href={`/#turma-${m.n}`} onClick={() => setOpen(false)} className="group flex items-start gap-3 rounded-xl px-3 py-3 hover:bg-tint">
+                <Dot n={m.n} className="mt-2" />
+                <span className="min-w-0 flex-1">
+                  <span className="flex items-center justify-between font-display text-lg font-bold text-navy-900 group-hover:text-primary">
+                    {m.name}
+                    <ArrowUpRight className="nudge size-4 text-ink-soft" aria-hidden />
+                  </span>
+                  <span className="block text-sm text-ink-soft">
+                    {m.year} · peso {m.weight}
+                  </span>
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  );
+}
 
 function useScrolled(at = 8) {
   const [scrolled, setScrolled] = useState(false);
@@ -61,11 +125,12 @@ export function Header() {
       <div className={cn("nav-shell glass", open && "!bg-paper")} data-scrolled={scrolled || open} style={{ borderRadius: 0 }}>
         <div className="mx-auto flex h-[var(--nav-h)] max-w-[90rem] items-center gap-4 px-4 sm:px-6 lg:px-8">
           <Link href="/" aria-label={`${brand.name}, página inicial`} className="shrink-0 rounded-xl">
-            <Logo size="sm" compact={scrolled && !open} className="max-lg:[&_.logo-word]:!ml-2.5 max-lg:[&_.logo-word]:!grid-cols-[1fr] max-lg:[&_.logo-word]:!opacity-100" />
+            <Logo size="sm" compact={scrolled && !open} className="lg:max-xl:[&_.logo-word]:!ml-0 lg:max-xl:[&_.logo-word]:!grid-cols-[0fr] lg:max-xl:[&_.logo-word]:!opacity-0 max-lg:[&_.logo-word]:!ml-2.5 max-lg:[&_.logo-word]:!grid-cols-[1fr] max-lg:[&_.logo-word]:!opacity-100" />
           </Link>
 
           <nav aria-label="Principal" className="ml-4 hidden flex-1 items-center lg:flex">
-            <ul className="flex items-center">
+            <ModuleSelect />
+            <ul className="ml-3 flex items-center">
               {nav.map((l) => {
                 const on = isActive(pathname, l.href);
                 return (
@@ -74,7 +139,7 @@ export function Header() {
                       href={l.href}
                       aria-current={on ? "page" : undefined}
                       className={cn(
-                        "relative flex h-10 items-center rounded-full px-3 text-[0.95rem] font-semibold transition-colors",
+                        "relative flex h-10 items-center whitespace-nowrap rounded-full px-2 text-[0.95rem] font-semibold transition-colors xl:px-3",
                         on ? "text-navy-900" : "text-ink-soft hover:text-navy-900",
                       )}
                     >
@@ -82,7 +147,7 @@ export function Header() {
                       <span
                         aria-hidden
                         className={cn(
-                          "absolute inset-x-3 -bottom-0.5 h-0.5 origin-left rounded-full bg-primary transition-transform duration-300",
+                          "absolute inset-x-2 -bottom-0.5 h-0.5 origin-left xl:inset-x-3 rounded-full bg-primary transition-transform duration-300",
                           on ? "scale-x-100" : "scale-x-0",
                         )}
                       />
@@ -94,20 +159,20 @@ export function Header() {
           </nav>
 
           <div className="ml-auto hidden items-center gap-1.5 lg:flex">
-            <ThemeToggle className="max-xl:hidden" />
-            <Button href="/entrar" variant="ghost" size="sm" className="px-3">
+            <ThemeToggle className="max-2xl:hidden" />
+            <Button href="/entrar" variant="ghost" size="sm" className="whitespace-nowrap px-3">
               <LogIn className="size-4" aria-hidden /> Entrar
             </Button>
-            <Button href="/ativar" variant="secondary" size="sm" className="px-3">
-              <KeyRound className="size-4" aria-hidden /> Ativar acesso
+            <Button href="/ativar" variant="secondary" size="sm" className="whitespace-nowrap px-3">
+              <KeyRound className="size-4" aria-hidden /> <span className="max-2xl:sr-only">Ativar acesso</span>
             </Button>
-            <Button href={whatsappLink()} size="sm">
+            <Button href={whatsappLink()} size="sm" className="whitespace-nowrap">
               Quero me matricular
             </Button>
           </div>
 
           <div className="ml-auto flex items-center gap-1.5 lg:hidden">
-            <Button href="/entrar" variant="ghost" size="sm" className="px-3 max-[359px]:hidden">
+            <Button href="/entrar" variant="ghost" size="sm" className="px-3 max-[419px]:hidden">
               Entrar
             </Button>
             <button
@@ -131,11 +196,29 @@ export function Header() {
         hidden={!open}
         className="menu-sheet fixed inset-x-0 bottom-0 top-[var(--nav-h)] overflow-y-auto bg-paper px-4 pb-10 pt-6 sm:px-6 lg:hidden"
       >
-        <ul className="grid">
+        <p className="menu-item text-sm font-semibold text-ink-soft" style={{ "--i": 0 } as CSSProperties}>
+          Módulos
+        </p>
+        <ul className="mt-3 grid gap-2">
+          {pismModules.map((m, i) => (
+            <li key={m.n} data-module={m.n} className="menu-item" style={{ "--i": i + 1 } as CSSProperties}>
+              <Link href={`/#turma-${m.n}`} onClick={() => setOpen(false)} className="flex items-center gap-4 rounded-2xl bg-surface px-4 py-4 text-navy-900">
+                <span className="size-3 rounded-full bg-primary" aria-hidden />
+                <span className="flex-1">
+                  <span className="block font-display text-2xl font-bold">{m.name}</span>
+                  <span className="block text-sm text-ink-soft">
+                    {m.year} · peso {m.weight}
+                  </span>
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+        <ul className="mt-8 grid">
           {[{ href: "/", label: "Início" }, ...nav].map((l, i) => {
             const on = l.href === "/" ? pathname === "/" : isActive(pathname, l.href);
             return (
-              <li key={l.href} className="menu-item" style={{ "--i": i } as CSSProperties}>
+              <li key={l.href} className="menu-item" style={{ "--i": i + 4 } as CSSProperties}>
                 <Link
                   href={l.href}
                   onClick={() => setOpen(false)}
@@ -151,7 +234,7 @@ export function Header() {
             );
           })}
         </ul>
-        <div className="menu-item mt-8 grid gap-3 sm:grid-cols-2" style={{ "--i": 8 } as CSSProperties}>
+        <div className="menu-item mt-8 grid gap-3 sm:grid-cols-2" style={{ "--i": 12 } as CSSProperties}>
           <Button href={whatsappLink()} size="lg">
             <MessageCircle className="size-5" aria-hidden /> Quero me matricular
           </Button>
@@ -162,7 +245,7 @@ export function Header() {
             <LogIn className="size-5" aria-hidden /> Já tenho conta: entrar
           </Button>
         </div>
-        <div className="menu-item mt-8 flex justify-center" style={{ "--i": 9 } as CSSProperties}>
+        <div className="menu-item mt-8 flex justify-center" style={{ "--i": 13 } as CSSProperties}>
           <ThemeToggle />
         </div>
       </div>
