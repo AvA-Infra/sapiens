@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useNow } from "@/lib/use-now";
 import { cn } from "@/lib/cn";
 
 const parts = (ms: number) => {
@@ -26,12 +26,7 @@ export function Countdown({
   compact?: boolean;
   tone?: "light" | "deep";
 }) {
-  const [now, setNow] = useState<number | null>(null);
-  useEffect(() => {
-    setNow(Date.now());
-    const t = setInterval(() => setNow(Date.now()), 1000);
-    return () => clearInterval(t);
-  }, []);
+  const now = useNow(1000);
   if (!target) return null;
   const end = new Date(target).getTime();
   if (Number.isNaN(end) || (now !== null && end <= now)) return null;

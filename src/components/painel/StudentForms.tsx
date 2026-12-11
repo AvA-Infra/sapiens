@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useActionState, useState } from "react";
 import { Check, Copy, MessageCircle } from "lucide-react";
 import { ActionForm, ErrorsProvider, Field } from "@/components/painel/forms";
@@ -96,12 +97,14 @@ export function NewStudentForm({ turmas, defaults }: { turmas: Turma[]; defaults
       <div className="space-y-4">
         <TokenReveal state={state} />
         <div className="flex flex-wrap gap-3">
+          {/* Recarrega de propósito: volta o formulário ao estado inicial. */}
+          {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
           <a href="/painel/alunos/novo" className="inline-flex min-h-11 items-center rounded-xl bg-primary px-5 font-semibold text-on-primary">
             Cadastrar outro aluno
           </a>
-          <a href={`/painel/alunos/${state.acessoId}`} className="inline-flex min-h-11 items-center rounded-xl border border-line px-5 font-semibold">
+          <Link href={`/painel/alunos/${state.acessoId}`} className="inline-flex min-h-11 items-center rounded-xl border border-line px-5 font-semibold">
             Ver ficha do aluno
-          </a>
+          </Link>
         </div>
       </div>
     );

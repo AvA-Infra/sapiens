@@ -1,7 +1,8 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef } from "react";
+import { useNow } from "@/lib/use-now";
 
 type Status = "agendada" | "ao_vivo" | "encerrada";
 const statusAt = (inicio: string, dur: number, now: number): Status => {
@@ -17,19 +18,14 @@ const statusAt = (inicio: string, dur: number, now: number): Status => {
  */
 export function LiveBadge({ inicio, duracao, refresh = false }: { inicio: string; duracao: number; refresh?: boolean }) {
   const router = useRouter();
-  const [now, setNow] = useState<number | null>(null);
-  useEffect(() => {
-    setNow(Date.now());
-    const t = setInterval(() => setNow(Date.now()), 30_000);
-    return () => clearInterval(t);
-  }, []);
+  const now = useNow(30_000);
   const status = now ? statusAt(inicio, duracao, now) : null;
-  const [first, setFirst] = useState<Status | null>(null);
+  const first = useRef<Status | null>(null);
   useEffect(() => {
     if (!status) return;
-    if (first === null) setFirst(status);
-    else if (refresh && status !== first) router.refresh();
-  }, [status, first, refresh, router]);
+    if (first.current === null) first.current = status;
+    else if (refresh && status !== first.current) router.refresh();
+  }, [status, refresh, router]);
 
   if (!now || !status) return <span className="inline-block h-6 w-28" aria-hidden />;
   if (status === "ao_vivo")

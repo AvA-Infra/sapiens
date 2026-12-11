@@ -5,6 +5,7 @@ import { AlertTriangle, Camera, Check, ChevronLeft, ChevronRight, CloudOff, Flag
 import { saveExamAnswer, submitExam } from "@/lib/pism/simulado-actions";
 import { createBrowserSupabase } from "@/lib/supabase/client";
 import { cn } from "@/lib/cn";
+import { useNow } from "@/lib/use-now";
 
 export type ExamQuestion = {
   id: string;
@@ -34,6 +35,9 @@ async function compress(file: File): Promise<Blob> {
   canvas.getContext("2d")!.drawImage(bmp, 0, 0, canvas.width, canvas.height);
   return new Promise((res, rej) => canvas.toBlob((b) => (b ? res(b) : rej(new Error("foto"))), "image/jpeg", 0.8));
 }
+
+/** Caminho da foto da resposta no Storage (com a hora, para não sobrescrever uma foto anterior). */
+const photoPath = (userId: string, tentativa: string, questao: string) => `${userId}/${tentativa}/${questao}-${Date.now()}.jpg`;
 
 const clock = (ms: number) => {
   const s = Math.max(0, Math.floor(ms / 1000));
@@ -68,7 +72,6 @@ export function ExamRunner({
   const [photos, setPhotos] = useState<Record<string, { path: string | null; url: string | null; busy?: boolean; error?: string }>>(() =>
     Object.fromEntries(questions.map((q) => [q.id, { path: q.fotoPath, url: q.fotoUrl }])),
   );
-  const [now, setNow] = useState<number | null>(null);
   const [status, setStatus] = useState<"salvo" | "salvando" | "offline" | "erro">("salvo");
   const [statusMsg, setStatusMsg] = useState("");
   const [review, setReview] = useState(false);
@@ -80,32 +83,17 @@ export function ExamRunner({
   const submitted = useRef(false);
   const q = questions[idx];
   const end = useMemo(() => new Date(prazo).getTime(), [prazo]);
+  const now = useNow(1000);
   const left = now == null ? null : end - now;
 
-  // Relógio e tempo por questão.
+  // Tempo gasto em cada questão (só conta com a aba visível).
   useEffect(() => {
-    setNow(Date.now());
+    if (!q) return;
     const t = setInterval(() => {
-      setNow(Date.now());
-      if (document.visibilityState === "visible" && q) tempos.current[q.id] = (tempos.current[q.id] ?? 0) + 1;
+      if (document.visibilityState === "visible") tempos.current[q.id] = (tempos.current[q.id] ?? 0) + 1;
     }, 1000);
     return () => clearInterval(t);
   }, [q]);
-
-  // Recupera respostas guardadas no aparelho (internet caiu antes de salvar).
-  useEffect(() => {
-    try {
-      const saved = JSON.parse(localStorage.getItem(storeKey) ?? "null") as Pending[] | null;
-      if (saved?.length) {
-        for (const p of saved) queue.current.set(p.questao, p);
-        setAnswers((a) => ({ ...a, ...Object.fromEntries(saved.map((p) => [p.questao, p.resposta ?? ""])) }));
-        void flush();
-      }
-    } catch {
-      /* sem cópia local */
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- só na abertura
-  }, []);
 
   const persistLocal = () => {
     try {
@@ -153,6 +141,23 @@ export function ExamRunner({
     };
   }, [flush]);
 
+  // Recupera respostas guardadas no aparelho (internet caiu antes de salvar).
+  useEffect(() => {
+    try {
+      const saved = JSON.parse(localStorage.getItem(storeKey) ?? "null") as Pending[] | null;
+      if (saved?.length) {
+        for (const p of saved) queue.current.set(p.questao, p);
+        // Sincroniza com o armazenamento do aparelho, que só existe no navegador: precisa ser depois da hidratação.
+        // eslint-disable-next-line react-hooks/set-state-in-effect
+        setAnswers((a) => ({ ...a, ...Object.fromEntries(saved.map((p) => [p.questao, p.resposta ?? ""])) }));
+        void flush();
+      }
+    } catch {
+      /* sem cópia local */
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- só na abertura
+  }, []);
+
   const enqueue = (questao: string, patch: Partial<Pending>) => {
     const prev = queue.current.get(questao);
     queue.current.set(questao, {
@@ -197,7 +202,7 @@ export function ExamRunner({
     try {
       if (!file.type.startsWith("image/")) throw new Error("tipo");
       const blob = await compress(file);
-      const path = `${userId}/${tentativa}/${qid}-${Date.now()}.jpg`;
+      const path = photoPath(userId, tentativa, qid);
       const { error } = await createBrowserSupabase().storage.from("pism-respostas").upload(path, blob, { contentType: "image/jpeg", upsert: false });
       if (error) throw error;
       setPhotos((p) => ({ ...p, [qid]: { path, url: URL.createObjectURL(blob) } }));

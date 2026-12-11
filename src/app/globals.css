@@ -920,9 +920,12 @@ html[data-intro="play"] .intro-cover {
   }
 }
 /* Vidro mais denso (menus e folhas com texto longo por cima de conteúdo). */
-.glass-strong,
-.nav-shell {
+.glass-strong {
   --glass-tint: color-mix(in oklab, var(--paper) 84%, transparent);
+}
+/* O cabeçalho passa por cima de seções escuras: mais denso, para os links não disputarem com o texto de baixo. */
+.nav-shell {
+  --glass-tint: color-mix(in oklab, var(--paper) 92%, transparent);
 }
 .dark .glass-strong,
 .dark .nav-shell {
