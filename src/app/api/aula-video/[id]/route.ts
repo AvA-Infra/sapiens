@@ -28,7 +28,8 @@ export async function GET(req: NextRequest, ctx: RouteContext<"/api/aula-video/[
   if (!aula || aula.video_provedor !== "arquivo" || !aula.video_ref) return new NextResponse(null, { status: 404 });
 
   const headers = { "cache-control": "private, no-store", "x-robots-tag": "noindex" };
-  if (!isStored(aula.video_ref)) return NextResponse.redirect(new URL(aula.video_ref, req.url), { status: 302, headers });
+  // Caminho do próprio site (ex.: /videos/x.mp4): Location relativo, sem depender do host interno.
+  if (!isStored(aula.video_ref)) return new NextResponse(null, { status: 302, headers: { ...headers, location: aula.video_ref } });
   const s = parseStored(aula.video_ref);
   if (!s.parts) {
     const url = await resolveMedia(aula.video_ref, 3600);

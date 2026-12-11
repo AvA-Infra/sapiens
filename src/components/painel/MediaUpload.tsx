@@ -147,6 +147,49 @@ export function VideoUploadField({ name, initial, onDuration }: { name: string; 
   );
 }
 
+/** Imagem de questão: envia (PNG, JPG ou WebP), mostra a prévia e guarda a referência em `name`. */
+export function ImageUploadField({ name, initial, preview }: { name: string; initial?: string | null; preview?: string | null }) {
+  const [ref, setRef] = useState(initial ?? "");
+  const [src, setSrc] = useState<string | null>(preview ?? (initial && !initial.startsWith("storage:") ? initial : null));
+  const { upload, progress, error } = useUploader("material");
+  const input = useRef<HTMLInputElement>(null);
+  const id = useId();
+
+  async function onPick(file: File | undefined) {
+    if (!file) return;
+    const r = await upload(file);
+    if (r) {
+      setRef(r);
+      setSrc(URL.createObjectURL(file));
+    }
+    if (input.current) input.current.value = "";
+  }
+
+  return (
+    <div className="space-y-3">
+      <input type="hidden" name={name} value={ref} />
+      {progress != null ? <Progress value={progress} name="imagem" /> : null}
+      {src && progress == null ? (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img src={src} alt="Prévia da imagem da questão" className="max-h-64 rounded-xl border border-line bg-white object-contain" />
+      ) : null}
+      <div className="flex flex-wrap items-center gap-2">
+        <label htmlFor={id} className="btn-press inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-xl border border-line-strong px-4 font-semibold text-ink focus-within:outline-2">
+          <Upload className="size-5" aria-hidden /> {ref ? "Trocar imagem" : "Enviar imagem"}
+        </label>
+        <input ref={input} id={id} type="file" accept="image/png,image/jpeg,image/webp" className="sr-only" onChange={(e) => onPick(e.target.files?.[0])} />
+        {ref ? (
+          <button type="button" onClick={() => { setRef(""); setSrc(null); }} className="inline-flex min-h-11 items-center gap-2 rounded-xl px-3 font-semibold text-red-700 hover:bg-red-50 dark:text-red-300 dark:hover:bg-red-950">
+            <Trash2 className="size-4" aria-hidden /> Remover
+          </button>
+        ) : null}
+      </div>
+      {error ? <p role="alert" className="text-sm font-medium text-red-700 dark:text-red-300">{error}</p> : null}
+      <p className="text-xs text-ink-soft">PNG, JPG ou WebP (gráficos, mapas, figuras da prova). Só alunos logados veem.</p>
+    </div>
+  );
+}
+
 type Material = { nome: string; url: string };
 
 /** Lista de materiais da aula (arquivos enviados ou links), serializada no input `name`. */

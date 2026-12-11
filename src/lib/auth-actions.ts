@@ -12,6 +12,8 @@ import { site } from "@/config/site";
 
 export type AuthState = {
   error?: string;
+  /** O que a pessoa digitou, para o formulário não apagar depois de um erro. */
+  email?: string;
   fieldErrors?: Partial<Record<"nome" | "email" | "password" | "confirm" | "consent" | "token", string>>;
   message?: string;
 };
@@ -28,6 +30,11 @@ function fieldErrors(issues: { path: PropertyKey[]; message: string }[]) {
 }
 
 export async function signIn(_prev: AuthState, formData: FormData): Promise<AuthState> {
+  const r = await signInInner(formData);
+  return { ...r, email: String(formData.get("email") ?? "").slice(0, 200) };
+}
+
+async function signInInner(formData: FormData): Promise<AuthState> {
   if (!isSupabaseConfigured) return { error: NOT_CONFIGURED };
 
   const parsed = loginSchema.safeParse({ email: formData.get("email"), password: formData.get("password") });
@@ -81,6 +88,12 @@ export async function cancelDeviceSwitch() {
  * exista ou não a conta, para não revelar quem está cadastrado.
  */
 export async function requestPasswordReset(_prev: AuthState, formData: FormData): Promise<AuthState> {
+  const typed = String(formData.get("email") ?? "").slice(0, 200);
+  const r = await requestPasswordResetInner(formData);
+  return { ...r, email: typed };
+}
+
+async function requestPasswordResetInner(formData: FormData): Promise<AuthState> {
   if (!isSupabaseConfigured) return { error: NOT_CONFIGURED };
 
   const parsed = resetRequestSchema.safeParse({ email: formData.get("email") });

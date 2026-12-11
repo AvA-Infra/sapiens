@@ -1,6 +1,7 @@
 import "server-only";
 import type { QuestionView } from "@/components/aluno/QuestionCard";
 import { renderMath } from "@/lib/math";
+import { questionImageSrc } from "@/lib/pism/storage";
 import type { createClient } from "@/lib/supabase/server";
 
 type Supabase = Awaited<ReturnType<typeof createClient>>;
@@ -33,7 +34,7 @@ export function toView(q: QuestionRow, opts: { favorita?: boolean; ultima?: Ques
     id: q.id,
     numero: opts.numero,
     enunciadoHtml: renderMath(q.enunciado),
-    imagemUrl: q.imagem_url,
+    imagemUrl: questionImageSrc(q.id, q.imagem_url),
     tipo: q.tipo,
     alternativas: (q.alternativas ?? []).map((a) => ({ id: a.id, html: renderMath(a.texto) })),
     disciplina: q.disciplinas,

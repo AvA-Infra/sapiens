@@ -7,7 +7,7 @@ import { LessonPlayer } from "@/components/aluno/LessonPlayer";
 import { DisciplinePill, ExampleTag } from "@/components/app/ui";
 import { fmtDateTime, getStaffNames, getStudent } from "@/lib/pism/aluno";
 import type { VideoProvider } from "@/lib/pism/video";
-import { resolveMedia } from "@/lib/pism/storage";
+import { isStored, resolveMedia } from "@/lib/pism/storage";
 import { createClient } from "@/lib/supabase/server";
 
 export const metadata: Metadata = { title: "Aula" };
@@ -52,7 +52,7 @@ export default async function AulaPage({ params }: PageProps<"/aluno/aulas/[id]"
   // Arquivos enviados pela plataforma: URL assinada de curta duração (só depois do RLS liberar a aula).
   const [videoSrc, mats] = await Promise.all([
     // Vídeo enviado: sempre pela rota que confere o acesso a cada pedido.
-    Promise.resolve(aula.video_provedor === "arquivo" && aula.video_ref ? `/api/aula-video/${aula.id}` : aula.video_ref),
+    Promise.resolve(aula.video_provedor === "arquivo" && isStored(aula.video_ref) ? `/api/aula-video/${aula.id}` : aula.video_ref),
     Promise.all((materiais.data ?? []).map(async (m) => ({ ...m, url: await resolveMedia(m.url) }))),
   ]);
 

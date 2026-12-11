@@ -5,6 +5,7 @@ import { notFound, redirect } from "next/navigation";
 import { ExamRunner, type ExamQuestion } from "@/components/aluno/ExamRunner";
 import { requireRole } from "@/lib/auth";
 import { renderMath } from "@/lib/math";
+import { questionImageSrc } from "@/lib/pism/storage";
 import { createClient } from "@/lib/supabase/server";
 
 export const metadata: Metadata = { title: "Simulado em andamento", robots: { index: false } };
@@ -58,7 +59,7 @@ async function Exam({ params }: { params: Promise<{ id: string }> }) {
     pontos: Number(r.pontos),
     tipo: r.tipo,
     enunciadoHtml: renderMath(r.enunciado),
-    imagemUrl: r.imagem_url,
+    imagemUrl: questionImageSrc(r.questao_id, r.imagem_url),
     alternativas: (r.alternativas ?? []).map((a) => ({ id: a.id, html: renderMath(a.texto) })),
     disciplina: discMap.get(r.disciplina_id) ?? null,
     resposta: r.resposta,

@@ -21,11 +21,11 @@ export function PlanOnboarding({
   const [state, action, pending] = useActionState(savePlanProfile, {} as PerfilState);
   const [disp, setDisp] = useState<Record<Dia, number>>(() => Object.fromEntries(DIAS.map((d) => [d, initial?.disponibilidade?.[d] ?? (d === "dom" ? 0 : 60)])) as Record<Dia, number>);
   const total = Object.values(disp).reduce((a, b) => a + b, 0);
-  const legend = "font-display text-xl font-bold text-navy-900";
+  const legend = "float-left w-full font-display text-xl font-bold text-navy-900";
 
   return (
     <form action={action} className="space-y-8">
-      <fieldset className="card p-5 sm:p-6">
+      <fieldset className="card p-5 sm:p-6 [&>legend~*]:clear-both">
         <legend className={legend}>1. Qual módulo você vai fazer?</legend>
         <div className="mt-4 flex flex-wrap gap-2">
           {modulos.map((m, i) => (
@@ -39,13 +39,13 @@ export function PlanOnboarding({
         </div>
       </fieldset>
 
-      <fieldset className="card p-5 sm:p-6">
+      <fieldset className="card p-5 sm:p-6 [&>legend~*]:clear-both">
         <legend className={legend}>2. Que curso você quer na UFJF?</legend>
         <p className="mt-1 text-sm text-ink-soft">Opcional. Ajuda a gente a te mostrar a meta certa.</p>
         <input name="curso_pretendido" defaultValue={initial?.curso_pretendido ?? ""} maxLength={120} placeholder="Ex.: Medicina, Direito, Engenharia..." className="input mt-3" aria-label="Curso pretendido" />
       </fieldset>
 
-      <fieldset className="card p-5 sm:p-6">
+      <fieldset className="card p-5 sm:p-6 [&>legend~*]:clear-both">
         <legend className={legend}>3. Como é a sua rotina?</legend>
         <p className="mt-3 font-semibold text-navy-900">Você estuda na escola em qual turno?</p>
         <div className="mt-2 flex flex-wrap gap-2">
@@ -69,7 +69,7 @@ export function PlanOnboarding({
             <li key={d} className="flex flex-wrap items-center gap-2">
               <span className="w-20 font-semibold text-ink">{DIA_LABEL[d]}</span>
               <input type="hidden" name={`disp_${d}`} value={disp[d]} />
-              <div className="flex flex-wrap gap-1" role="radiogroup" aria-label={`Tempo na ${DIA_LABEL[d]}`}>
+              <div className="grid w-full grid-cols-6 gap-1 sm:flex sm:w-auto sm:flex-wrap" role="radiogroup" aria-label={`Tempo na ${DIA_LABEL[d]}`}>
                 {OPCOES.map((o) => (
                   <button
                     key={o}
@@ -77,7 +77,7 @@ export function PlanOnboarding({
                     role="radio"
                     aria-checked={disp[d] === o}
                     onClick={() => setDisp((x) => ({ ...x, [d]: o }))}
-                    className={cn("min-h-10 rounded-lg border px-3 text-sm font-semibold", disp[d] === o ? "border-primary bg-primary text-on-primary" : "border-line text-ink-soft hover:text-ink")}
+                    className={cn("min-h-10 rounded-lg border px-1 text-xs font-semibold sm:px-3 sm:text-sm", disp[d] === o ? "border-primary bg-primary text-on-primary" : "border-line text-ink-soft hover:text-ink")}
                   >
                     {fmt(o)}
                   </button>
@@ -91,7 +91,7 @@ export function PlanOnboarding({
         </p>
       </fieldset>
 
-      <fieldset className="card p-5 sm:p-6">
+      <fieldset className="card p-5 sm:p-6 [&>legend~*]:clear-both">
         <legend className={legend}>4. Em quais disciplinas você tem mais dificuldade?</legend>
         <p className="mt-1 text-sm text-ink-soft">Elas ganham mais tempo no plano. Marque quantas quiser.</p>
         <div className="mt-4 flex flex-wrap gap-2">

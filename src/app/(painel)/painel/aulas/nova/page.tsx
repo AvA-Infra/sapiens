@@ -12,7 +12,7 @@ async function Form({ searchParams }: { searchParams: PageProps<"/painel/aulas/n
   const sp = await searchParams;
   const assuntos = await assuntosDe((await editableDisciplinas(user)).map((d) => d.id));
   if (!assuntos.length) return <p className="text-ink-soft">Crie um assunto antes, em Aulas.</p>;
-  return <AulaForm assuntos={assuntos} v={{ assunto_id: typeof sp.assunto === "string" ? sp.assunto : undefined, video_provedor: "youtube" }} />;
+  return <AulaForm assuntos={assuntos} v={{ assunto_id: typeof sp.assunto === "string" ? sp.assunto : undefined, video_provedor: "arquivo" }} />;
 }
 
 export default function NovaAula({ searchParams }: PageProps<"/painel/aulas/nova">) {

@@ -112,7 +112,9 @@ const questaoSchema = z.object({
   origem: z.enum(["pism", "autoral", "outra"]),
   origem_detalhe: z.string().trim().max(120).optional(),
   enunciado: z.string().trim().min(5, "Escreva o enunciado").max(10000),
-  imagem_url: z.union([z.string().trim().url(), z.literal("")]).optional(),
+  imagem_url: z
+    .union([z.string().trim().url(), z.string().regex(/^storage:pism-materiais\/[^#\s]+\.(png|jpe?g|webp)(#.*)?$/i, "Imagem inválida"), z.literal("")])
+    .optional(),
   gabarito: z.string().trim().max(5).optional(),
   resolucao: z.string().trim().max(10000).optional(),
   resolucao_video_url: z.union([z.string().trim().url(), z.literal("")]).optional(),
@@ -152,8 +154,10 @@ export async function saveQuestao(_prev: FormState, formData: FormData): Promise
   const supabase = await createClient();
   let id = d.id || "";
   if (id) {
+    const { data: before } = await supabase.from("questoes").select("imagem_url").eq("id", id).maybeSingle();
     const { error } = await supabase.from("questoes").update(row).eq("id", id);
     if (error) return { error: denied(error) };
+    if (before?.imagem_url && before.imagem_url !== row.imagem_url) await removeStored(before.imagem_url);
   } else {
     const { data, error } = await supabase.from("questoes").insert({ ...row, criado_por: me.id, is_demo: me.isDemo }).select("id").single();
     if (error || !data) return { error: denied(error) };
@@ -534,9 +538,11 @@ export async function deleteQuestao(id: string) {
   const me = await requireStaff();
   if (!uuid.safeParse(id).success) return;
   const supabase = await createClient();
+  const { data: before } = await supabase.from("questoes").select("imagem_url").eq("id", id).maybeSingle();
   const { error, count } = await supabase.from("questoes").delete({ count: "exact" }).eq("id", id);
   if (error?.code === "23503") redirect(`/painel/questoes/${id}?erro=simulado`);
   if (error || !count) redirect(`/painel/questoes/${id}?erro=permissao`);
+  await removeStored(before?.imagem_url);
   await audit(me.id, "apagou questão", "questao", id);
   revalidatePath("/painel/questoes");
   redirect("/painel/questoes");

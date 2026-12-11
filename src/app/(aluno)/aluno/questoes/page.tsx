@@ -75,7 +75,7 @@ export default async function QuestoesPage({ searchParams }: PageProps<"/aluno/q
         }
       />
 
-      <form method="get" className="card mb-6 grid gap-3 p-4 sm:grid-cols-2 lg:grid-cols-4" aria-label="Filtros">
+      <form method="get" className="card mb-6 grid grid-cols-2 gap-3 p-4 lg:grid-cols-4" aria-label="Filtros">
         {modulos.length > 1 ? (
           <label className="text-sm font-semibold text-navy-900">
             Módulo
@@ -139,7 +139,7 @@ export default async function QuestoesPage({ searchParams }: PageProps<"/aluno/q
             <option value="favoritas">Favoritas</option>
           </select>
         </label>
-        <div className="flex items-end gap-2 sm:col-span-2 lg:col-span-1">
+        <div className="col-span-2 flex items-end gap-2 lg:col-span-1">
           <button type="submit" className="btn-press inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-xl bg-navy-900 px-4 font-semibold text-paper dark:bg-primary">
             <SlidersHorizontal className="size-4" aria-hidden /> Filtrar
           </button>

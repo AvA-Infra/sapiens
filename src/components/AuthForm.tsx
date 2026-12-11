@@ -31,6 +31,7 @@ export function LoginForm({ next }: { next: string }) {
           name="email"
           type="email"
           autoComplete="email"
+          defaultValue={state.email}
           required
           className={field}
           aria-invalid={fe.email ? true : undefined}
@@ -107,6 +108,7 @@ export function ResetRequestForm({ linkError }: { linkError?: boolean }) {
           name="email"
           type="email"
           autoComplete="email"
+          defaultValue={state.email}
           required
           className={field}
           aria-invalid={fe.email ? true : undefined}

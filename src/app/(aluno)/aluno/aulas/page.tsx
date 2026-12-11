@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { BookOpen, CheckCircle2, Circle, PlayCircle } from "lucide-react";
+import { BookOpen, CheckCircle2, ChevronDown, Circle, PlayCircle } from "lucide-react";
 import { EmptyState, ExampleTag, PageTitle } from "@/components/app/ui";
 import { pismModules } from "@/config/content";
 import { getStudent } from "@/lib/pism/aluno";
@@ -79,9 +79,7 @@ export default async function AulasPage({ searchParams }: PageProps<"/aluno/aula
                     <span className="block h-full rounded-full" style={{ width: `${(d.feitas / d.total) * 100}%`, background: d.cor }} />
                   </span>
                 </span>
-                <span className="text-2xl text-ink-soft transition-transform group-open:rotate-45" aria-hidden>
-                  +
-                </span>
+                <ChevronDown className="size-5 shrink-0 text-ink-soft transition-transform group-open:rotate-180" aria-hidden />
               </summary>
               <div className="space-y-5 border-t border-line p-5">
                 {d.assuntos.map((s) => (

@@ -53,3 +53,6 @@ export async function removeStored(ref: string | null | undefined) {
   const paths = s.parts ? Array.from({ length: s.parts }, (_, i) => partPath(s.path, i)) : [s.path];
   await createAdminClient().storage.from(s.bucket).remove(paths).catch(() => {});
 }
+
+/** Endereço para exibir a imagem de uma questão: as enviadas passam pela rota que confere o acesso. */
+export const questionImageSrc = (questaoId: string, ref: string | null) => (isStored(ref) ? `/api/questao-imagem/${questaoId}` : ref);

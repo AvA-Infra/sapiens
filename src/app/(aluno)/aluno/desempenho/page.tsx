@@ -125,7 +125,7 @@ export default async function DesempenhoPage() {
           <h2 id="semanas" className="mb-4 font-display text-xl font-bold text-navy-900">
             Questões por semana
           </h2>
-          <svg viewBox="0 0 320 140" className="w-full" role="img" aria-label={`Questões nas últimas 8 semanas: ${porSemana.map((s) => s.n).join(", ")}`}>
+          <svg viewBox="0 -16 320 156" className="w-full max-w-xl" role="img" aria-label={`Questões nas últimas 8 semanas: ${porSemana.map((s) => s.n).join(", ")}`}>
             {porSemana.map((s, i) => {
               const h = (s.n / maxSemana) * 100;
               const hc = (s.c / maxSemana) * 100;
@@ -176,9 +176,9 @@ export default async function DesempenhoPage() {
           <h2 id="constancia" className="mb-4 font-display text-xl font-bold text-navy-900">
             Constância (8 semanas)
           </h2>
-          <div className="grid grid-flow-col grid-rows-7 gap-1" role="img" aria-label={`${dias.filter((d) => atividade.dias.has(d)).length} dias com estudo nas últimas 8 semanas`}>
+          <div className="grid w-fit grid-flow-col grid-rows-7 gap-1" role="img" aria-label={`${dias.filter((d) => atividade.dias.has(d)).length} dias com estudo nas últimas 8 semanas`}>
             {dias.map((d) => (
-              <span key={d} title={d.split("-").reverse().join("/")} className={atividade.dias.has(d) ? "aspect-square rounded-[4px] bg-primary" : "aspect-square rounded-[4px] bg-line"} />
+              <span key={d} title={d.split("-").reverse().join("/")} className={atividade.dias.has(d) ? "size-4 rounded-[4px] bg-primary sm:size-5" : "size-4 rounded-[4px] bg-line sm:size-5"} />
             ))}
           </div>
         </section>

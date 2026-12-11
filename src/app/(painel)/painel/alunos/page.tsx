@@ -67,7 +67,38 @@ async function List({ searchParams }: { searchParams: PageProps<"/painel/alunos"
         </button>
       </form>
       {rows?.length ? (
-        <div className="card overflow-x-auto">
+        <>
+        {/* Celular: um cartão por aluno, com as ações à mão. */}
+        <ul className="space-y-3 md:hidden">
+          {rows.map((a) => {
+            const st = a.vencimento < hoje && a.status === "ativo" ? STATUS.vencido : STATUS[a.status];
+            return (
+              <li key={a.id} className="card p-4">
+                <div className="flex items-start justify-between gap-3">
+                  <div className="min-w-0">
+                    <Link href={`/painel/alunos/${a.id}`} className="font-semibold text-ink hover:text-primary hover:underline">
+                      {a.nome}
+                    </Link>
+                    {a.is_demo ? <ExampleTag /> : null}
+                    <span className="block text-sm text-ink-soft">{a.whatsapp}</span>
+                  </div>
+                  <span className={`shrink-0 rounded-md px-2 py-0.5 text-xs font-semibold ${st.cls}`}>{st.label}</span>
+                </div>
+                <p className="mt-2 text-sm text-ink-soft">
+                  {(a.turmas as unknown as { nome: string } | null)?.nome} · vence{" "}
+                  <span className="num">{fmtDate(`${a.vencimento}T12:00:00-03:00`, { day: "2-digit", month: "2-digit", year: "2-digit" })}</span>
+                </p>
+                <div className="mt-3 flex gap-2">
+                  <ActionButton action={extendAccess.bind(null, a.id, 30)}>+30 dias</ActionButton>
+                  <Link href={`/painel/alunos/${a.id}`} className="inline-flex min-h-10 items-center rounded-xl border border-line px-3 text-sm font-semibold hover:bg-tint">
+                    Abrir
+                  </Link>
+                </div>
+              </li>
+            );
+          })}
+        </ul>
+        <div className="card hidden overflow-x-auto md:block">
           <table className="w-full min-w-[44rem] text-left text-sm">
             <thead className="border-b border-line text-ink-soft">
               <tr>
@@ -109,6 +140,7 @@ async function List({ searchParams }: { searchParams: PageProps<"/painel/alunos"
             </tbody>
           </table>
         </div>
+        </>
       ) : (
         <EmptyState icon={Users} title="Nenhum aluno encontrado" text={q || turma || status ? "Mude os filtros." : "Cadastre o primeiro aluno depois da venda no WhatsApp."} />
       )}

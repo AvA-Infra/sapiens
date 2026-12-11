@@ -16,7 +16,8 @@ const addDays = (key: string, n: number) => {
   return d.toISOString().slice(0, 10);
 };
 const weekday = (key: string) => (new Date(`${key}T12:00:00Z`).getUTCDay() + 6) % 7; // 0 = segunda
-const monthLabel = (key: string) => new Intl.DateTimeFormat("pt-BR", { month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(`${key}T12:00:00Z`));
+const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
+const monthLabel = (key: string) => cap(new Intl.DateTimeFormat("pt-BR", { month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(`${key}T12:00:00Z`)));
 const longDay = (key: string) => new Intl.DateTimeFormat("pt-BR", { weekday: "long", day: "numeric", month: "long", timeZone: "UTC" }).format(new Date(`${key}T12:00:00Z`));
 
 /** Intervalo (UTC) que cada visão precisa carregar, a partir do dia de referência. */
@@ -146,7 +147,7 @@ export function AgendaView({
             <ChevronRight className="size-5" aria-hidden />
           </Link>
         </div>
-        <h2 className="font-display text-xl font-bold capitalize text-navy-900">{title}</h2>
+        <h2 className="font-display text-xl font-bold text-navy-900">{title}</h2>
         {icsHref ? (
           <a href={icsHref} className="ml-auto inline-flex min-h-10 items-center gap-2 rounded-xl border border-line px-3 text-sm font-semibold hover:bg-tint">
             <Download className="size-4" aria-hidden /> Baixar agenda (.ics)
@@ -214,8 +215,8 @@ export function AgendaView({
             <ol className="space-y-4">
               {listDays.map((d) => (
                 <li key={d} className={cn("rounded-2xl border border-line p-4", d === today && "border-primary")}>
-                  <h3 className="font-semibold capitalize text-navy-900">
-                    {longDay(d)}
+                  <h3 className="font-semibold text-navy-900">
+                    {cap(longDay(d))}
                     {d === today ? <span className="ml-2 rounded-md bg-primary px-1.5 py-0.5 text-xs text-on-primary">Hoje</span> : null}
                   </h3>
                   {(byDay.get(d) ?? []).length ? (

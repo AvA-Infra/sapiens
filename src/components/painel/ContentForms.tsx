@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { ActionForm, Field, GroupError } from "@/components/painel/forms";
-import { MaterialsField, VideoUploadField } from "@/components/painel/MediaUpload";
+import { ImageUploadField, MaterialsField, VideoUploadField } from "@/components/painel/MediaUpload";
 import {
   answerDoubt,
   createAssunto,
@@ -212,8 +212,8 @@ export function QuestaoForm({ disciplinas, assuntos, v }: { disciplinas: Opt[]; 
       <Field name="enunciado" label="Enunciado" hint="Fórmulas entre $...$ (na linha) ou $$...$$ (destaque). **negrito**. Para um cifrão literal, use \$.">
         <textarea id="f-enunciado" name="enunciado" defaultValue={v.enunciado} rows={6} className="input font-mono text-sm" />
       </Field>
-      <Field name="imagem_url" label="Imagem (URL, opcional)">
-        <input id="f-imagem_url" name="imagem_url" defaultValue={v.imagem_url ?? ""} className="input" />
+      <Field name="imagem_url" label="Imagem (opcional)">
+          <ImageUploadField name="imagem_url" initial={v.imagem_url} preview={v.id && v.imagem_url?.startsWith("storage:") ? `/api/questao-imagem/${v.id}` : null} />
       </Field>
       {tipo === "objetiva" ? (
         <fieldset className="space-y-2">

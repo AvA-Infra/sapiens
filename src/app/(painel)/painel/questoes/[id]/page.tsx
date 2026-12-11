@@ -9,6 +9,7 @@ import { deleteQuestao } from "@/lib/pism/prof-actions";
 import { QuestaoForm } from "@/components/painel/ContentForms";
 import { requireStaff } from "@/lib/auth";
 import { assuntosDe, editableDisciplinas } from "@/lib/pism/painel";
+import { questionImageSrc } from "@/lib/pism/storage";
 import { createAdminClient } from "@/lib/supabase/admin";
 
 export const metadata: Metadata = { title: "Editar questão" };
@@ -49,6 +50,10 @@ async function Editor({ params, searchParams }: { params: Promise<{ id: string }
         <aside className="card h-fit p-5" aria-label="Pré-visualização">
           <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-ink-soft">Como o aluno vê (versão salva)</p>
           <MathText text={q.enunciado} className="text-ink" />
+          {q.imagem_url ? (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img src={questionImageSrc(q.id, q.imagem_url) ?? undefined} alt="" className="mt-3 max-h-56 rounded-xl border border-line object-contain" />
+          ) : null}
           {q.tipo === "objetiva" ? (
             <ol className="mt-3 space-y-1.5 text-sm">
               {(q.alternativas as { id: string; texto: string }[]).map((a) => (
