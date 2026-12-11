@@ -1,0 +1,8 @@
+# Nunca enviar segredos nem arquivos locais no deploy pela CLI.
+.env*
+!.env.example
+*.local.md
+PROXIMOS-PASSOS.md
+node_modules
+.next
+supabase/.temp
