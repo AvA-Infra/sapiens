@@ -11,7 +11,7 @@ import { pageMetadata } from "@/lib/seo";
 export const metadata: Metadata = pageMetadata({
   title: "Contato e localização",
   description:
-    "Fale com a Sapiens por WhatsApp, telefone, Instagram ou formulário. Av. Vinte e Oito de Março, 574, Campos dos Goytacazes.",
+    "Fale com o Aprovação PISM por WhatsApp, telefone, Instagram ou formulário. Av. Vinte e Oito de Março, 574, Campos dos Goytacazes.",
   path: "/contato",
 });
 

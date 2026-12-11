@@ -5,7 +5,7 @@ import { pageMetadata } from "@/lib/seo";
 export const metadata: Metadata = pageMetadata({
   title: "Política de privacidade",
   description:
-    "Como a Sapiens Biomédicas coleta, usa e protege seus dados pessoais, conforme a LGPD.",
+    "Como o Aprovação PISM coleta, usa e protege seus dados pessoais, conforme a LGPD.",
   path: "/privacidade",
 });
 
@@ -24,18 +24,29 @@ export default function PrivacidadePage() {
 
           <h2 className={h2}>Quais dados coletamos</h2>
           <p>
-            Nome, e-mail, telefone (opcional) e a mensagem enviada pelo formulário de contato. Para alunos, também os dados de
-            cadastro (nome, e-mail e senha protegida por criptografia), a matrícula, o progresso nas aulas e as dúvidas escritas
-            nas aulas.
+            Nome, e-mail, telefone (opcional) e a mensagem enviada pelo formulário de contato. Para alunos: nome, WhatsApp e e-mail;
+            nome e WhatsApp do responsável, quando o aluno é menor de idade; a senha (guardada só como código criptografado);
+            a turma e a validade do acesso; o aceite dos termos (data e versão); o progresso nas aulas, as anotações, as dúvidas, as
+            respostas das questões e dos simulados (inclusive fotos de respostas escritas); o plano de estudos; e, para manter a conta
+            em um aparelho por vez, o tipo de aparelho e navegador e o endereço de internet aproximado (sem o último bloco).
+          </p>
+          <p>
+            O código de ativação é guardado apenas como código criptografado (hash), nunca em texto legível.
           </p>
 
           <h2 className={h2}>Para que usamos</h2>
-          <p>Responder seu contato, gerenciar matrículas e o acesso à área do aluno. Não vendemos dados.</p>
+          <p>
+            Responder seu contato, gerenciar matrículas e o acesso à plataforma, proteger a conta contra compartilhamento, corrigir
+            simulados, montar o plano de estudos e mostrar o desempenho ao aluno e aos professores da turma. O ranking dos simulados
+            mostra apenas o primeiro nome ou o apelido escolhido pelo aluno. Não vendemos dados e não há cobranças pelo site.
+          </p>
 
           <h2 className={h2}>Com quem os dados passam</h2>
           <ul className="list-disc space-y-2 pl-6">
             <li><strong>Supabase:</strong> hospedagem do banco de dados e do login da plataforma.</li>
-            <li><strong>Provedor de vídeo (Bunny):</strong> entrega das videoaulas aos alunos matriculados.</li>
+            <li><strong>Provedores de vídeo (YouTube, Bunny ou Panda Video):</strong> entrega das videoaulas aos alunos matriculados.</li>
+            <li><strong>Zoom:</strong> aulas ao vivo, quando a escola usa o Zoom. Ao entrar numa aula, o Zoom recebe o seu nome de exibição.</li>
+            <li><strong>Upstash:</strong> contagem de tentativas (limite contra robôs) no login e na ativação, pelo endereço de internet.</li>
             <li><strong>Cloudflare Turnstile:</strong> verificação anti-robô no formulário de contato, quando ativada.</li>
             <li><strong>Instagram (Meta):</strong> a página “Quem cursa, aprova” permite abrir as publicações originais da escola. Cada publicação só é carregada quando você clica em “Ver a publicação”; a partir daí o Instagram pode definir cookies e coletar dados de navegação, conforme a política da própria Meta.</li>
             <li><strong>Google Maps:</strong> mapas nas páginas de contato e estrutura. O mapa só é carregado se você permitir conteúdos de terceiros no aviso de cookies ou clicar em “Carregar mapa”; a partir daí vale a política do Google.</li>

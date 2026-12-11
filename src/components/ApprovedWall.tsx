@@ -6,30 +6,28 @@ import { ChevronDown, Play, Search, SearchX, X } from "lucide-react";
 import { ApprovedTile } from "@/components/approved/ApprovedTile";
 import { InstagramIcon } from "@/components/brand/InstagramIcon";
 import type { Approved } from "@/config/content";
-import { courseOfApproval, courses } from "@/config/courses";
 import { cn } from "@/lib/cn";
 
 const PAGE = 24;
 const ease = [0.16, 1, 0.3, 1] as const;
 
-/** Grupos do filtro: os cursos do SAPIENS (src/config/courses.ts) e "outros" para o que não se encaixa. */
+/** Filtro rápido: UFJF (o foco do Aprovação PISM) e as outras instituições. */
 type AreaId = string;
-const areaOf = (graduation: string): AreaId => courseOfApproval(graduation) ?? "outros";
+const areaOf = (a: Approved): AreaId => (unisOf(a).some((u) => /\bUFJF\b/i.test(u)) ? "ufjf" : "outros");
 const areaLabels: { id: AreaId | null; label: string; color?: string }[] = [
   { id: null, label: "Todos" },
-  ...courses.map((c) => ({ id: c.id, label: c.name, color: c.color })),
-  { id: "outros", label: "Outros cursos" },
+  { id: "ufjf", label: "UFJF", color: "#1f4fbf" },
+  { id: "outros", label: "Outras instituições" },
 ];
 const areaIds = new Set(areaLabels.map((a) => a.id).filter(Boolean));
 
 type Filters = { area: AreaId | null; uni: string; year: number | null; q: string };
 const empty: Filters = { area: null, uni: "", year: null, q: "" };
 
-/** Lê os filtros do endereço (?curso=biomedicas&faculdade=FMC&ano=2026&q=ana). ?area=medicina|saude (links antigos) vira Biomédicas. */
+/** Lê os filtros do endereço (?instituicao=UFJF, ?faculdade=FMC&ano=2026&q=ana). */
 function parse(search: string): Filters {
   const p = new URLSearchParams(search);
-  const legacy = p.get("area");
-  const area = p.get("curso") ?? (legacy === "medicina" || legacy === "saude" ? "biomedicas" : legacy);
+  const area = p.get("instituicao")?.toLowerCase() ?? p.get("filtro");
   const year = Number(p.get("ano"));
   return {
     area: area && areaIds.has(area) ? area : null,
@@ -42,7 +40,8 @@ function parse(search: string): Filters {
 /** Guarda os filtros no endereço sem recarregar: dá para compartilhar o link já filtrado. */
 function writeUrl(f: Filters) {
   const p = new URLSearchParams();
-  if (f.area) p.set("curso", f.area);
+  if (f.area === "ufjf") p.set("instituicao", "UFJF");
+  else if (f.area) p.set("filtro", f.area);
   if (f.uni) p.set("faculdade", f.uni);
   if (f.year) p.set("ano", String(f.year));
   if (f.q.trim()) p.set("q", f.q.trim());
@@ -183,11 +182,11 @@ export function ApprovedWall({ items }: { items: Approved[] }) {
 
   const areaCounts = useMemo(() => {
     const c: Record<string, number> = { all: items.length };
-    for (const i of items) c[areaOf(i.course)] = (c[areaOf(i.course)] ?? 0) + 1;
+    for (const i of items) c[areaOf(i)] = (c[areaOf(i)] ?? 0) + 1;
     return c;
   }, [items]);
 
-  const inArea = useMemo(() => items.filter((i) => f.area === null || areaOf(i.course) === f.area), [items, f.area]);
+  const inArea = useMemo(() => items.filter((i) => f.area === null || areaOf(i) === f.area), [items, f.area]);
   const years = useMemo(
     () => [...new Set(items.map((i) => i.year).filter((y): y is number => y !== null))].sort((a, b) => b - a),
     [items],

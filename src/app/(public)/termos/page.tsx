@@ -6,7 +6,7 @@ import { pageMetadata } from "@/lib/seo";
 export const metadata: Metadata = pageMetadata({
   title: "Termos de uso",
   description:
-    "Termos de uso do site e da plataforma de aulas da Sapiens Biomédicas.",
+    "Termos de uso do site e da plataforma do Aprovação PISM.",
   path: "/termos",
 });
 

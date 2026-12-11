@@ -9,7 +9,7 @@ import { pageMetadata } from "@/lib/seo";
 export const metadata: Metadata = pageMetadata({
   title: "Sobre e equipe",
   description:
-    "A história da Sapiens Biomédicas, nossos valores e os professores que dão aula no Centro de Campos.",
+    "A história do Aprovação PISM, nossos valores e os professores que dão aula no Centro de Campos.",
   path: "/sobre",
 });
 
@@ -25,8 +25,8 @@ export default function SobrePage() {
         <SplitLayout id="historia" title="Do presencial ao digital">
           <div className="max-w-2xl space-y-6 text-lead" data-reveal style={{ "--i": 1 } as CSSProperties}>
             <p className="text-ink">
-              A Sapiens nasceu como curso de Biomédicas presencial no Centro de Campos dos Goytacazes, dentro do Shopping
-              Avenida 28. Agora ganha uma plataforma digital para que o aluno estude também fora da sala.
+              A escola nasceu como curso presencial no Centro de Campos dos Goytacazes, dentro do Shopping
+              Avenida 28. Agora ganha o Aprovação PISM: turmas para cada módulo do PISM e uma plataforma para estudar também fora da sala.
             </p>
             <Pending>
               Conte a história real da escola: quando começou, quem fundou, o que motivou. Edite em{" "}

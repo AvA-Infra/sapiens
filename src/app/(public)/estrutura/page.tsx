@@ -12,7 +12,7 @@ import { pageMetadata } from "@/lib/seo";
 export const metadata: Metadata = pageMetadata({
   title: "Estrutura e localização",
   description:
-    "Conheça o espaço da Sapiens no Shopping Avenida 28, no Centro de Campos dos Goytacazes, e veja como chegar.",
+    "Conheça o espaço do Aprovação PISM no Shopping Avenida 28, no Centro de Campos dos Goytacazes, e veja como chegar.",
   path: "/estrutura",
 });
 

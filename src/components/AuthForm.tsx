@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useActionState } from "react";
 import { Button } from "@/components/ui/Button";
-import { requestPasswordReset, signIn, signUp, updatePassword, type AuthState } from "@/lib/auth-actions";
+import { requestPasswordReset, signIn, updatePassword, type AuthState } from "@/lib/auth-actions";
 
 const field =
   "mt-1.5 block min-h-12 w-full rounded-control border border-line-strong bg-surface px-4 py-3 text-ink focus:border-highlight";
@@ -31,6 +31,7 @@ export function LoginForm({ next }: { next: string }) {
           name="email"
           type="email"
           autoComplete="email"
+          defaultValue={state.email}
           required
           className={field}
           aria-invalid={fe.email ? true : undefined}
@@ -66,106 +67,9 @@ export function LoginForm({ next }: { next: string }) {
         {pending ? "Entrando..." : "Entrar"}
       </Button>
       <p className="text-center text-ink-soft">
-        Ainda não tem conta?{" "}
-        <Link href="/cadastrar" className={link}>
-          Cadastre-se
-        </Link>
-      </p>
-    </form>
-  );
-}
-
-export function SignupForm() {
-  const [state, action, pending] = useActionState(signUp, initial);
-  const fe = state.fieldErrors ?? {};
-
-  if (state.message) {
-    return (
-      <div role="status" className="rounded-card bg-tint p-6 text-navy-900">
-        <p className="font-display text-3xl font-bold">Quase lá.</p>
-        <p className="mt-1">{state.message}</p>
-        <Link href="/entrar" className={`mt-4 inline-block ${link}`}>
-          Ir para o login
-        </Link>
-      </div>
-    );
-  }
-
-  return (
-    <form action={action} className="space-y-5" noValidate>
-      <div>
-        <label htmlFor="nome" className="font-semibold text-navy-900">Nome</label>
-        <input
-          id="nome"
-          name="nome"
-          autoComplete="name"
-          required
-          className={field}
-          aria-invalid={fe.nome ? true : undefined}
-          aria-describedby={fe.nome ? "nome-erro" : undefined}
-        />
-        <FieldError id="nome-erro" text={fe.nome} />
-      </div>
-      <div>
-        <label htmlFor="email" className="font-semibold text-navy-900">E-mail</label>
-        <input
-          id="email"
-          name="email"
-          type="email"
-          autoComplete="email"
-          required
-          className={field}
-          aria-invalid={fe.email ? true : undefined}
-          aria-describedby={fe.email ? "email-erro" : undefined}
-        />
-        <FieldError id="email-erro" text={fe.email} />
-      </div>
-      <div>
-        <label htmlFor="password" className="font-semibold text-navy-900">
-          Senha <span className="font-normal text-ink-soft">(mínimo de 8 caracteres)</span>
-        </label>
-        <input
-          id="password"
-          name="password"
-          type="password"
-          autoComplete="new-password"
-          required
-          minLength={8}
-          className={field}
-          aria-invalid={fe.password ? true : undefined}
-          aria-describedby={fe.password ? "password-erro" : undefined}
-        />
-        <FieldError id="password-erro" text={fe.password} />
-      </div>
-      <div>
-        <label className="flex items-start gap-3">
-          <input type="checkbox" name="consent" className="mt-1.5 size-5 accent-[var(--primary)]" />
-          <span>
-            Concordo com a{" "}
-            <Link href="/privacidade" className={link}>
-              política de privacidade
-            </Link>{" "}
-            e os{" "}
-            <Link href="/termos" className={link}>
-              termos de uso
-            </Link>
-            .
-          </span>
-        </label>
-        <FieldError id="consent-erro" text={fe.consent} />
-      </div>
-      {state.error && (
-        <p role="alert" className="rounded-xl bg-red-50 p-4 font-medium text-red-800">
-          {state.error}
-        </p>
-      )}
-      <Button type="submit" disabled={pending} className="w-full">
-        {pending ? "Criando conta..." : "Criar conta"}
-      </Button>
-      <p className="text-center text-ink-soft">
-        Já tem conta?{" "}
-        <Link href="/entrar" className={link}>
-          Entrar
+        Recebeu um código da escola?{" "}
+        <Link href="/ativar" className={link}>
+          Ativar meu acesso
         </Link>
       </p>
     </form>
@@ -204,6 +108,7 @@ export function ResetRequestForm({ linkError }: { linkError?: boolean }) {
           name="email"
           type="email"
           autoComplete="email"
+          defaultValue={state.email}
           required
           className={field}
           aria-invalid={fe.email ? true : undefined}

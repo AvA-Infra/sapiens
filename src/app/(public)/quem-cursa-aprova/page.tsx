@@ -8,20 +8,20 @@ import { Button } from "@/components/ui/Button";
 import { PageHeader, Pending, Section } from "@/components/ui/Section";
 import { approved } from "@/config/content";
 import { site, whatsappLink } from "@/config/site";
-import { totals } from "@/lib/approved-stats";
+import { totals, ufjfApproved } from "@/lib/approved-stats";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
   title: "Quem cursa, aprova",
   description:
-    "Aprovações de alunos da Sapiens em Medicina e em outros cursos, com as publicações originais do Instagram.",
+    "Aprovações de alunos do Aprovação PISM na UFJF e em outras instituições, com as publicações originais do Instagram.",
   path: "/quem-cursa-aprova",
 });
 
 export default function QuemCursaAprovaPage() {
   const stats = [
     { value: totals.approvals, label: "aprovações publicadas" },
-    { value: totals.medicine, label: "em Medicina" },
+    { value: ufjfApproved.length, label: "na UFJF" },
     { value: totals.institutions, label: "instituições" },
   ];
 
@@ -29,7 +29,7 @@ export default function QuemCursaAprovaPage() {
     <>
       <PageHeader
         title="Quem cursa, aprova."
-        intro="Cada aprovação abaixo foi publicada no Instagram da Sapiens. Busque pelo nome, filtre por curso, faculdade e ano, e abra a publicação original em cada cartão."
+        intro="Cada aprovação abaixo foi publicada no Instagram da escola. Busque pelo nome, filtre pela UFJF, por faculdade e por ano, e abra a publicação original em cada cartão."
         crumbs={[{ label: "Quem cursa, aprova", href: "/quem-cursa-aprova" }]}
         below={
           <dl className="grid grid-cols-3 border-t-2 border-navy-900 lg:max-w-3xl">

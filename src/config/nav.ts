@@ -1,42 +1,40 @@
-/** Menu principal (navbar e gaveta do celular). */
+/** Menu principal do site público (navbar e menu do celular). */
 export const nav = [
-  { href: "/", label: "Início" },
-  { href: "/sobre", label: "Sobre" },
-  { href: "/cursos", label: "Cursos" },
-  { href: "/planos", label: "Planos" },
-  { href: "/estrutura", label: "Estrutura" },
-  { href: "/quem-cursa-aprova", label: "Quem cursa, aprova" },
-  { href: "/blog", label: "Blog" },
+  { href: "/pism", label: "O PISM" },
+  { href: "/#turmas", label: "Turmas" },
+  { href: "/calculadora-pism", label: "Calculadora" },
+  { href: "/quem-cursa-aprova", label: "Aprovados" },
+  { href: "/duvidas", label: "Dúvidas" },
   { href: "/contato", label: "Contato" },
 ];
 
 /** Rodapé: tudo o que existe no site, em três grupos. */
 export const footerNav = [
   {
-    title: "Cursos",
+    title: "PISM",
     links: [
-      { href: "/biomedicas", label: "Biomédicas" },
-      { href: "/exatas", label: "Exatas" },
-      { href: "/humanas", label: "Humanas" },
-      { href: "/#comparar", label: "Comparar valores" },
+      { href: "/pism", label: "Como funciona o PISM" },
+      { href: "/calculadora-pism", label: "Calculadora PISM" },
+      { href: "/#turmas", label: "Turmas" },
+      { href: "/quem-cursa-aprova", label: "Aprovados" },
     ],
   },
   {
-    title: "O SAPIENS",
+    title: "A escola",
     links: [
-      { href: "/quem-cursa-aprova", label: "Aprovados" },
-      { href: "/blog", label: "Blog" },
       { href: "/sobre", label: "Sobre" },
+      { href: "/blog", label: "Blog" },
       { href: "/contato", label: "Contato" },
+      { href: "/duvidas", label: "Dúvidas frequentes" },
     ],
   },
   {
     title: "Alunos",
     links: [
-      { href: "/matricula", label: "Matrícula" },
+      { href: "/ativar", label: "Ativar acesso" },
       { href: "/entrar", label: "Entrar" },
-      { href: "/aluno", label: "Área do aluno" },
-      { href: "/duvidas", label: "Dúvidas frequentes" },
+      { href: "/aluno", label: "Plataforma" },
+      { href: "/esqueci-senha", label: "Esqueci a senha" },
     ],
   },
 ];

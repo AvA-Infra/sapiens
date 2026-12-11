@@ -92,7 +92,7 @@ async function PostContent({ params }: { params: PageProps<"/blog/[slug]">["para
               S
             </span>
             <span>
-              Equipe Sapiens · <time dateTime={post.date}>{formatDate(post.date)}</time>
+              Equipe Aprovação PISM · <time dateTime={post.date}>{formatDate(post.date)}</time>
             </span>
           </p>
         </div>
@@ -102,12 +102,12 @@ async function PostContent({ params }: { params: PageProps<"/blog/[slug]">["para
         <div className="prose" dangerouslySetInnerHTML={{ __html: post.html }} />
 
         <aside className="card relative mt-16 overflow-hidden p-7 sm:p-9">
-          <p className="relative text-eyebrow text-brand">Sapiens Biomédicas</p>
+          <p className="relative text-eyebrow text-brand">Aprovação PISM</p>
           <p className="relative mt-3 font-display text-4xl font-bold text-navy-900">Quer estudar com a gente?</p>
           <p className="relative mt-2 max-w-md text-ink-soft">
-            A Sapiens fica no Shopping Avenida 28, no Centro de Campos. Chame no WhatsApp e a gente explica as turmas.
+            O Aprovação PISM fica no Shopping Avenida 28, no Centro de Campos. Chame no WhatsApp e a gente explica as turmas.
           </p>
-          <Button href={whatsappLink(`Olá! Li o artigo "${post.title}" no site da Sapiens e quero saber mais sobre o curso.`)} className="relative mt-6">
+          <Button href={whatsappLink(`Olá! Li o artigo "${post.title}" no site do Aprovação PISM e quero saber mais sobre o curso.`)} className="relative mt-6">
             <MessageCircle className="size-5" aria-hidden /> Falar no WhatsApp
           </Button>
         </aside>

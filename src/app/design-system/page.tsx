@@ -27,7 +27,7 @@ export default function DesignSystemPage() {
     <main className="mx-auto w-full max-w-5xl px-4 py-14 sm:px-6">
       <header className="mb-14 border-b border-line pb-8">
         <p className="text-sm font-semibold uppercase tracking-widest text-brand">Interno</p>
-        <h1 className="mt-2 text-5xl font-bold text-navy-900 sm:text-6xl">Design system SAPIENS Biomédicas</h1>
+        <h1 className="mt-2 text-5xl font-bold text-navy-900 sm:text-6xl">Design system Aprovação PISM</h1>
         <p className="mt-3 max-w-xl text-ink-soft">
           Referência viva dos tokens e componentes. Regras completas em <code>docs/brand.md</code>.
         </p>
@@ -40,7 +40,7 @@ export default function DesignSystemPage() {
             <Logo size="lg" />
           </div>
           <div className="grid place-items-center rounded-card border border-line p-10">
-            <LogoMark float className="h-28" title="Símbolo SAPIENS, cérebro" />
+            <LogoMark className="h-28" title="Símbolo Aprovação PISM" />
           </div>
         </div>
       </section>

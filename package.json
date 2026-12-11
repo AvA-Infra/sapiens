@@ -8,7 +8,9 @@
     "start": "next start",
     "lint": "eslint",
     "typecheck": "next typegen && tsc --noEmit",
-    "seed:escola": "node --experimental-strip-types scripts/seed-from-config.ts > supabase/seed-escola.sql"
+    "seed:escola": "node --experimental-strip-types scripts/seed-from-config.ts > supabase/seed-escola.sql",
+    "demo:seed": "node --env-file=.env.local scripts/demo.mjs seed",
+    "demo:reset": "node --env-file=.env.local scripts/demo.mjs reset"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.8.0",
@@ -18,6 +20,7 @@
     "@vercel/analytics": "^2.0.1",
     "class-variance-authority": "^0.7.1",
     "framer-motion": "^14.9.0",
+    "katex": "^0.16.47",
     "lenis": "^1.3.30",
     "lucide-react": "^1.65.0",
     "marked": "^16.4.2",
@@ -28,6 +31,7 @@
   },
   "devDependencies": {
     "@tailwindcss/turbopack": "^4",
+    "@types/katex": "^0.16.8",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",

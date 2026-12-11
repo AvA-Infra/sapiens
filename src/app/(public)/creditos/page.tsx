@@ -4,7 +4,7 @@ import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
   title: "Créditos das imagens",
-  description: "Autoria e licença das fotografias e vídeos usados no site do SAPIENS.",
+  description: "Autoria e licença das fotografias e vídeos usados no site do Aprovação PISM.",
   path: "/creditos",
 });
 

@@ -21,7 +21,7 @@ export function MapEmbed({ className }: { className?: string }) {
   if (consent === "all" || clicked) {
     return (
       <iframe
-        title={`Mapa: Sapiens Biomédicas, ${address.street}, ${address.city}`}
+        title={`Mapa: Aprovação PISM, ${address.street}, ${address.city}`}
         src={`https://maps.google.com/maps?q=${encodeURIComponent(`${address.street}, ${address.city} - ${address.state}`)}&output=embed`}
         loading="lazy"
         referrerPolicy="no-referrer-when-downgrade"

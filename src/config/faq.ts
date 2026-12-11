@@ -1,48 +1,66 @@
+import { brand } from "./brand";
+
 /**
- * Perguntas frequentes. Aparecem na home, na página /duvidas e (as respondidas) no Google, como dados estruturados.
+ * Perguntas frequentes (foco no PISM). Aparecem na home, em /duvidas, em /pism e (as respondidas) no Google,
+ * como dados estruturados.
  *
  * Regra: só responda com o que a escola confirma. Para perguntas ainda sem resposta oficial,
- * deixe `answer: null`: o site mostra a pergunta e encaminha a pessoa para o WhatsApp,
+ * deixe `answer: null`: o site mostra a pergunta e encaminha para o WhatsApp,
  * e a pergunta fica FORA dos dados estruturados do Google.
  */
 export type Faq = { id: string; question: string; answer: string | null };
 
 export const faqs: Faq[] = [
   {
-    id: "onde-fica",
-    question: "Onde fica a Sapiens?",
+    id: "o-que-e-pism",
+    question: "O que é o PISM?",
     answer:
-      "Na Av. Vinte e Oito de Março, 574, Centro de Campos dos Goytacazes, dentro do Shopping Avenida 28. Você pode passar para conhecer o espaço antes de se matricular.",
+      "É o Programa de Ingresso Seletivo Misto da UFJF: uma avaliação seriada em três módulos. O Módulo I é feito no 1º ano do ensino médio, o Módulo II no 2º e o Módulo III no 3º. A nota de cada módulo entra na pontuação final com pesos 2, 3 e 5. As regras completas estão no edital oficial da UFJF.",
   },
   {
-    id: "para-quais-provas",
-    question: "Para quais provas o curso prepara?",
+    id: "quando-comecar",
+    question: "Quando devo começar a me preparar?",
     answer:
-      "Para os vestibulares de Medicina e de outras carreiras da saúde e para o ENEM. As aprovações publicadas incluem faculdades públicas e particulares, em Campos e em outros estados.",
+      "Quanto antes, melhor: como o PISM soma as três provas, uma boa nota no Módulo I já conta para a sua pontuação final. Temos turmas para cada módulo.",
   },
   {
-    id: "matricula",
+    id: "turmas",
+    question: "Quais turmas vocês têm?",
+    answer: "Turmas para o PISM I (1º ano), PISM II (2º ano) e PISM III (3º ano). Fale com a gente no WhatsApp para saber horários e valores.",
+  },
+  {
+    id: "como-matricular",
     question: "Como faço a matrícula?",
     answer:
-      "Pelo WhatsApp ou pessoalmente, na unidade. Ainda não há matrícula online: a gente conversa com você, explica as turmas e reserva a vaga.",
+      "A matrícula é feita pelo WhatsApp, com a nossa equipe. Depois de confirmada, você recebe um código de ativação para criar sua conta na plataforma.",
   },
   {
-    id: "aulas-online",
-    question: "Tem aula online?",
-    answer:
-      "O curso é presencial. A plataforma online, com videoaulas, materiais e acompanhamento do progresso, está sendo preparada para os alunos matriculados.",
+    id: "como-acessar",
+    question: "Como acesso a plataforma depois de matriculado?",
+    answer: `Você recebe pelo WhatsApp um código no formato PISM-XXXX-XXXX. Entre em "Ativar acesso", digite o código e crie seu e-mail e senha. A plataforma ${brand.name} funciona no navegador do celular e do computador, e pode ser instalada na tela inicial.`,
   },
   {
-    id: "aprovados-reais",
-    question: "As aprovações do site são reais?",
+    id: "o-que-tem",
+    question: "O que tem na plataforma?",
     answer:
-      "Sim. Cada aprovação do mural “Quem cursa, aprova” corresponde a uma publicação no Instagram da Sapiens, e você pode abrir a publicação original em cada cartão.",
+      "Videoaulas organizadas por módulo e disciplina, aulas ao vivo, banco de questões com resolução comentada, simulados no formato PISM, plano de estudos semanal, agenda e acompanhamento do seu desempenho.",
   },
-  // [PREENCHER] respostas oficiais da escola. Enquanto `answer` for null, o site encaminha para o WhatsApp.
-  { id: "horarios", question: "Quais são os dias e horários das aulas?", answer: null },
-  { id: "valores", question: "Quanto custa e quais são as formas de pagamento?", answer: null },
-  { id: "aula-experimental", question: "Posso assistir a uma aula antes de decidir?", answer: null },
-  { id: "bolsas", question: "Vocês oferecem bolsas ou descontos?", answer: null },
+  {
+    id: "dispositivos",
+    question: "Posso usar em mais de um aparelho?",
+    answer:
+      "Você pode entrar no celular ou no computador, mas a conta fica ativa em um aparelho por vez. Ao entrar em outro, o anterior é desconectado. Isso protege o seu acesso.",
+  },
+  {
+    id: "valores",
+    question: "Quanto custa?",
+    answer: null,
+  },
+  {
+    id: "presencial",
+    question: "As aulas são presenciais ou online?",
+    answer: null,
+  },
 ];
 
 export const answeredFaqs = faqs.filter((f): f is Faq & { answer: string } => f.answer !== null);

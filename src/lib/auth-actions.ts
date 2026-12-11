@@ -2,16 +2,19 @@
 
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
-import { safeNext } from "@/lib/auth";
+import { homeOf, safeNext, type Role } from "@/lib/auth";
+import { registerSession } from "@/lib/pism/session";
 import { ipFromHeaders, rateLimit } from "@/lib/ratelimit";
-import { loginSchema, newPasswordSchema, resetRequestSchema, signupSchema } from "@/lib/schemas";
+import { loginSchema, newPasswordSchema, resetRequestSchema } from "@/lib/schemas";
 import { isSupabaseConfigured } from "@/lib/supabase/env";
 import { createClient } from "@/lib/supabase/server";
 import { site } from "@/config/site";
 
 export type AuthState = {
   error?: string;
-  fieldErrors?: Partial<Record<"nome" | "email" | "password" | "confirm" | "consent", string>>;
+  /** O que a pessoa digitou, para o formulário não apagar depois de um erro. */
+  email?: string;
+  fieldErrors?: Partial<Record<"nome" | "email" | "password" | "confirm" | "consent" | "token", string>>;
   message?: string;
 };
 
@@ -27,6 +30,11 @@ function fieldErrors(issues: { path: PropertyKey[]; message: string }[]) {
 }
 
 export async function signIn(_prev: AuthState, formData: FormData): Promise<AuthState> {
+  const r = await signInInner(formData);
+  return { ...r, email: String(formData.get("email") ?? "").slice(0, 200) };
+}
+
+async function signInInner(formData: FormData): Promise<AuthState> {
   if (!isSupabaseConfigured) return { error: NOT_CONFIGURED };
 
   const parsed = loginSchema.safeParse({ email: formData.get("email"), password: formData.get("password") });
@@ -44,42 +52,35 @@ export async function signIn(_prev: AuthState, formData: FormData): Promise<Auth
   // Mensagem única: não revela se o e-mail existe.
   if (error) return { error: "E-mail ou senha incorretos." };
 
-  const next = String(formData.get("next") ?? "");
-  if (!next) {
-    // Sem destino pedido: professor cai direto no painel, aluno nos cursos dele.
-    const { data: profile } = await supabase.from("profiles").select("role").eq("id", data.user.id).single();
-    if (profile?.role === "admin" || profile?.role === "professor") redirect("/admin");
+  const result = await registerSession(supabase);
+  if (result.status === "bloqueado") {
+    await supabase.auth.signOut({ scope: "local" });
+    return { error: "Esta conta está bloqueada. Fale com a escola pelo WhatsApp." };
   }
-  redirect(safeNext(next));
+  if (result.status === "conflito") redirect("/entrar/dispositivo");
+
+  const { data: profile } = await supabase.from("profiles").select("role").eq("id", data.user.id).single();
+  const role = (profile?.role ?? "aluno") as Role;
+  redirect(safeNext(String(formData.get("next") ?? ""), homeOf(role)));
 }
 
-export async function signUp(_prev: AuthState, formData: FormData): Promise<AuthState> {
-  if (!isSupabaseConfigured) return { error: NOT_CONFIGURED };
-
-  const parsed = signupSchema.safeParse({
-    nome: formData.get("nome"),
-    email: formData.get("email"),
-    password: formData.get("password"),
-    consent: formData.get("consent") === "on",
-  });
-  if (!parsed.success) return { fieldErrors: fieldErrors(parsed.error.issues) };
-
-  const ip = ipFromHeaders(await headers());
-  if (!(await rateLimit(`signup:ip:${ip}`, 5, 60 * 60 * 1000)).ok) {
-    return { error: "Muitas tentativas. Tente de novo mais tarde." };
-  }
-
+/** Tela "sua conta está ativa em outro aparelho": continuar aqui (derruba o outro) ou cancelar. */
+export async function confirmDeviceSwitch() {
   const supabase = await createClient();
-  const { data, error } = await supabase.auth.signUp({
-    email: parsed.data.email,
-    password: parsed.data.password,
-    options: { data: { nome: parsed.data.nome }, emailRedirectTo: `${site.url}/auth/confirmar?next=/aluno` },
-  });
-  if (error) return { error: "Não foi possível criar a conta. Confira os dados e tente de novo." };
+  const { data, error } = await supabase.rpc("pism_confirmar_troca");
+  if (error) redirect("/entrar");
+  const r = data as { status: "ok" | "limite"; limite?: number };
+  if (r.status === "limite") {
+    await supabase.auth.signOut({ scope: "local" });
+    redirect("/entrar?motivo=limite-dispositivos");
+  }
+  redirect("/aluno");
+}
 
-  // Com confirmação de e-mail desligada o Supabase já devolve a sessão.
-  if (data.session) redirect("/aluno");
-  return { message: "Conta criada. Confira seu e-mail para confirmar o cadastro e depois entre." };
+export async function cancelDeviceSwitch() {
+  const supabase = await createClient();
+  await supabase.auth.signOut({ scope: "local" });
+  redirect("/entrar");
 }
 
 /**
@@ -87,6 +88,12 @@ export async function signUp(_prev: AuthState, formData: FormData): Promise<Auth
  * exista ou não a conta, para não revelar quem está cadastrado.
  */
 export async function requestPasswordReset(_prev: AuthState, formData: FormData): Promise<AuthState> {
+  const typed = String(formData.get("email") ?? "").slice(0, 200);
+  const r = await requestPasswordResetInner(formData);
+  return { ...r, email: typed };
+}
+
+async function requestPasswordResetInner(formData: FormData): Promise<AuthState> {
   if (!isSupabaseConfigured) return { error: NOT_CONFIGURED };
 
   const parsed = resetRequestSchema.safeParse({ email: formData.get("email") });
@@ -104,8 +111,7 @@ export async function requestPasswordReset(_prev: AuthState, formData: FormData)
     redirectTo: `${site.url}/auth/confirmar?next=/nova-senha`,
   });
   return {
-    message:
-      "Se este e-mail tiver conta no site, você vai receber um link para criar uma senha nova. Confira também a caixa de spam.",
+    message: "Se este e-mail tiver conta na plataforma, você vai receber um link para criar uma senha nova. Confira também a caixa de spam.",
   };
 }
 
@@ -119,7 +125,7 @@ export async function updatePassword(_prev: AuthState, formData: FormData): Prom
   const supabase = await createClient();
   const { data: claims } = await supabase.auth.getClaims();
   const userId = claims?.claims?.sub;
-  if (!userId) return { error: "O link expirou ou já foi usado. Peça um novo em \"Esqueci minha senha\"." };
+  if (!userId) return { error: 'O link expirou ou já foi usado. Peça um novo em "Esqueci minha senha".' };
 
   const { error } = await supabase.auth.updateUser({ password: parsed.data.password });
   if (error) {
@@ -127,18 +133,42 @@ export async function updatePassword(_prev: AuthState, formData: FormData): Prom
       error:
         error.code === "same_password"
           ? "A nova senha precisa ser diferente da anterior."
-          : "Não foi possível trocar a senha agora. Tente de novo.",
+          : error.code === "weak_password"
+            ? "Senha fraca: misture letras e números, com ao menos 8 caracteres."
+            : "Não foi possível trocar a senha agora. Tente de novo.",
     };
   }
-
+  const result = await registerSession(supabase);
+  if (result.status === "conflito") redirect("/entrar/dispositivo");
   const { data: profile } = await supabase.from("profiles").select("role").eq("id", userId).single();
-  redirect(profile?.role === "admin" || profile?.role === "professor" ? "/admin" : "/aluno");
+  redirect(homeOf((profile?.role ?? "aluno") as Role));
+}
+
+/** Troca de senha dentro da plataforma (Perfil), sem sair. */
+export async function changePassword(_prev: AuthState, formData: FormData): Promise<AuthState> {
+  const parsed = newPasswordSchema.safeParse({ password: formData.get("password"), confirm: formData.get("confirm") });
+  if (!parsed.success) return { fieldErrors: fieldErrors(parsed.error.issues) };
+  const supabase = await createClient();
+  const { error } = await supabase.auth.updateUser({ password: parsed.data.password });
+  if (error) return { error: error.code === "same_password" ? "A nova senha precisa ser diferente da atual." : "Não foi possível trocar a senha agora." };
+  return { message: "Senha trocada." };
 }
 
 export async function signOut() {
   if (isSupabaseConfigured) {
     const supabase = await createClient();
-    await supabase.auth.signOut();
+    const { data } = await supabase.auth.getClaims();
+    const sid = data?.claims?.session_id as string | undefined;
+    if (sid) {
+      // Saída voluntária: libera a conta para entrar em outro aparelho sem contar troca.
+      const { createAdminClient } = await import("@/lib/supabase/admin");
+      await createAdminClient()
+        .from("sessoes")
+        .update({ encerrado_em: new Date().toISOString(), motivo_encerramento: "saiu" })
+        .eq("id", sid)
+        .is("encerrado_em", null);
+    }
+    await supabase.auth.signOut({ scope: "local" });
   }
-  redirect("/");
+  redirect("/entrar?motivo=saiu");
 }
