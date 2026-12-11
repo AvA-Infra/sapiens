@@ -5,6 +5,10 @@ import { getPosts } from "@/lib/blog";
 const pages = [
   { path: "", priority: 1 },
   { path: "/pism", priority: 0.95 },
+  { path: "/modulo/1", priority: 0.9 },
+  { path: "/modulo/2", priority: 0.9 },
+  { path: "/modulo/3", priority: 0.9 },
+  { path: "/matricula", priority: 0.8 },
   { path: "/calculadora-pism", priority: 0.9 },
   { path: "/quem-cursa-aprova", priority: 0.8 },
   { path: "/duvidas", priority: 0.7 },

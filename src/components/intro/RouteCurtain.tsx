@@ -49,15 +49,18 @@ export function RouteCurtain() {
   }, [router]);
 
   // A página nova chegou: some a cortina.
+  // (Cada fase agenda só o próximo passo: ao trocar de fase, a limpeza do efeito não cancela a remoção final.)
+  const phase = state?.phase;
   useEffect(() => {
-    if (!state || state.phase !== "cover" || pathname === fromPath.current) return;
-    const t1 = window.setTimeout(() => setState((s) => (s ? { ...s, phase: "fade" } : s)), 80);
-    const t2 = window.setTimeout(() => setState(null), 80 + 650);
-    return () => {
-      window.clearTimeout(t1);
-      window.clearTimeout(t2);
-    };
-  }, [pathname, state]);
+    if (phase === "cover" && pathname !== fromPath.current) {
+      const t = window.setTimeout(() => setState((s) => (s ? { ...s, phase: "fade" } : s)), 80);
+      return () => window.clearTimeout(t);
+    }
+    if (phase === "fade") {
+      const t = window.setTimeout(() => setState(null), 650);
+      return () => window.clearTimeout(t);
+    }
+  }, [pathname, phase]);
 
   if (!state) return null;
   const big = state.phase !== "start";
