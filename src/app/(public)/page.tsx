@@ -25,7 +25,8 @@ import { getPismConfig } from "@/lib/pism/config";
  */
 export default async function HomePage() {
   const config = await getPismConfig();
-  const posts = getPosts().slice(0, 3);
+  // Na home, só os artigos sobre o PISM (os demais continuam no /blog).
+  const posts = getPosts().filter((p) => p.topic === "PISM").slice(0, 3);
 
   return (
     <>
@@ -126,9 +127,42 @@ export default async function HomePage() {
             </p>
           </div>
 
-          {/* As turmas lado a lado (no celular, a tabela rola para o lado). */}
-          <div className="-mx-4 mt-12 overflow-x-auto px-4 pb-2 sm:mx-0 sm:px-0" data-reveal style={{ "--i": 1 } as CSSProperties}>
-            <table className="w-full min-w-[44rem] border-separate border-spacing-0 text-left">
+          {/* No celular: um cartão por turma, empilhados (a tabela lado a lado não cabe). */}
+          <ul className="mt-10 grid gap-4 md:hidden">
+            {pismClasses.map((c, i) => (
+              <li key={c.id} data-module={i + 1} data-reveal style={{ "--i": i } as CSSProperties} className="rounded-3xl border border-line bg-surface p-5">
+                <p className="inline-flex items-center gap-2.5 font-display text-2xl font-bold text-navy-900">
+                  <span className="size-3 rounded-full bg-primary" aria-hidden /> {c.name}
+                </p>
+                <p className="mt-1 text-sm text-ink-soft">peso {pismModules[i]?.weight} no PISM</p>
+                <p className="mt-3 text-ink">{c.target}</p>
+                <ul className="mt-4 grid gap-2">
+                  {c.highlights.map((h) => (
+                    <li key={h} className="flex gap-2 text-ink">
+                      <Check className="mt-1 size-4 shrink-0 text-primary" aria-hidden /> {h}
+                    </li>
+                  ))}
+                </ul>
+                <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-line pt-4">
+                  <a
+                    href={whatsappLink(whatsappMessages.turma(c.name))}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex min-h-12 items-center gap-2 font-semibold text-navy-900 hover:text-primary"
+                  >
+                    <MessageCircle className="size-4 text-primary" aria-hidden /> {c.price ?? "Sob consulta"}
+                  </a>
+                  <Button href={`/matricula?modulo=${i + 1}`} size="sm">
+                    Quero me matricular
+                  </Button>
+                </div>
+              </li>
+            ))}
+          </ul>
+
+          {/* Do tablet para cima: as turmas lado a lado, numa tabela. */}
+          <div className="mt-12 max-md:hidden" data-reveal style={{ "--i": 1 } as CSSProperties}>
+            <table className="w-full border-separate border-spacing-0 text-left">
               <caption className="sr-only">Turmas do Aprovação PISM, uma por módulo</caption>
               <thead>
                 <tr>
@@ -350,9 +384,9 @@ export default async function HomePage() {
                 <span className="link-underline">Todos os artigos</span> <ArrowRight className="nudge size-4" aria-hidden />
               </Link>
             </div>
-            <ul className="mt-12 grid gap-4 md:grid-cols-[1.4fr_1fr]">
+            <ul className={`mt-12 grid gap-4 ${posts.length === 3 ? "md:grid-cols-[1.4fr_1fr]" : "md:grid-cols-2"}`}>
               {posts.map((p, i) => (
-                <li key={p.slug} className={i === 0 ? "md:row-span-2" : ""} data-reveal style={{ "--i": i } as CSSProperties}>
+                <li key={p.slug} className={i === 0 && posts.length === 3 ? "md:row-span-2" : ""} data-reveal style={{ "--i": i } as CSSProperties}>
                   <Link
                     href={`/blog/${p.slug}`}
                     className={`group flex h-full flex-col justify-between rounded-3xl p-6 transition-colors sm:p-8 ${i === 0 ? "bg-primary text-on-primary" : "bg-surface hover:bg-surface-2"}`}

@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useState, type FormEvent } from "react";
+import { type FormEvent, useRef, useState } from "react";
 import { ArrowLeft, ArrowRight, Check, KeyRound, MessageCircle, ShieldCheck } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { brand } from "@/config/brand";
@@ -117,6 +117,17 @@ export function EnrollFlow({ initialModule }: { initialModule: number | null }) 
   const [responsavel, setResponsavel] = useState("");
   const [escola, setEscola] = useState("");
   const turma = pismClasses[idx];
+  const top = useRef<HTMLDivElement>(null);
+
+  // Troca de etapa: se o topo do formulário saiu da tela, volta até ele (abaixo do cabeçalho fixo).
+  function go(s: Step) {
+    setStep(s);
+    const el = top.current;
+    if (el && el.getBoundingClientRect().top < parseFloat(getComputedStyle(el).scrollMarginTop)) {
+      const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      el.scrollIntoView({ block: "start", behavior: reduce ? "auto" : "smooth" });
+    }
+  }
 
   const message = [
     `Olá! Quero me matricular na turma ${turma.name} do ${brand.name}.`,
@@ -130,12 +141,12 @@ export function EnrollFlow({ initialModule }: { initialModule: number | null }) 
 
   function next(e: FormEvent) {
     e.preventDefault();
-    setStep(3);
+    go(3);
   }
 
   return (
-    <div className="mx-auto max-w-6xl px-4 pb-24 pt-10 sm:px-6 sm:pt-12">
-      <Stepper step={step} onGo={setStep} />
+    <div ref={top} className="mx-auto max-w-6xl scroll-mt-[var(--nav-h)] px-4 pb-24 pt-10 sm:px-6 sm:pt-12">
+      <Stepper step={step} onGo={go} />
 
       <div className="mt-10 grid gap-10 lg:grid-cols-[1fr_22rem] lg:items-start">
         <div>
@@ -184,7 +195,7 @@ export function EnrollFlow({ initialModule }: { initialModule: number | null }) 
               <div className="lg:hidden">
                 <Summary idx={idx} />
               </div>
-              <Button onClick={() => setStep(2)} size="lg">
+              <Button onClick={() => go(2)} size="lg">
                 Continuar <ArrowRight className="nudge size-5" aria-hidden />
               </Button>
             </div>
@@ -211,7 +222,7 @@ export function EnrollFlow({ initialModule }: { initialModule: number | null }) 
                 <input className={inputCls} value={escola} onChange={(e) => setEscola(e.target.value)} maxLength={80} />
               </label>
               <div className="flex flex-wrap gap-3 pt-2">
-                <Button type="button" variant="ghost" size="lg" onClick={() => setStep(1)}>
+                <Button type="button" variant="ghost" size="lg" onClick={() => go(1)}>
                   <ArrowLeft className="size-5" aria-hidden /> Voltar
                 </Button>
                 <Button type="submit" size="lg">
@@ -234,7 +245,7 @@ export function EnrollFlow({ initialModule }: { initialModule: number | null }) 
                 <Button href={whatsappLink(message)} variant="whatsapp" size="lg">
                   <MessageCircle className="size-5" aria-hidden /> Abrir no WhatsApp
                 </Button>
-                <Button type="button" variant="ghost" size="lg" onClick={() => setStep(2)}>
+                <Button type="button" variant="ghost" size="lg" onClick={() => go(2)}>
                   <ArrowLeft className="size-5" aria-hidden /> Voltar
                 </Button>
               </div>

@@ -16,7 +16,8 @@ export default async function ImportarPage() {
         </section>
         <section className="space-y-2 text-sm text-ink-soft">
           <p>
-            <a href="/painel/questoes/importar/modelo" className="font-semibold text-brand underline">Baixe o modelo</a> e preencha no Excel ou no Google Planilhas. Salve como CSV.
+            {/* Arquivo CSV gerado por rota, não uma página. */}
+            <a href="/painel/questoes/importar/modelo" download className="font-semibold text-brand underline">Baixe o modelo</a> e preencha no Excel ou no Google Planilhas. Salve como CSV.
           </p>
           <p>Colunas: disciplina, modulo, dificuldade (1 a 3), tipo (objetiva ou discursiva), origem (pism, autoral, outra), origem_detalhe, assunto, enunciado, a, b, c, d, e, gabarito, resolucao.</p>
           <p>A disciplina pode ser o nome (Física) ou o código (fisica). O assunto precisa existir com o mesmo nome. Fórmulas entre $...$.</p>

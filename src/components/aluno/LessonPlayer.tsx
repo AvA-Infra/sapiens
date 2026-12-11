@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState, useTransition } from "react";
 import { Check, Expand, Gauge, NotebookPen, RotateCcw, Trash2 } from "lucide-react";
 import { addNote, deleteNote, saveProgress, setCompleted, type Note } from "@/lib/pism/aula-actions";
 import { embedUrl, fmtClock, type VideoProvider } from "@/lib/pism/video";
+import { useOrigin } from "@/lib/use-now";
 import { cn } from "@/lib/cn";
 
 const SPEEDS = [0.75, 1, 1.25, 1.5, 1.75, 2];
@@ -55,8 +56,7 @@ export function LessonPlayer({ aula, startAt, concluida: concluidaInicial, water
   const [note, setNote] = useState("");
   const [noteError, setNoteError] = useState<string | null>(null);
   const [pending, start] = useTransition();
-  const [origin, setOrigin] = useState("");
-  useEffect(() => setOrigin(window.location.origin), []);
+  const origin = useOrigin();
 
   const isFile = aula.provedor === "arquivo";
   const isYoutube = aula.provedor === "youtube";
