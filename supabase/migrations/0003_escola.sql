@@ -29,7 +29,9 @@ create table if not exists public.plans (
   unique (course_id, code)
 );
 alter table public.plans enable row level security;
+drop policy if exists "plans: todos veem os ativos" on public.plans;
 create policy "plans: todos veem os ativos" on public.plans for select using (active or public.has_role('admin'));
+drop policy if exists "plans: admin altera" on public.plans;
 create policy "plans: admin altera" on public.plans for all
   using (public.has_role('admin')) with check (public.has_role('admin'));
 
@@ -42,8 +44,10 @@ create table if not exists public.subjects (
 );
 create index if not exists subjects_course_idx on public.subjects (course_id, position);
 alter table public.subjects enable row level security;
+drop policy if exists "subjects: ver" on public.subjects;
 create policy "subjects: ver" on public.subjects for select
   using (exists (select 1 from public.courses c where c.id = course_id and (c.published or public.is_staff())));
+drop policy if exists "subjects: staff altera" on public.subjects;
 create policy "subjects: staff altera" on public.subjects for all
   using (public.is_staff()) with check (public.is_staff());
 
@@ -100,6 +104,7 @@ create table if not exists public.exercises (
 create index if not exists exercises_lesson_idx on public.exercises (lesson_id, position);
 create index if not exists exercises_module_idx on public.exercises (module_id, position);
 alter table public.exercises enable row level security;
+drop policy if exists "exercises: ver se pode ver a aula" on public.exercises;
 create policy "exercises: ver se pode ver a aula" on public.exercises for select using (
   public.is_staff()
   or (lesson_id is not null and public.can_view_lesson(lesson_id))
@@ -107,6 +112,7 @@ create policy "exercises: ver se pode ver a aula" on public.exercises for select
     select 1 from public.modules m where m.id = module_id and public.is_enrolled(m.course_id)
   ))
 );
+drop policy if exists "exercises: staff altera" on public.exercises;
 create policy "exercises: staff altera" on public.exercises for all
   using (public.is_staff()) with check (public.is_staff());
 -- O gabarito não sai para o navegador: alunos leem só enunciado e alternativas.
@@ -124,8 +130,10 @@ create table if not exists public.exercise_answers (
   primary key (user_id, exercise_id)
 );
 alter table public.exercise_answers enable row level security;
+drop policy if exists "answers: ver as próprias ou staff" on public.exercise_answers;
 create policy "answers: ver as próprias ou staff" on public.exercise_answers for select
   using (user_id = auth.uid() or public.is_staff());
+drop policy if exists "answers: apagar as próprias (refazer a lista)" on public.exercise_answers;
 create policy "answers: apagar as próprias (refazer a lista)" on public.exercise_answers for delete
   using (user_id = auth.uid());
 -- Sem policy de insert: só a função abaixo grava (com a correção calculada no servidor).
@@ -187,6 +195,9 @@ create table if not exists public.payments (
 );
 create index if not exists payments_user_idx on public.payments (user_id, created_at desc);
 alter table public.payments enable row level security;
+drop policy if exists "payments: ver os próprios ou admin" on public.payments;
 create policy "payments: ver os próprios ou admin" on public.payments for select
   using (user_id = auth.uid() or public.has_role('admin'));
 -- Sem insert/update para alunos: a rota de checkout e o webhook (service_role) gravam.
+
+commit;
