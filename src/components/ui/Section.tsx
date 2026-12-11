@@ -13,7 +13,7 @@ type Tone = "light" | "soft" | "deep";
 const tones: Record<Tone, string> = {
   // Transparente: deixa ver a textura (grão e luz difusa) do fundo da página.
   light: "text-ink",
-  soft: "bg-soft/70 text-ink",
+  soft: "bg-soft text-ink",
   deep: "tone-deep",
 };
 
@@ -226,7 +226,14 @@ export function PageHeader({
 }
 
 /** Aviso visível de conteúdo que a escola ainda precisa fornecer. */
+/**
+ * Os avisos [PREENCHER] (o que a escola ainda precisa informar) só aparecem com NEXT_PUBLIC_MOSTRAR_PENDENCIAS=1.
+ * Para o público, o espaço some: o site nunca mostra um rascunho.
+ */
+export const showPending = process.env.NEXT_PUBLIC_MOSTRAR_PENDENCIAS === "1";
+
 export function Pending({ children, className }: { children: ReactNode; className?: string }) {
+  if (!showPending) return null;
   return (
     <p className={cn("min-w-0 rounded-card border border-dashed border-highlight/50 bg-soft p-5 text-ink-soft [overflow-wrap:anywhere]", className)}>
       <span className="mr-2 font-mono text-sm text-brand">[PREENCHER]</span>

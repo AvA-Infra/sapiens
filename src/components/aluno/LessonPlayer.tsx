@@ -167,7 +167,7 @@ export function LessonPlayer({ aula, startAt, concluida: concluidaInicial, water
   return (
     <div className="grid gap-6 xl:grid-cols-[1fr_22rem]">
       <div className="min-w-0">
-        <div ref={box} className="relative aspect-video w-full overflow-hidden rounded-2xl bg-black" onContextMenu={(e) => e.preventDefault()}>
+        <div ref={box} className="relative aspect-video w-full overflow-hidden rounded-card bg-black" onContextMenu={(e) => e.preventDefault()}>
           {waiting ? null : !src ? (
             <div className="grid size-full place-items-center p-6 text-center text-white/80">Vídeo ainda não disponível para esta aula.</div>
           ) : isFile ? (
@@ -204,7 +204,7 @@ export function LessonPlayer({ aula, startAt, concluida: concluidaInicial, water
           )}
           {src ? <Watermark text={watermark} /> : null}
           {resume ? (
-            <div className="absolute inset-x-3 top-3 z-20 flex flex-wrap items-center gap-2 rounded-xl bg-black/75 px-3 py-2 text-sm text-white backdrop-blur">
+            <div className="absolute inset-x-3 top-3 z-20 flex flex-wrap items-center gap-2 rounded-xl bg-black/75 px-3 py-2 text-sm text-white">
               Continuando de {fmtClock(startAt)}.
               <button
                 type="button"

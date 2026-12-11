@@ -3,12 +3,10 @@ import { AssistantWidget } from "@/components/AssistantWidget";
 import { CookieBanner } from "@/components/layout/CookieBanner";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
-import { RouteCurtain } from "@/components/intro/RouteCurtain";
 import { WhatsAppFab } from "@/components/WhatsAppFab";
 
 /**
- * Site público (Parte 1, sem login): menu fixo com seletor de curso, cortina de transição entre páginas
- * e rodapé. O `pt` reserva a altura do menu (--nav-h: 56px no celular, 64px no desktop).
+ * Site público (sem login): menu fixo, conteúdo e rodapé. Sempre no tema claro. O `pt` reserva a altura do menu (--nav-h: 56px no celular, 64px no desktop).
  * A área do aluno tem a própria moldura, no grupo (aluno).
  */
 export default function PublicLayout({ children }: LayoutProps<"/">) {
@@ -28,8 +26,6 @@ export default function PublicLayout({ children }: LayoutProps<"/">) {
         {children}
       </main>
       <Footer />
-      {/* Cortina na cor do módulo: sobrevive à navegação (abertura e núcleos → página do módulo). */}
-      <RouteCurtain />
       <WhatsAppFab />
       {/* Assistente virtual (IA): só existe quando a chave da API está configurada no servidor. */}
       {process.env.ANTHROPIC_API_KEY ? <AssistantWidget /> : null}

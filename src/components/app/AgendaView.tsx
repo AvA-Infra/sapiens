@@ -173,7 +173,7 @@ export function AgendaView({
       </div>
 
       {view === "mes" ? (
-        <div className="overflow-hidden rounded-2xl border border-line">
+        <div className="overflow-hidden rounded-card border border-line">
           <div className="grid grid-cols-7 border-b border-line bg-soft text-center text-xs font-bold uppercase tracking-wide text-ink-soft">
             {["Seg", "Ter", "Qua", "Qui", "Sex", "Sáb", "Dom"].map((d) => (
               <div key={d} className="py-2">
@@ -189,7 +189,7 @@ export function AgendaView({
                 <Link
                   key={d}
                   href={qs({ visao: "semana", data: d })}
-                  className={cn("min-h-20 border-b border-r border-line p-1.5 hover:bg-tint sm:min-h-28 sm:p-2 [&:nth-child(7n)]:border-r-0", outside && "bg-soft/50 text-ink-soft")}
+                  className={cn("min-h-20 border-b border-r border-line p-1.5 hover:bg-tint sm:min-h-28 sm:p-2 [&:nth-child(7n)]:border-r-0", outside && "bg-soft text-ink-soft")}
                   aria-label={`${longDay(d)}: ${list.length ? `${list.length} compromisso${list.length > 1 ? "s" : ""}` : "nada marcado"}`}
                 >
                   <span className={cn("num inline-grid size-7 place-items-center rounded-full text-sm font-semibold", d === today && "bg-primary text-on-primary")}>{Number(d.slice(8))}</span>
@@ -214,7 +214,7 @@ export function AgendaView({
           return (
             <ol className="space-y-4">
               {listDays.map((d) => (
-                <li key={d} className={cn("rounded-2xl border border-line p-4", d === today && "border-primary")}>
+                <li key={d} className={cn("rounded-card border border-line p-4", d === today && "border-primary")}>
                   <h3 className="font-semibold text-navy-900">
                     {cap(longDay(d))}
                     {d === today ? <span className="ml-2 rounded-md bg-primary px-1.5 py-0.5 text-xs text-on-primary">Hoje</span> : null}

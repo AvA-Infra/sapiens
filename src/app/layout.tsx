@@ -12,7 +12,7 @@ import "./globals.css";
 const display = Schibsted_Grotesk({
   variable: "--font-display-face",
   subsets: ["latin"],
-  weight: ["600", "700", "800"],
+  weight: ["600", "700"],
   display: "swap",
 });
 

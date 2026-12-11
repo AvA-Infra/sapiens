@@ -4,7 +4,6 @@ import { InstagramIcon } from "@/components/brand/InstagramIcon";
 import { Logo } from "@/components/brand/Logo";
 import { CookiePreferencesButton } from "@/components/layout/CookieBanner";
 import { Button } from "@/components/ui/Button";
-import { ThemeToggle } from "@/components/theme/ThemeToggle";
 import { brand } from "@/config/brand";
 import { footerNav } from "@/config/nav";
 import { mapsLink, site, whatsappLink } from "@/config/site";
@@ -24,15 +23,15 @@ export function Footer() {
           <p className="mt-6 max-w-xs text-ink-soft">
             {brand.logo.tagline}. {brand.slogan}
           </p>
-          <p className="mt-5 inline-flex items-center gap-2 rounded-[12px] glass px-3 py-1.5 text-sm text-ink">
+          <p className="mt-5 inline-flex items-center gap-2 rounded-[10px] border border-line px-3 py-1.5 text-sm text-ink">
             <Star className="size-4 fill-current text-highlight" aria-hidden />
             Nota {rating} no Google
           </p>
           <div className="mt-7 flex flex-wrap gap-3">
-            <Button href={whatsappLink()} size="sm">
+            <Button href={whatsappLink()} size="sm" variant="light">
               <MessageCircle className="size-4" aria-hidden /> Falar no WhatsApp
             </Button>
-            <Button href={contact.instagram} size="sm" variant="secondary">
+            <Button href={contact.instagram} size="sm" variant="ghost" className="border border-line text-ink hover:bg-white/10">
               <InstagramIcon className="size-4" /> Instagram
             </Button>
           </div>
@@ -94,16 +93,9 @@ export function Footer() {
         </div>
       </div>
 
-      {/* Assinatura tipográfica: o nome em tamanho de cartaz, quase transparente */}
-      <div aria-hidden className="pointer-events-none select-none overflow-hidden">
-        <p className="container-site -mb-[0.22em] font-display text-[clamp(2.5rem,9.6vw,9rem)] font-extrabold uppercase leading-none tracking-[-0.02em] text-white/[0.05]">
-          {brand.name}
-        </p>
-      </div>
-
       <div className="border-t border-line">
         {/* pb extra no celular: o botão flutuante do WhatsApp não cobre os links */}
-        <div className="container-site flex flex-wrap items-center justify-between gap-x-6 gap-y-1 pb-24 pt-4 text-sm text-ink-soft sm:pb-4">
+        <div className="container-site flex flex-wrap items-center justify-between gap-x-6 gap-y-1 pb-24 pt-4 text-sm text-ink-soft lg:pb-4">
           <p>© {site.copyrightYear} {site.name}</p>
           <p className="flex flex-wrap gap-x-5">
             <Link href="/privacidade" className={small}>
@@ -113,12 +105,10 @@ export function Footer() {
               Termos
             </Link>
             <Link href="/creditos" className={small}>
-              Créditos das imagens
+              Créditos
             </Link>
             <CookiePreferencesButton className={small} />
           </p>
-          {/* Tema claro/escuro: no desktop também fica no menu do topo. */}
-          <ThemeToggle withLabel className="mt-3 w-full sm:mt-0 sm:w-auto" />
         </div>
       </div>
     </footer>

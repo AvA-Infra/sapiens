@@ -82,7 +82,8 @@ export async function proxy(request: NextRequest) {
   }
 
   // Sessão em ordem.
-  if (isDeviceScreen || pathname === "/entrar" || pathname === "/ativar") return go(home);
+  // /ativar não redireciona: a página mostra "Você já está logado" com as opções de ir à plataforma ou sair.
+  if (isDeviceScreen || pathname === "/entrar") return go(home);
   if (area === "painel" && estado.papel === "aluno") return go("/aluno");
   if (area === "aluno" && estado.papel !== "aluno") return go("/painel");
 

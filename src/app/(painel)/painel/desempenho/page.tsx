@@ -65,7 +65,7 @@ async function Report({ searchParams }: { searchParams: PageProps<"/painel/desem
                     <span className="num text-ink-soft"><strong className="text-ink">{d.p}%</strong> · {d.t} respostas</span>
                   </div>
                   <div className="mt-1 h-2.5 overflow-hidden rounded-full bg-line" role="img" aria-label={`${d.nome}: ${d.p}%`}>
-                    <div className="h-full rounded-full" style={{ width: `${d.p}%`, background: d.cor }} />
+                    <div className="h-full rounded-full" style={{ width: `${d.p}%`, background: "var(--primary)" }} />
                   </div>
                 </li>
               ))}

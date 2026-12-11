@@ -58,9 +58,9 @@ export function ZoomRoom({ liveId, version, fallbackUrl }: { liveId: string; ver
 
   return (
     <div className="space-y-3">
-      <div ref={root} className={state === "in" ? "min-h-[28rem] overflow-hidden rounded-2xl bg-black" : "hidden"} />
+      <div ref={root} className={state === "in" ? "min-h-[28rem] overflow-hidden rounded-card bg-black" : "hidden"} />
       {state !== "in" ? (
-        <div className="grid aspect-video place-items-center rounded-2xl bg-deep p-6 text-center text-on-deep">
+        <div className="grid aspect-video place-items-center rounded-card bg-deep p-6 text-center text-on-deep">
           <div>
             <Video className="mx-auto size-10 text-highlight" aria-hidden />
             {state === "error" ? (

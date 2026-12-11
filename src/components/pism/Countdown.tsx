@@ -42,7 +42,7 @@ export function Countdown({
       {label ? <p className={cn("text-sm font-semibold", tone === "deep" ? "text-on-deep-soft" : "text-ink-soft")}>{label}</p> : null}
       <dl className="flex gap-2" aria-label={now === null ? undefined : `Faltam ${p.dias} dias, ${p.horas} horas e ${p.min} minutos`}>
         {items.map((i) => (
-          <div key={i.l} className={cn("flex min-w-[3.75rem] flex-col items-center rounded-[14px] bg-surface px-2 py-2 shadow-card", compact && "min-w-12 py-1.5")}>
+          <div key={i.l} className={cn("flex min-w-[3.75rem] flex-col items-center rounded-card bg-surface px-2 py-2 shadow-card", compact && "min-w-12 py-1.5")}>
             <dd className={cn("num font-display font-bold leading-none tracking-[-0.03em] text-navy-900", compact ? "text-xl" : "text-[1.75rem]")}>
               {now === null ? "--" : String(i.v).padStart(2, "0")}
             </dd>

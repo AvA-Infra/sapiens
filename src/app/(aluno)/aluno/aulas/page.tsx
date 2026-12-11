@@ -67,7 +67,7 @@ export default async function AulasPage({ searchParams }: PageProps<"/aluno/aula
           {blocos.map((d) => (
             <details key={d.id} className="card group overflow-hidden" open={blocos.length <= 2}>
               <summary className="flex cursor-pointer list-none items-center gap-4 p-5 [&::-webkit-details-marker]:hidden">
-                <span className="grid size-12 shrink-0 place-items-center rounded-2xl font-display text-lg font-bold" style={{ background: `${d.cor}1f`, color: d.cor }} aria-hidden>
+                <span className="grid size-12 shrink-0 place-items-center rounded-card bg-tint font-display text-lg font-bold text-primary" aria-hidden>
                   {d.nome.slice(0, 2)}
                 </span>
                 <span className="min-w-0 flex-1">
@@ -76,7 +76,7 @@ export default async function AulasPage({ searchParams }: PageProps<"/aluno/aula
                     {d.feitas} de {d.total} aulas concluídas
                   </span>
                   <span className="mt-2 block h-1.5 max-w-xs overflow-hidden rounded-full bg-line" aria-hidden>
-                    <span className="block h-full rounded-full" style={{ width: `${(d.feitas / d.total) * 100}%`, background: d.cor }} />
+                    <span className="block h-full rounded-full bg-primary" style={{ width: `${(d.feitas / d.total) * 100}%` }} />
                   </span>
                 </span>
                 <ChevronDown className="size-5 shrink-0 text-ink-soft transition-transform group-open:rotate-180" aria-hidden />
@@ -85,7 +85,7 @@ export default async function AulasPage({ searchParams }: PageProps<"/aluno/aula
                 {d.assuntos.map((s) => (
                   <section key={s.id} aria-label={s.titulo}>
                     <h3 className="text-sm font-bold uppercase tracking-[0.12em] text-ink-soft">{s.titulo}</h3>
-                    <ul className="mt-2 divide-y divide-line rounded-2xl border border-line">
+                    <ul className="mt-2 divide-y divide-line rounded-card border border-line">
                       {(porAssunto.get(s.id) ?? []).map((a) => {
                         const p = prog.get(a.id);
                         return (

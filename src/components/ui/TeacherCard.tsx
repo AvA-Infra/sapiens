@@ -26,7 +26,7 @@ export function TeacherCard({ teacher, index = 0 }: { teacher: Teacher; index?: 
             <div aria-hidden className="bg-grid absolute inset-0 [mask-image:none]" />
             <span
               aria-hidden
-              className="absolute inset-0 grid place-items-center font-display text-7xl font-extrabold text-highlight/40 transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-110"
+              className="absolute inset-0 grid place-items-center font-display text-7xl font-bold text-highlight/40 transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-110"
             >
               {initials(teacher.name)}
             </span>

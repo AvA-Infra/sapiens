@@ -62,7 +62,7 @@ export default async function PainelLives() {
               </details>
             </li>
           ))}
-          {!futuras.length ? <li className="rounded-2xl bg-soft p-4 text-ink-soft">Nenhuma live marcada.</li> : null}
+          {!futuras.length ? <li className="rounded-card bg-soft p-4 text-ink-soft">Nenhuma live marcada.</li> : null}
         </ul>
       </section>
 
@@ -84,7 +84,7 @@ export default async function PainelLives() {
               ) : null}
             </li>
           ))}
-          {!passadas.length ? <li className="rounded-2xl bg-soft p-4 text-ink-soft">Nenhuma live encerrada ainda.</li> : null}
+          {!passadas.length ? <li className="rounded-card bg-soft p-4 text-ink-soft">Nenhuma live encerrada ainda.</li> : null}
         </ul>
       </section>
     </>

@@ -94,7 +94,7 @@ export function PismCalculator({
       </form>
 
       <div className="flex flex-col gap-4">
-        <div className="rounded-3xl bg-deep p-6 text-on-deep sm:p-8" aria-live="polite">
+        <div className="rounded-card bg-deep p-6 text-on-deep sm:p-8" aria-live="polite">
           <p className="text-sm font-semibold text-on-deep-soft">Pontuação ponderada (estimativa)</p>
           <p className="num mt-2 font-display text-[clamp(3rem,8vw,4.5rem)] font-bold leading-none tracking-[-0.04em]">
             {fmt(total)}
@@ -109,7 +109,7 @@ export function PismCalculator({
               : "Conta: (Módulo I × 2) + (Módulo II × 3) + (Módulo III × 5)."}
           </p>
         </div>
-        <p className="flex gap-3 rounded-2xl bg-tint p-4 text-sm text-ink">
+        <p className="flex gap-3 rounded-card bg-tint p-4 text-sm text-ink">
           <Info className="mt-0.5 size-5 shrink-0 text-brand" aria-hidden />
           <span>
             <strong>É uma estimativa.</strong> Notas mínimas, desempate, cotas e o cálculo exato de cada curso estão no edital oficial da
@@ -117,7 +117,7 @@ export function PismCalculator({
           </span>
         </p>
         {showCta ? (
-          <Button href={whatsappLink(whatsappMessages.calculadora(fmt(total)))} variant="whatsapp" size="lg">
+          <Button href={whatsappLink(whatsappMessages.calculadora(fmt(total)))} variant="primary" size="lg">
             <MessageCircle className="size-5" aria-hidden /> Quero ajuda para chegar lá
           </Button>
         ) : null}

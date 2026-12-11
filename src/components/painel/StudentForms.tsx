@@ -68,7 +68,7 @@ export function TokenReveal({ state }: { state: TokenState }) {
   if (!state.token || !state.nome || !state.whatsapp) return null;
   const msg = whatsappMessages.ativacao(state.nome.split(" ")[0], site.url, state.token);
   return (
-    <div role="status" className="rounded-2xl border-2 border-emerald-600 bg-emerald-50 p-5 text-emerald-950 dark:bg-emerald-950/40 dark:text-emerald-50">
+    <div role="status" className="rounded-card border-2 border-emerald-600 bg-emerald-50 p-5 text-emerald-950 dark:bg-emerald-950/40 dark:text-emerald-50">
       <p className="font-semibold">Token de ativação de {state.nome}</p>
       <p className="mt-2 select-all font-mono text-3xl font-bold tracking-wider">{state.token}</p>
       <p className="mt-1 text-sm">

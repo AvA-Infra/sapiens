@@ -35,9 +35,9 @@ export function brandIcon(size: number, maskable = false) {
           borderRadius: maskable ? 0 : 12 * u,
         }}
       >
-        {bar(10, 28.4, 9.6, "#fff", 0.72)}
-        {bar(20.5, 23.6, 14.4, "#fff", 0.86)}
-        {bar(31, 14, 24, "#bfddf5")}
+        {bar(10, 28.4, 9.6, "#fff")}
+        {bar(20.5, 23.6, 14.4, "#fff")}
+        {bar(31, 14, 24, "#fff")}
       </div>
     ),
     { width: size, height: size },

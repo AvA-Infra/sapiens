@@ -30,7 +30,7 @@ export default async function NotificacoesPage() {
         }
       />
       {data?.length ? (
-        <ul className="max-w-3xl divide-y divide-line rounded-2xl border border-line">
+        <ul className="max-w-3xl divide-y divide-line rounded-card border border-line">
           {data.map((n) => {
             const body = (
               <>

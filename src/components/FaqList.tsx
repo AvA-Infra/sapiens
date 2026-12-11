@@ -27,7 +27,7 @@ export function FaqList({ items }: { items: Faq[] }) {
             key={f.id}
             className={cn(
               "card overflow-hidden transition-[border-color,box-shadow] duration-300",
-              isOpen ? "border-highlight/40 shadow-pop" : "hover:border-line-strong",
+              isOpen ? "border-line-strong" : "hover:border-line-strong",
             )}
           >
             <h3>
@@ -38,14 +38,14 @@ export function FaqList({ items }: { items: Faq[] }) {
                 onClick={() => setOpen(isOpen ? null : f.id)}
                 className="flex min-h-16 w-full items-center justify-between gap-6 px-5 py-4 text-left sm:px-6"
               >
-                <span className="font-display text-[1.45rem] font-semibold leading-tight text-navy-900 sm:text-[1.6rem]">
+                <span className="font-display text-lg font-semibold leading-snug text-navy-900 sm:text-xl">
                   {f.question}
                 </span>
                 <span
                   aria-hidden
                   className={cn(
                     "grid size-9 shrink-0 place-items-center rounded-full border transition-[transform,background-color,border-color,color] duration-300",
-                    isOpen ? "rotate-45 border-primary bg-primary text-on-primary" : "border-line text-brand",
+                    isOpen ? "rotate-45 border-primary text-primary" : "border-line text-brand",
                   )}
                 >
                   <Plus className="size-4" />

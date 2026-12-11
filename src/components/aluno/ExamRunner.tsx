@@ -248,7 +248,7 @@ export function ExamRunner({
 
   return (
     <div className="min-h-dvh bg-paper">
-      <header className="sticky top-0 z-30 border-b border-line bg-surface/95 backdrop-blur">
+      <header className="sticky top-0 z-30 border-b border-line bg-surface">
         <div className="mx-auto flex max-w-5xl items-center gap-3 px-4 py-3">
           <p className="min-w-0 flex-1 truncate font-display font-bold text-navy-900">{titulo}</p>
           <span className="hidden items-center gap-1.5 text-sm text-ink-soft sm:inline-flex" role="status" aria-live="polite">
@@ -405,7 +405,7 @@ export function ExamRunner({
 
       {review ? (
         <div className="fixed inset-0 z-50 grid place-items-center bg-navy-950/60 p-4" role="dialog" aria-modal="true" aria-labelledby="entregar-titulo">
-          <div className="w-full max-w-md rounded-3xl bg-surface p-6 shadow-2xl">
+          <div className="w-full max-w-md rounded-card bg-surface p-6 shadow-2xl">
             <h2 id="entregar-titulo" className="font-display text-2xl font-bold text-navy-900">
               Entregar o simulado?
             </h2>

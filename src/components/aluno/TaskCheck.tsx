@@ -25,7 +25,7 @@ export function TaskCheck({ task }: { task: TaskView }) {
   const [, start] = useTransition();
   const Icon = icons[task.tipo];
   return (
-    <li className={cn("flex items-center gap-3 rounded-2xl border border-line bg-surface p-3 transition-opacity", done && "opacity-60")}>
+    <li className={cn("flex items-center gap-3 rounded-card border border-line bg-surface p-3 transition-opacity", done && "opacity-60")}>
       <button
         type="button"
         role="checkbox"
@@ -38,14 +38,14 @@ export function TaskCheck({ task }: { task: TaskView }) {
           })
         }
         className={cn(
-          "grid size-9 shrink-0 place-items-center rounded-xl border-2 transition-colors",
+          "grid size-9 shrink-0 place-items-center rounded-control border-2 transition-colors",
           done ? "border-primary bg-primary text-on-primary" : "border-line-strong hover:border-primary",
         )}
       >
         {done ? <Check className="size-5" aria-hidden /> : null}
       </button>
-      <span className="grid size-9 shrink-0 place-items-center rounded-xl" style={{ background: task.cor ? `${task.cor}1f` : undefined }} aria-hidden>
-        <Icon className="size-5" style={{ color: task.cor ?? "var(--primary)" }} />
+      <span className="grid size-9 shrink-0 place-items-center rounded-control" aria-hidden>
+        <Icon className="size-5 text-primary" />
       </span>
       <span className="min-w-0 flex-1">
         <span className={cn("block truncate font-semibold text-navy-900", done && "line-through")}>{task.titulo}</span>
@@ -54,7 +54,7 @@ export function TaskCheck({ task }: { task: TaskView }) {
         </span>
       </span>
       {task.href && !done ? (
-        <Link href={task.href} className="btn-press shrink-0 rounded-xl px-3 py-2 text-sm font-semibold text-brand hover:bg-tint">
+        <Link href={task.href} className="btn-press shrink-0 rounded-control px-3 py-2 text-sm font-semibold text-brand hover:bg-tint">
           Abrir
         </Link>
       ) : null}

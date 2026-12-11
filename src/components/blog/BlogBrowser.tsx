@@ -26,7 +26,7 @@ export function BlogBrowser({ posts }: { posts: PostCard[] }) {
         <>
           <Link
             href={`/blog/${first.slug}`}
-            className="group mt-10 grid gap-8 rounded-3xl border border-line bg-surface/60 p-7 transition-colors hover:border-primary/60 sm:p-10 lg:grid-cols-[1.4fr_1fr] lg:items-end"
+            className="group mt-10 grid gap-8 rounded-card border border-line bg-surface/60 p-7 transition-colors hover:border-primary/60 sm:p-10 lg:grid-cols-[1.4fr_1fr] lg:items-end"
           >
             <h2 className="font-display text-4xl font-bold leading-[1.05] text-ink transition-colors group-hover:text-primary sm:text-5xl">
               {first.title}

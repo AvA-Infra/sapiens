@@ -99,7 +99,7 @@ export default async function PainelHome() {
               ))}
             </ul>
           ) : (
-            <p className="rounded-2xl bg-soft p-4 text-ink-soft">Nenhuma live marcada.</p>
+            <p className="rounded-card bg-soft p-4 text-ink-soft">Nenhuma live marcada.</p>
           )}
         </section>
       </div>

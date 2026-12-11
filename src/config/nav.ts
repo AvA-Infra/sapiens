@@ -1,10 +1,11 @@
-/** Menu principal do site público (navbar e menu do celular). */
+/** Menu principal do site público (navbar e gaveta do celular). */
 export const nav = [
   { href: "/pism", label: "O PISM" },
-  { href: "/calculadora-pism", label: "Calculadora" },
+  { href: "/#turmas", label: "Turmas" },
+  { href: "/#plataforma", label: "Plataforma" },
   { href: "/quem-cursa-aprova", label: "Aprovados" },
+  { href: "/calculadora-pism", label: "Calculadora" },
   { href: "/duvidas", label: "Dúvidas" },
-  { href: "/contato", label: "Contato" },
 ];
 
 /** Rodapé: tudo o que existe no site, em três grupos. */
@@ -30,8 +31,8 @@ export const footerNav = [
   {
     title: "Alunos",
     links: [
-      { href: "/ativar", label: "Ativar acesso" },
       { href: "/entrar", label: "Entrar" },
+      { href: "/ativar", label: "Primeiro acesso (código)" },
       { href: "/aluno", label: "Plataforma" },
       { href: "/esqueci-senha", label: "Esqueci a senha" },
     ],

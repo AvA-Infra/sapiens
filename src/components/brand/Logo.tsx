@@ -1,71 +1,57 @@
-import Image from "next/image";
 import { brand } from "@/config/brand";
 import { cn } from "@/lib/utils";
 
 /**
- * Símbolo do design original: o cérebro azul luminoso (public/marca/cerebro-2x.png, fundo removido), agora
- * como símbolo do Aprovação PISM. O arquivo vem recortado no tamanho do cérebro; a máscara oval esmaece as
- * quinas cortadas retas (importante sobre fundo branco). Servido em 1x e 2x pelo Next.
- * O ícone do app e o favicon continuam com o símbolo de barras (src/app/icon.svg), que funciona em 16 px.
+ * Símbolo do Aprovação PISM: três barras na proporção dos pesos do PISM (2, 3 e 5) sobre o azul da marca.
+ * É o mesmo desenho do favicon (src/app/icon.svg), em uma cor só, sem brilho. Funciona de 16 px a cartaz.
  */
-export function LogoMark({ className, title, priority }: { className?: string; title?: string; priority?: boolean }) {
+export function LogoMark({ className, title }: { className?: string; title?: string; priority?: boolean }) {
   return (
-    <span className={cn("inline-flex shrink-0 items-center justify-center", className)}>
-      <Image
-        src="/marca/cerebro-2x.png"
-        alt={title ?? ""}
-        aria-hidden={title ? undefined : true}
-        width={194}
-        height={244}
-        priority={priority}
-        className="h-full w-auto object-contain [-webkit-mask-image:radial-gradient(ellipse_closest-side,#000_80%,transparent_100%)] [mask-image:radial-gradient(ellipse_closest-side,#000_80%,transparent_100%)]"
-      />
-    </span>
+    <svg
+      viewBox="0 0 48 48"
+      role={title ? "img" : undefined}
+      aria-label={title}
+      aria-hidden={title ? undefined : true}
+      className={cn("shrink-0", className)}
+    >
+      <rect width="48" height="48" rx="11" fill="var(--logo-bg, #1f4fbf)" />
+      <rect x="10" y="28.4" width="7" height="9.6" rx="1.5" fill="var(--logo-fg, #fff)" />
+      <rect x="20.5" y="23.6" width="7" height="14.4" rx="1.5" fill="var(--logo-fg, #fff)" />
+      <rect x="31" y="14" width="7" height="24" rx="1.5" fill="var(--logo-fg, #fff)" />
+    </svg>
   );
 }
 
-/** Medidas do design original (nome em caixa alta e linha de apoio fina embaixo). */
 const sizes = {
-  sm: { mark: "h-10", name: "text-[1.2rem]", tag: "text-[0.5rem]" },
-  md: { mark: "h-12", name: "text-[1.45rem]", tag: "text-[0.58rem]" },
-  lg: { mark: "h-16", name: "text-[2.1rem]", tag: "text-[0.64rem]" },
+  sm: { mark: "size-9", name: "text-[1.125rem]", tag: "text-[0.6875rem]" },
+  md: { mark: "size-10", name: "text-[1.25rem]", tag: "text-xs" },
+  lg: { mark: "size-12", name: "text-[1.5rem]", tag: "text-[0.8125rem]" },
 } as const;
 
 /**
- * Cérebro + nome, no formato do design original: nome em caixa alta e a linha de apoio embaixo.
- * `compact`: o nome recolhe (com mola) e fica só o símbolo (navbar ao rolar).
- * O nome continua no HTML (só recortado), então o link segue com o mesmo nome acessível.
+ * Símbolo + nome. A linha de apoio (tag) aparece embaixo do nome; `compact` esconde o nome e deixa só o
+ * símbolo (o nome continua acessível pelo link que envolve o logo).
  */
 export function Logo({
   className,
   size = "md",
   compact = false,
-  priority,
   tag = brand.logo.tagline,
 }: {
   className?: string;
   size?: keyof typeof sizes;
   compact?: boolean;
   priority?: boolean;
-  /** Linha de baixo do logo (ex.: "Área do aluno"). */
-  tag?: string;
+  /** Linha de baixo do logo (ex.: "Área do aluno"). null = sem linha. */
+  tag?: string | null;
 }) {
   const s = sizes[size];
   return (
-    <span className={cn("inline-flex items-center text-navy-900", className)}>
-      <span className="inline-flex shrink-0 drop-shadow-[0_1px_3px_rgb(27_155_224/0.3)] dark:drop-shadow-none">
-        <LogoMark className={s.mark} priority={priority} />
-      </span>
-      <span
-        className={cn(
-          "logo-word grid transition-[grid-template-columns,opacity,margin] duration-500 ease-[var(--ease-spring)]",
-          compact ? "ml-0 grid-cols-[0fr] opacity-0" : "ml-3 grid-cols-[1fr] opacity-100",
-        )}
-      >
-        <span className="flex min-w-0 flex-col overflow-hidden whitespace-nowrap pt-0.5 leading-none">
-          <span className={cn("font-display font-bold uppercase leading-[1.1] tracking-[0.04em]", s.name)}>{brand.name}</span>
-          <span className={cn("mt-1 whitespace-nowrap font-semibold uppercase tracking-[0.18em] text-brand", s.tag)}>{tag}</span>
-        </span>
+    <span className={cn("inline-flex items-center gap-2.5 text-navy-900", className)}>
+      <LogoMark className={s.mark} />
+      <span className={cn("logo-word flex min-w-0 flex-col leading-none", compact && "sr-only")}>
+        <span className={cn("whitespace-nowrap font-display font-bold tracking-[-0.02em]", s.name)}>{brand.name}</span>
+        {tag ? <span className={cn("mt-1 whitespace-nowrap font-medium text-ink-soft", s.tag)}>{tag}</span> : null}
       </span>
     </span>
   );

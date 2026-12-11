@@ -53,7 +53,7 @@ export default async function AoVivoPage() {
           <h2 id="gravacoes" className="mb-3 font-display text-xl font-bold text-navy-900">
             Já aconteceram
           </h2>
-          <ul className="divide-y divide-line rounded-2xl border border-line">
+          <ul className="divide-y divide-line rounded-card border border-line">
             {passadas.map((l) => {
               const aula = aulaDaLive.get(l.id);
               const href = aula ? `/aluno/aulas/${aula}` : l.gravacao_url;

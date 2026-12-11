@@ -2,33 +2,33 @@ import Link from "next/link";
 import type { ComponentProps } from "react";
 import { cn } from "@/lib/cn";
 
-type Variant = "primary" | "secondary" | "ghost" | "accent" | "navy" | "whatsapp";
+type Variant = "primary" | "secondary" | "ghost" | "accent" | "navy" | "whatsapp" | "light";
 type Size = "default" | "sm" | "lg";
 
 /**
- * Botão do site. Um formato só (cantos de 14px) e três alturas fixas, para botões lado a lado ficarem
- * sempre do mesmo tamanho: sm 40px (barras e tabelas), default 48px, lg 56px (chamadas principais).
- * Primário cheio, secundário em vidro (.glass), fantasma só texto. Afunda ao pressionar.
+ * Botão do site e da plataforma. Cantos de 10px e três alturas fixas, para botões lado a lado ficarem
+ * sempre do mesmo tamanho: sm 40px (barras e tabelas), default 48px, lg 52px (chamadas principais).
+ * Primário: azul cheio. Secundário: branco com borda. Fantasma: só texto. `light`: branco sobre o marinho.
  */
 const base =
-  "btn inline-flex shrink-0 select-none items-center justify-center gap-2 whitespace-nowrap rounded-[14px] font-semibold tracking-[-0.01em] " +
-  "focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-primary " +
+  "btn inline-flex shrink-0 select-none items-center justify-center gap-2 whitespace-nowrap rounded-[10px] font-semibold " +
+  "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary " +
   "disabled:pointer-events-none disabled:opacity-50";
 
 const sizes: Record<Size, string> = {
   sm: "h-10 px-4 text-[0.9375rem]",
   default: "h-12 px-5 text-base",
-  lg: "h-14 px-7 text-[1.0625rem]",
+  lg: "h-[3.25rem] px-6 text-base",
 };
 
 const variants: Record<Variant, string> = {
-  primary:
-    "btn-primary bg-primary text-on-primary shadow-[inset_0_1px_0_rgb(255_255_255/0.22),0_1px_2px_rgb(var(--shadow-rgb)/0.18)] hover:bg-primary-hover",
-  secondary: "glass text-navy-900 hover:text-primary",
+  primary: "bg-primary text-on-primary hover:bg-primary-hover",
+  secondary: "border border-line-strong bg-surface text-navy-900 hover:border-primary hover:text-primary",
   ghost: "text-navy-900 hover:bg-tint",
   navy: "bg-navy-900 text-paper hover:bg-navy-700",
   accent: "bg-tint text-brand hover:bg-highlight-soft",
-  whatsapp: "btn-primary bg-whatsapp text-white shadow-[inset_0_1px_0_rgb(255_255_255/0.2)] hover:brightness-110",
+  whatsapp: "bg-whatsapp text-white hover:brightness-110",
+  light: "bg-white text-[#0b2545] hover:bg-[#eaf0fb]",
 };
 
 type Props = { variant?: Variant; size?: Size } & (

@@ -1,7 +1,7 @@
 import Image from "next/image";
 import type { CSSProperties } from "react";
 import { ImageIcon } from "lucide-react";
-import { Pending } from "@/components/ui/Section";
+import { Pending, showPending } from "@/components/ui/Section";
 import type { Photo } from "@/config/content";
 import { cn } from "@/lib/cn";
 
@@ -15,12 +15,13 @@ const spans = ["lg:col-span-2 lg:row-span-2", "", "", "", ""];
 
 /**
  * Galeria do espaço. Com fotos: mosaico com next/image e desfoque enquanto carrega.
- * Sem fotos: o mesmo mosaico com molduras vazias e o aviso [PREENCHER], para mostrar onde elas entram.
+ * Sem fotos: nada para o público; com NEXT_PUBLIC_MOSTRAR_PENDENCIAS=1, as molduras vazias e o aviso [PREENCHER].
  */
 export function SpaceGallery({ photos, limit }: { photos: Photo[]; limit?: number }) {
   const list = limit ? photos.slice(0, limit) : photos;
 
   if (list.length === 0) {
+    if (!showPending) return null;
     return (
       <div>
         <ul aria-hidden className="grid auto-rows-[10rem] grid-cols-2 gap-3 sm:auto-rows-[12rem] lg:grid-cols-4">

@@ -31,6 +31,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { Logo } from "@/components/brand/Logo";
+import { THEME_STORAGE_KEY } from "@/components/theme/theme";
 import { ThemeToggle } from "@/components/theme/ThemeToggle";
 import { signOut } from "@/lib/auth-actions";
 import { cn } from "@/lib/cn";
@@ -187,6 +188,17 @@ export function AppShell({
     setNavPath(pathname);
     setOpen(false);
   }
+  // Tema: o escuro (se escolhido) vale só aqui dentro. Ao sair para o site público, volta ao claro.
+  useEffect(() => {
+    let saved: string | null = null;
+    try {
+      saved = localStorage.getItem(THEME_STORAGE_KEY);
+    } catch {
+      /* sem localStorage */
+    }
+    document.documentElement.classList.toggle("dark", saved === "dark");
+    return () => document.documentElement.classList.remove("dark");
+  }, []);
   useEffect(() => {
     if (!open) return;
     closeRef.current?.focus();
@@ -202,7 +214,7 @@ export function AppShell({
   // Cartão de quem está logado (o cartão "Matrícula ativa" do design original).
   const area = bottom?.length ? "Área do aluno" : "Painel da equipe";
   const who = (bell: boolean) => (
-    <div className="mx-4 mb-5 flex items-center gap-2 rounded-2xl border border-line p-4">
+    <div className="mx-4 mb-5 flex items-center gap-2 rounded-card border border-line p-4">
       <div className="min-w-0 flex-1">
         <p className="flex items-center gap-2 text-xs font-semibold text-brand">
           <span aria-hidden className="size-2 rounded-full bg-primary" /> {user.papel}
@@ -220,7 +232,7 @@ export function AppShell({
       </a>
 
       {/* Desktop: barra lateral */}
-      <aside className="fixed inset-y-0 left-0 z-40 hidden w-72 flex-col border-r border-line bg-soft/80 backdrop-blur-xl lg:flex">
+      <aside className="fixed inset-y-0 left-0 z-40 hidden w-72 flex-col border-r border-line bg-soft lg:flex">
         <div className="flex items-center justify-between px-5 pb-5 pt-6">
           <Link href={groups[0]?.items[0]?.href ?? "/"} aria-label="Início da plataforma">
             <Logo size="sm" tag={area} />
@@ -232,7 +244,7 @@ export function AppShell({
       </aside>
 
       {/* Celular: barra no topo */}
-      <header className="sticky top-0 z-40 flex h-14 items-center justify-between border-b border-line bg-paper/85 px-3 backdrop-blur-xl lg:hidden">
+      <header className="sticky top-0 z-40 flex h-14 items-center justify-between border-b border-line bg-paper px-3 lg:hidden">
         <Link href={groups[0]?.items[0]?.href ?? "/"} aria-label="Início da plataforma" className="px-1">
           <Logo size="sm" tag={area} />
         </Link>
@@ -279,7 +291,7 @@ export function AppShell({
       {bottom?.length ? (
         <nav
           aria-label="Atalhos"
-          className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-paper/90 pb-[env(safe-area-inset-bottom)] backdrop-blur-xl lg:hidden"
+          className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-paper pb-[env(safe-area-inset-bottom)] lg:hidden"
         >
           <ul className="grid grid-cols-5">
             {bottom.map((it) => {

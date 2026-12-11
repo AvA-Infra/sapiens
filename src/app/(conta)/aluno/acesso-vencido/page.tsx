@@ -34,7 +34,7 @@ async function Content() {
             : `O acesso de ${user.nome.split(" ")[0]} terminou${venc ? ` em ${venc}` : ""}. Seu progresso, anotações e resultados continuam guardados: ao renovar, tudo volta como estava.`}
       </p>
       <div className="mt-9 flex flex-col items-center gap-3">
-        <Button href={whatsappLink(whatsappMessages.renovar(user.nome))} variant="whatsapp" size="lg">
+        <Button href={whatsappLink(whatsappMessages.renovar(user.nome))} variant="primary" size="lg">
           <MessageCircle className="size-5" aria-hidden /> {futuro ? "Falar com a escola" : "Renovar pelo WhatsApp"}
         </Button>
         <form action={signOut}>

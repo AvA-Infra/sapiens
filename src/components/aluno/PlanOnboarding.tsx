@@ -111,7 +111,7 @@ export function PlanOnboarding({
           {state.error}
         </p>
       ) : null}
-      <button type="submit" disabled={pending} className="btn-press min-h-14 w-full rounded-2xl bg-primary px-6 text-lg font-semibold text-on-primary disabled:opacity-60 sm:w-auto">
+      <button type="submit" disabled={pending} className="btn-press min-h-14 w-full rounded-card bg-primary px-6 text-lg font-semibold text-on-primary disabled:opacity-60 sm:w-auto">
         {pending ? "Montando o seu plano..." : initial ? "Salvar e refazer o plano" : "Montar meu plano"}
       </button>
     </form>

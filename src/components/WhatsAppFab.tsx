@@ -10,9 +10,8 @@ export function WhatsAppIcon({ className }: { className?: string }) {
 }
 
 /**
- * Botão flutuante de WhatsApp: a conversão principal do site, sempre à mão no celular.
- * Círculo verde com um anel que pulsa uma vez ao carregar; no hover/foco mostra um balão com o texto.
- * No celular fica acima do dock de navegação (--dock), nunca em cima dele.
+ * Botão flutuante de WhatsApp: só o círculo verde. No desktop, o texto aparece ao passar o mouse (ou no foco).
+ * No celular fica menor e encostado no canto; o rodapé reserva espaço embaixo para ele não cobrir links.
  */
 export function WhatsAppFab() {
   return (
@@ -21,18 +20,16 @@ export function WhatsAppFab() {
       target="_blank"
       rel="noopener noreferrer"
       aria-label={`Falar com o Aprovação PISM no WhatsApp: ${site.contact.phoneDisplay}`}
-      className="group fixed bottom-[calc(var(--dock)+var(--buybar,0px)+1rem)] right-[max(1rem,env(safe-area-inset-right))] z-40 sm:right-[max(1.5rem,env(safe-area-inset-right))] lg:bottom-6"
+      className="group fixed bottom-[max(1rem,env(safe-area-inset-bottom))] right-[max(1rem,env(safe-area-inset-right))] z-40 flex items-center lg:bottom-6 lg:right-6"
     >
       <span
-        role="tooltip"
-        className="pointer-events-none absolute right-[calc(100%+0.75rem)] top-1/2 hidden -translate-y-1/2 translate-x-2 whitespace-nowrap rounded-control border border-line bg-surface px-3.5 py-2 text-sm font-semibold text-navy-900 opacity-0 shadow-pop transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-0 group-hover:opacity-100 group-focus-visible:translate-x-0 group-focus-visible:opacity-100 sm:block"
+        aria-hidden
+        className="pointer-events-none mr-3 hidden whitespace-nowrap rounded-[10px] border border-line bg-surface px-3.5 py-2 text-sm font-semibold text-navy-900 opacity-0 shadow-pop transition-opacity duration-200 lg:block lg:group-hover:opacity-100 lg:group-focus-visible:opacity-100"
       >
-        Tire suas dúvidas no WhatsApp
-        <span className="block font-mono text-xs font-normal text-ink-soft">{site.contact.phoneDisplay}</span>
+        Falar no WhatsApp
       </span>
-      <span className="relative grid size-14 place-items-center rounded-full bg-whatsapp text-white shadow-[0_10px_30px_-8px_rgb(14_122_63/0.6)] ring-1 ring-white/20 transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-0.5 group-hover:scale-105 group-active:scale-95">
-        <span aria-hidden className="absolute inset-0 rounded-full bg-whatsapp [animation:ping-soft_1.8s_cubic-bezier(0,0,0.2,1)_1.2s_1]" />
-        <WhatsAppIcon className="relative size-7" />
+      <span className="grid size-12 place-items-center rounded-full bg-whatsapp text-white shadow-pop transition-colors group-hover:brightness-110 lg:size-14">
+        <WhatsAppIcon className="size-6 lg:size-7" />
       </span>
     </a>
   );

@@ -110,7 +110,7 @@ export default async function DesempenhoPage() {
                         </span>
                       </div>
                       <div className="mt-1 h-2.5 overflow-hidden rounded-full bg-line" role="img" aria-label={`${d.nome}: ${p}% de acerto`}>
-                        <div className="h-full rounded-full" style={{ width: `${p}%`, background: d.cor }} />
+                        <div className="h-full rounded-full" style={{ width: `${p}%`, background: "var(--primary)" }} />
                       </div>
                     </li>
                   );

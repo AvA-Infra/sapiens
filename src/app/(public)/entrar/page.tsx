@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { Suspense } from "react";
 import { LoginForm } from "@/components/AuthForm";
 import { AuthShell } from "@/components/auth/AuthShell";
@@ -32,8 +33,8 @@ async function Form({ searchParams }: { searchParams: Promise<{ next?: string; m
           role="status"
           className={
             notice.tone === "warn"
-              ? "mb-6 rounded-xl bg-amber-50 p-4 font-medium text-amber-900 dark:bg-amber-950/40 dark:text-amber-100"
-              : "mb-6 rounded-xl bg-tint p-4 font-medium text-navy-900"
+              ? "mb-6 rounded-[10px] border border-amber-200 bg-amber-50 p-4 font-medium text-amber-900"
+              : "mb-6 rounded-[10px] border border-line bg-soft p-4 font-medium text-navy-900"
           }
         >
           {notice.text}
@@ -46,7 +47,18 @@ async function Form({ searchParams }: { searchParams: Promise<{ next?: string; m
 
 export default function EntrarPage({ searchParams }: PageProps<"/entrar">) {
   return (
-    <AuthShell title="Bom te ver de volta." lead="Entre para continuar de onde você parou.">
+    <AuthShell
+      title="Entrar"
+      lead="Acesse a plataforma do Aprovação PISM."
+      footer={
+        <p>
+          Primeiro acesso?{" "}
+          <Link href="/ativar" className="font-semibold text-brand underline-offset-4 hover:underline">
+            Tenho um código de ativação
+          </Link>
+        </p>
+      }
+    >
       <Suspense fallback={<div className="skeleton h-80" aria-label="Carregando" />}>
         <Form searchParams={searchParams as Promise<{ next?: string; motivo?: string }>} />
       </Suspense>

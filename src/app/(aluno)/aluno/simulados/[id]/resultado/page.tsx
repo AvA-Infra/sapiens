@@ -87,7 +87,7 @@ export default async function ResultadoPage({ params }: PageProps<"/aluno/simula
       </section>
 
       {pendentesDisc ? (
-        <p className="mt-4 flex items-center gap-2 rounded-2xl bg-tint p-4 text-navy-900">
+        <p className="mt-4 flex items-center gap-2 rounded-card bg-tint p-4 text-navy-900">
           <Clock3 className="size-5 shrink-0 text-primary" aria-hidden /> As discursivas ainda estão com o professor. Sua nota sobe quando ele corrigir, e você recebe uma notificação.
         </p>
       ) : null}
@@ -98,7 +98,7 @@ export default async function ResultadoPage({ params }: PageProps<"/aluno/simula
             Questão por questão
           </h2>
           {!r.liberado ? (
-            <div className="flex items-start gap-3 rounded-2xl border border-dashed border-line-strong p-5">
+            <div className="flex items-start gap-3 rounded-card border border-dashed border-line-strong p-5">
               <Lock className="mt-0.5 size-5 shrink-0 text-ink-soft" aria-hidden />
               <p className="text-ink">
                 O gabarito e a correção de cada questão saem quando o simulado fechar para toda a turma, em <strong>{fmtDateTime(r.fecha_em)}</strong>.
@@ -112,7 +112,7 @@ export default async function ResultadoPage({ params }: PageProps<"/aluno/simula
                   <li key={i.questao_id} className="card p-5">
                     <div className="flex flex-wrap items-center gap-2 text-sm font-semibold">
                       <span className="num rounded-md bg-navy-900 px-2 py-0.5 text-paper dark:bg-primary">{k + 1}</span>
-                      {d ? <span style={{ color: d.cor }}>{d.nome}</span> : null}
+                      {d ? <span className="text-primary">{d.nome}</span> : null}
                       <span className="ml-auto inline-flex items-center gap-1.5">
                         {i.correta === true ? (
                           <CheckCircle2 className="size-5 text-emerald-600" aria-label="Certa" />
@@ -185,7 +185,7 @@ export default async function ResultadoPage({ params }: PageProps<"/aluno/simula
                         <span className="num">{p}%</span>
                       </div>
                       <div className="mt-1 h-2 overflow-hidden rounded-full bg-line" aria-hidden>
-                        <div className="h-full rounded-full" style={{ width: `${p}%`, background: d?.cor ?? "var(--primary)" }} />
+                        <div className="h-full rounded-full" style={{ width: `${p}%`, background: "var(--primary)" }} />
                       </div>
                     </li>
                   );
@@ -199,7 +199,7 @@ export default async function ResultadoPage({ params }: PageProps<"/aluno/simula
               <h2 id="ranking" className="mb-3 flex items-center gap-2 font-display text-xl font-bold text-navy-900">
                 <Trophy className="size-5 text-amber-500" aria-hidden /> Ranking da turma
               </h2>
-              <ol className="divide-y divide-line rounded-2xl border border-line">
+              <ol className="divide-y divide-line rounded-card border border-line">
                 {(ranking as { posicao: number; nome: string; nota: number; eu: boolean }[]).slice(0, 20).map((x, k) => (
                   <li key={k} className={cn("flex items-center gap-3 px-4 py-2.5", x.eu && "bg-tint font-bold")}>
                     <span className="num w-8 text-ink-soft">{x.posicao}º</span>

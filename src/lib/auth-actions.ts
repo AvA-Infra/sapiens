@@ -154,7 +154,8 @@ export async function changePassword(_prev: AuthState, formData: FormData): Prom
   return { message: "Senha trocada." };
 }
 
-export async function signOut() {
+/** Encerra a sessão atual (e libera a conta para outro aparelho sem contar troca). */
+async function endSession() {
   if (isSupabaseConfigured) {
     const supabase = await createClient();
     const { data } = await supabase.auth.getClaims();
@@ -170,5 +171,15 @@ export async function signOut() {
     }
     await supabase.auth.signOut({ scope: "local" });
   }
+}
+
+export async function signOut() {
+  await endSession();
   redirect("/entrar?motivo=saiu");
+}
+
+/** "Sair e ativar outro código": sai e volta para a tela de ativação. */
+export async function signOutToActivate() {
+  await endSession();
+  redirect("/ativar");
 }

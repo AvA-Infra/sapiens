@@ -98,7 +98,7 @@ export default async function AulaPage({ params }: PageProps<"/aluno/aulas/[id]"
             {(duvidas.data ?? []).length ? (
               <ul className="space-y-3">
                 {(duvidas.data ?? []).map((d) => (
-                  <li key={d.id} className="rounded-2xl border border-line p-4">
+                  <li key={d.id} className="rounded-card border border-line p-4">
                     <p className="text-sm text-ink-soft">
                       {d.user_id === user.id ? "Você" : "Colega da turma"} · {fmtDateTime(d.criado_em)}
                     </p>

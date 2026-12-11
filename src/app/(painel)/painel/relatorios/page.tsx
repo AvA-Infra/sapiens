@@ -19,7 +19,7 @@ function parentsMessage(r: ReportRow) {
 }
 
 function Table({ rows, cols }: { rows: ReportRow[]; cols: ("ultimo" | "venc" | "semana" | "acoes" | "renovar" | "pais")[] }) {
-  if (!rows.length) return <p className="rounded-2xl bg-soft p-4 text-ink-soft">Ninguém aqui. Ótimo sinal.</p>;
+  if (!rows.length) return <p className="rounded-card bg-soft p-4 text-ink-soft">Ninguém aqui. Ótimo sinal.</p>;
   return (
     <div className="card overflow-x-auto">
       <table className="w-full min-w-[40rem] text-left text-sm">

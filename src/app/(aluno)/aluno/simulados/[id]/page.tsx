@@ -38,7 +38,7 @@ export default async function SimuladoPage({ params }: PageProps<"/aluno/simulad
             <li className="flex items-center gap-3"><Clock className="size-5 text-primary" aria-hidden /> Aberto até {fmtDateTime(s.fecha_em)}</li>
             {s.ranking ? <li className="flex items-center gap-3"><Trophy className="size-5 text-primary" aria-hidden /> Com ranking da turma</li> : null}
           </ul>
-          <div className="rounded-2xl bg-soft p-4 text-sm text-ink">
+          <div className="rounded-card bg-soft p-4 text-sm text-ink">
             <p className="font-semibold text-navy-900">Antes de começar</p>
             <ul className="mt-2 list-disc space-y-1 pl-5">
               <li>O tempo começa a contar quando você clicar em começar e não para se você sair.</li>

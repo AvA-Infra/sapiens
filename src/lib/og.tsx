@@ -44,23 +44,20 @@ export async function renderOg({ eyebrow, title }: { eyebrow: string; title: str
           justifyContent: "space-between",
           padding: "64px 72px",
           backgroundColor: "#0b2545",
-          backgroundImage:
-            "linear-gradient(to right, rgba(255,255,255,0.04) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.04) 1px, transparent 1px)",
-          backgroundSize: "56px 56px, 56px 56px",
           color: "#ffffff",
           fontFamily: "Schibsted Grotesk",
         }}
       >
         <div style={{ display: "flex", alignItems: "center", gap: 20 }}>
           <div style={{ width: 64, height: 64, borderRadius: 16, background: "#1f4fbf", display: "flex", alignItems: "flex-end", gap: 6, padding: "0 13px 13px" }}>
-            <div style={{ width: 9, height: 13, borderRadius: 3, background: "rgba(255,255,255,0.72)" }} />
-            <div style={{ width: 9, height: 19, borderRadius: 3, background: "rgba(255,255,255,0.86)" }} />
-            <div style={{ width: 9, height: 32, borderRadius: 3, background: "#bfddf5" }} />
+            <div style={{ width: 9, height: 13, borderRadius: 3, background: "#ffffff" }} />
+            <div style={{ width: 9, height: 19, borderRadius: 3, background: "#ffffff" }} />
+            <div style={{ width: 9, height: 32, borderRadius: 3, background: "#ffffff" }} />
           </div>
           <div style={{ display: "flex", flexDirection: "column" }}>
-            <span style={{ fontSize: 34, fontWeight: 800, letterSpacing: 1, lineHeight: 1 }}>{brand.logo.main}</span>
-            <span style={{ fontSize: 16, fontWeight: 500, letterSpacing: 4, color: "#8db2f5", marginTop: 6, fontFamily: "Hanken Grotesk" }}>
-              {brand.logo.top.toUpperCase()}
+            <span style={{ fontSize: 34, fontWeight: 700, lineHeight: 1 }}>{brand.name}</span>
+            <span style={{ fontSize: 18, fontWeight: 500, color: "#a9b8cc", marginTop: 8, fontFamily: "Hanken Grotesk" }}>
+              {brand.logo.tagline}
             </span>
           </div>
         </div>

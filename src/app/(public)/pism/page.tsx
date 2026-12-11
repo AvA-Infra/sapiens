@@ -37,7 +37,7 @@ export default async function PismPage() {
         </div>
       </header>
 
-      <section aria-labelledby="modulos" className="bg-soft/70 py-section">
+      <section aria-labelledby="modulos" className="bg-soft py-section">
         <div className="container-site">
           <h2 id="modulos" className="text-title text-navy-900" data-reveal>
             Os três módulos
@@ -45,7 +45,7 @@ export default async function PismPage() {
           <ol className="mt-10 grid gap-4 md:grid-cols-3">
             {pismModules.map((m, i) => (
               <li key={m.n} className="card p-7" data-reveal style={{ "--i": i } as CSSProperties}>
-                <p className="num font-display text-6xl font-extrabold leading-none tracking-[-0.04em] text-primary">{m.weight}</p>
+                <p className="num font-display text-6xl font-bold leading-none tracking-[-0.04em] text-primary">{m.weight}</p>
                 <p className="mt-1 text-sm font-semibold text-ink-soft">peso</p>
                 <h3 className="mt-6 font-display text-2xl font-bold text-navy-900">{m.name}</h3>
                 <p className="mt-1 font-semibold text-brand">{m.year}</p>
@@ -108,7 +108,7 @@ export default async function PismPage() {
       </section>
 
       {calendar.length > 0 && (
-        <section aria-labelledby="calendario" className="bg-soft/70 py-section">
+        <section aria-labelledby="calendario" className="bg-soft py-section">
           <div className="container-site">
             <h2 id="calendario" className="text-title text-navy-900" data-reveal>
               Calendário
@@ -150,7 +150,7 @@ export default async function PismPage() {
             Prepare-se para o seu módulo
           </h2>
           <div className="flex flex-wrap gap-3">
-            <Button href={whatsappLink()} variant="whatsapp" size="lg">
+            <Button href={whatsappLink()} variant="light" size="lg">
               <MessageCircle className="size-5" aria-hidden /> Falar no WhatsApp
             </Button>
             <Button href="/#turmas" variant="secondary" size="lg">

@@ -71,10 +71,7 @@ export default function EstruturaPage() {
                       ))}
                     </ul>
                   ) : (
-                    <p className="mt-1 text-ink-soft">
-                      <span className="font-mono text-sm text-brand">[PREENCHER]</span> Horário de atendimento. Edite em{" "}
-                      <code>src/config/site.ts</code>.
-                    </p>
+                    <p className="mt-1 text-ink">Combine o melhor horário pelo WhatsApp.</p>
                   )}
                 </div>
               </li>

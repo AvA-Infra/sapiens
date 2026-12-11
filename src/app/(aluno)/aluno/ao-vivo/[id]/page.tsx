@@ -56,14 +56,14 @@ export default async function LivePage({ params }: PageProps<"/aluno/ao-vivo/[id
       <div className="grid gap-8 lg:grid-cols-[1fr_18rem]">
         <div className="min-w-0">
           {status === "agendada" ? (
-            <div className="grid aspect-video place-items-center rounded-2xl bg-deep p-6 text-center text-on-deep">
+            <div className="grid aspect-video place-items-center rounded-card bg-deep p-6 text-center text-on-deep">
               <div>
                 <p className="font-display text-2xl font-bold">A sala abre 10 minutos antes</p>
                 <Countdown target={live.inicio} label="Começa em" tone="deep" className="mt-5" />
               </div>
             </div>
           ) : status === "encerrada" ? (
-            <div className="grid aspect-video place-items-center rounded-2xl bg-soft p-6 text-center">
+            <div className="grid aspect-video place-items-center rounded-card bg-soft p-6 text-center">
               <div>
                 <p className="font-display text-2xl font-bold text-navy-900">Esta aula já terminou</p>
                 {gravacao.data ? (
@@ -82,7 +82,7 @@ export default async function LivePage({ params }: PageProps<"/aluno/ao-vivo/[id
           ) : live.plataforma === "zoom" && zoomEnabled() && live.zoom_reuniao_id ? (
             <ZoomRoom liveId={live.id} version={ZOOM_SDK_VERSION} fallbackUrl={zoomJoinUrl(live)} />
           ) : ytId ? (
-            <div className="aspect-video overflow-hidden rounded-2xl bg-black">
+            <div className="aspect-video overflow-hidden rounded-card bg-black">
               <iframe
                 src={`https://www.youtube-nocookie.com/embed/${ytId}?autoplay=1&rel=0&playsinline=1`}
                 title={live.titulo}
@@ -92,7 +92,7 @@ export default async function LivePage({ params }: PageProps<"/aluno/ao-vivo/[id
               />
             </div>
           ) : (
-            <div className="grid aspect-video place-items-center rounded-2xl bg-deep p-6 text-center text-on-deep">
+            <div className="grid aspect-video place-items-center rounded-card bg-deep p-6 text-center text-on-deep">
               <div>
                 <p className="font-display text-2xl font-bold">A aula está acontecendo agora</p>
                 {zoomJoinUrl(live) ? (

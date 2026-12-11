@@ -14,7 +14,7 @@ function Laptop({ children }: { children: ReactNode }) {
       <div className="rounded-t-[18px] border-[10px] border-b-0 border-navy-950 bg-navy-950 shadow-pop">
         <div className="aspect-[16/10] overflow-hidden rounded-t-[8px] bg-paper">{children}</div>
       </div>
-      <div className="mx-[-4%] h-3 rounded-b-[14px] bg-gradient-to-b from-line-strong to-ink-soft/50" />
+      <div className="mx-[-4%] h-3 rounded-b-[14px] bg-line-strong" />
     </div>
   );
 }
@@ -45,7 +45,7 @@ function DesktopScreen() {
       <aside className="hidden w-[22%] flex-col gap-1 bg-surface p-2.5 sm:flex">
         <div className="mb-2 flex items-center gap-1.5">
           <LogoMark className="size-5" />
-          <span className="font-display font-extrabold text-navy-900">PISM</span>
+          <span className="font-display font-bold text-navy-900">PISM</span>
         </div>
         {["Início", "Videoaulas", "Ao vivo", "Questões", "Simulados", "Plano", "Agenda"].map((l, i) => (
           <span key={l} className={cn("rounded-md px-2 py-1 font-semibold", i === 0 ? "bg-tint text-brand" : "text-ink-soft")}>
@@ -85,7 +85,7 @@ function DesktopScreen() {
             <p className="font-semibold text-navy-900">Simulados</p>
             <div className="mt-2 flex h-10 items-end gap-1">
               {[45, 58, 52, 71, 78].map((h, i) => (
-                <span key={i} className="flex-1 rounded-sm bg-primary" style={{ height: `${h}%`, opacity: 0.45 + i * 0.12 }} />
+                <span key={i} className={cn("flex-1 rounded-sm", i === 4 ? "bg-primary" : "bg-highlight-soft")} style={{ height: `${h}%` }} />
               ))}
             </div>
             <p className="num mt-1 text-ink-soft">78% no último</p>
@@ -163,15 +163,86 @@ function PhoneScreen() {
   );
 }
 
-export function PlatformShowcase({ className }: { className?: string }) {
+/** Miniatura de uma videoaula no desktop (player, lista de aulas e anotações). */
+function LessonScreen() {
+  return (
+    <div className="flex h-full text-[0.55rem] leading-tight sm:text-[0.62rem]">
+      <div className="flex-1 space-y-2 p-3">
+        <p className="text-ink-soft">Videoaulas · Matemática · Módulo II</p>
+        <div className="grid aspect-video place-items-center rounded-lg bg-navy-950 text-white">
+          <PlayCircle className="size-8" aria-hidden />
+        </div>
+        <div className="flex items-center justify-between">
+          <p className="font-display text-[1.1em] font-bold text-navy-900 sm:text-[1.3em]">Funções do 2º grau</p>
+          <span className="rounded-md bg-tint px-1.5 py-0.5 font-semibold text-brand">1,5x</span>
+        </div>
+        <Bar value={62} />
+        <p className="num text-ink-soft">Você parou em 14:05 de 22:40</p>
+      </div>
+      <aside className="hidden w-[34%] space-y-1.5 border-l border-line bg-surface p-2.5 sm:block">
+        <p className="font-semibold text-navy-900">Próximas aulas</p>
+        {["Funções do 1º grau", "Funções do 2º grau", "Inequações", "Exponencial", "Logaritmo"].map((t, i) => (
+          <p key={t} className={cn("flex items-center gap-1.5 rounded-md px-1.5 py-1", i === 1 ? "bg-tint font-semibold text-brand" : "text-ink")}>
+            <CheckCircle2 className={cn("size-3", i === 0 ? "text-primary" : "text-line-strong")} aria-hidden /> {t}
+          </p>
+        ))}
+        <p className="pt-1 font-semibold text-navy-900">Anotações</p>
+        <p className="rounded-md border border-line p-1.5 text-ink-soft">Δ = b² − 4ac: revisar antes do simulado.</p>
+      </aside>
+    </div>
+  );
+}
+
+/** Miniatura da agenda no celular. */
+function AgendaScreen() {
+  const items = [
+    { d: "SEG 14", t: "Live: Revisão de Química", h: "19h", on: true },
+    { d: "QUA 16", t: "Simulado PISM II", h: "14h", on: false },
+    { d: "SEX 18", t: "Plantão de dúvidas", h: "18h", on: false },
+    { d: "SÁB 19", t: "Prazo: redação", h: "23h59", on: false },
+  ];
+  return (
+    <div className="flex h-full flex-col p-3 pt-7 text-[0.58rem] leading-snug">
+      <p className="font-display text-[1.25em] font-bold text-navy-900">Agenda</p>
+      <p className="text-ink-soft">Esta semana</p>
+      <ul className="mt-3 space-y-1.5">
+        {items.map((i) => (
+          <li key={i.t} className={cn("flex items-center gap-2 rounded-lg border px-2 py-1.5", i.on ? "border-primary bg-tint" : "border-line")}>
+            <span className="num w-9 shrink-0 text-[0.5rem] font-bold text-brand">{i.d}</span>
+            <span className="flex-1 font-semibold text-navy-900">{i.t}</span>
+            <span className="num text-ink-soft">{i.h}</span>
+          </li>
+        ))}
+      </ul>
+      <nav className="mt-auto grid grid-cols-5 gap-1 border-t border-line pt-2 text-center text-[0.48rem] font-semibold text-ink-soft">
+        {[
+          [Target, "Início"],
+          [PlayCircle, "Aulas"],
+          [Clock, "Questões"],
+          [CalendarDays, "Agenda"],
+          [Radio, "Ao vivo"],
+        ].map(([Icon, l], i) => {
+          const I = Icon as typeof Target;
+          return (
+            <span key={String(l)} className={cn("flex flex-col items-center gap-0.5", i === 3 && "text-brand")}>
+              <I className="size-3" aria-hidden /> {String(l)}
+            </span>
+          );
+        })}
+      </nav>
+    </div>
+  );
+}
+
+/**
+ * `variant`: "inicio" (painel do aluno + questão no celular, no hero) ou "aula" (videoaula + agenda, na seção
+ * da plataforma), para as duas vitrines da home não repetirem a mesma imagem.
+ */
+export function PlatformShowcase({ className, variant = "inicio" }: { className?: string; variant?: "inicio" | "aula" }) {
   return (
     <div aria-hidden className={cn("relative pb-10 pr-[6%]", className)}>
-      <Laptop>
-        <DesktopScreen />
-      </Laptop>
-      <Phone className="absolute -bottom-2 right-0">
-        <PhoneScreen />
-      </Phone>
+      <Laptop>{variant === "aula" ? <LessonScreen /> : <DesktopScreen />}</Laptop>
+      <Phone className="absolute -bottom-2 right-0">{variant === "aula" ? <AgendaScreen /> : <PhoneScreen />}</Phone>
     </div>
   );
 }

@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/Button";
 import { requestPasswordReset, signIn, updatePassword, type AuthState } from "@/lib/auth-actions";
 
 const field =
-  "mt-1.5 block min-h-12 w-full rounded-control border border-line-strong bg-surface px-4 py-3 text-ink focus:border-highlight";
+  "mt-1.5 block min-h-12 w-full rounded-control border border-line-strong bg-surface px-4 py-3 text-ink focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20";
 const link = "font-semibold text-brand underline underline-offset-2";
 const initial: AuthState = {};
 
@@ -59,19 +59,13 @@ export function LoginForm({ next }: { next: string }) {
         <FieldError id="password-erro" text={fe.password} />
       </div>
       {state.error && (
-        <p role="alert" className="rounded-xl bg-red-50 p-4 font-medium text-red-800">
+        <p role="alert" className="rounded-[10px] border border-red-200 bg-red-50 p-4 font-medium text-red-800">
           {state.error}
         </p>
       )}
       <Button type="submit" disabled={pending} className="w-full">
         {pending ? "Entrando..." : "Entrar"}
       </Button>
-      <p className="text-center text-ink-soft">
-        Recebeu um código da escola?{" "}
-        <Link href="/ativar" className={link}>
-          Ativar meu acesso
-        </Link>
-      </p>
     </form>
   );
 }
@@ -96,7 +90,7 @@ export function ResetRequestForm({ linkError }: { linkError?: boolean }) {
   return (
     <form action={action} className="space-y-5" noValidate>
       {linkError && (
-        <p role="alert" className="rounded-xl bg-red-50 p-4 font-medium text-red-800">
+        <p role="alert" className="rounded-[10px] border border-red-200 bg-red-50 p-4 font-medium text-red-800">
           Esse link expirou ou já foi usado. Peça um novo abaixo.
         </p>
       )}
@@ -117,7 +111,7 @@ export function ResetRequestForm({ linkError }: { linkError?: boolean }) {
         <FieldError id="email-erro" text={fe.email} />
       </div>
       {state.error && (
-        <p role="alert" className="rounded-xl bg-red-50 p-4 font-medium text-red-800">
+        <p role="alert" className="rounded-[10px] border border-red-200 bg-red-50 p-4 font-medium text-red-800">
           {state.error}
         </p>
       )}
@@ -172,7 +166,7 @@ export function NewPasswordForm() {
         <FieldError id="confirm-erro" text={fe.confirm} />
       </div>
       {state.error && (
-        <p role="alert" className="rounded-xl bg-red-50 p-4 font-medium text-red-800">
+        <p role="alert" className="rounded-[10px] border border-red-200 bg-red-50 p-4 font-medium text-red-800">
           {state.error}{" "}
           <Link href="/esqueci-senha" className="underline underline-offset-2">
             Pedir novo link

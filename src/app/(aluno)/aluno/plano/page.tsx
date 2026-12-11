@@ -60,7 +60,7 @@ export default async function PlanoPage({ searchParams }: PageProps<"/aluno/plan
           </>
         }
       />
-      {sp.novo ? <p className="mb-6 rounded-2xl bg-tint p-4 font-medium text-navy-900">Pronto! Montamos a sua semana. Toda segunda o plano se ajusta ao que você fez e ao seu desempenho.</p> : null}
+      {sp.novo ? <p className="mb-6 rounded-card bg-tint p-4 font-medium text-navy-900">Pronto! Montamos a sua semana. Toda segunda o plano se ajusta ao que você fez e ao seu desempenho.</p> : null}
       <p className="mb-6 text-sm text-ink-soft">
         Como o plano é montado: mais tempo para as disciplinas que você marcou como difíceis e para onde seu acerto está abaixo de 60%; aulas na ordem do conteúdo, seguidas de questões do mesmo assunto; revisão do caderno de erros no fim da semana.
       </p>
@@ -69,7 +69,7 @@ export default async function PlanoPage({ searchParams }: PageProps<"/aluno/plan
           const dia = addDays(semana, i);
           const list = tasks.filter((t) => t.dia === dia);
           return (
-            <li key={k} className={cn("rounded-3xl border border-line p-4", dia === hoje && "border-primary bg-tint/40", dia < hoje && "opacity-80")}>
+            <li key={k} className={cn("rounded-card border border-line p-4", dia === hoje && "border-primary bg-tint/40", dia < hoje && "opacity-80")}>
               <h2 className="mb-3 flex items-baseline justify-between font-display text-lg font-bold text-navy-900">
                 {DIA_LABEL[k]}
                 {dia === hoje ? <span className="rounded-md bg-primary px-2 py-0.5 text-xs text-on-primary">Hoje</span> : <span className="num text-sm font-semibold text-ink-soft">{dia.slice(8)}/{dia.slice(5, 7)}</span>}

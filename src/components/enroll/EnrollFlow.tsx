@@ -1,12 +1,11 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { type FormEvent, useRef, useState } from "react";
 import { ArrowLeft, ArrowRight, Check, KeyRound, MessageCircle, ShieldCheck } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { brand } from "@/config/brand";
-import { pismClasses, pismModulePages, pismModules } from "@/config/content";
+import { pismClasses, pismModules } from "@/config/content";
 import { whatsappLink } from "@/config/site";
 import { cn } from "@/lib/utils";
 
@@ -70,18 +69,18 @@ function Stepper({ step, onGo }: { step: Step; onGo: (s: Step) => void }) {
 function Summary({ idx }: { idx: number }) {
   const m = pismModules[idx];
   const turma = pismClasses[idx];
-  const page = pismModulePages[idx];
   return (
-    <aside aria-label="Resumo da matrícula" data-module={m.n} className="overflow-hidden rounded-3xl border border-line bg-surface/80">
-      <div className="relative aspect-[16/8] overflow-hidden">
-        <Image src={page.photo.src} alt="" fill sizes="(min-width: 1024px) 380px, 100vw" className="object-cover" />
-        <div className="absolute inset-0 bg-gradient-to-t from-surface via-surface/30 to-transparent" />
-      </div>
-      <div className="relative -mt-10 p-6">
-        <p className="flex items-center gap-2 text-sm font-semibold text-primary">
-          <span aria-hidden className="size-2.5 rounded-full bg-primary" /> {m.year}
-        </p>
-        <p className="mt-1 font-display text-2xl font-bold text-ink">Turma {turma.name}</p>
+    <aside aria-label="Resumo da matrícula" className="card">
+      <div className="p-6">
+        <div className="flex items-center justify-between gap-4">
+          <div>
+            <p className="text-sm font-semibold text-ink-soft">{m.year}</p>
+            <p className="mt-1 font-display text-2xl font-bold text-ink">Turma {turma.name}</p>
+          </div>
+          <span aria-hidden className="grid size-11 place-items-center rounded-full bg-primary font-display font-bold text-on-primary">
+            {["I", "II", "III"][idx]}
+          </span>
+        </div>
         <dl className="mt-5 space-y-2.5 text-sm">
           <div className="flex justify-between gap-4">
             <dt className="text-ink-soft">Peso no PISM</dt>
@@ -166,8 +165,8 @@ export function EnrollFlow({ initialModule }: { initialModule: number | null }) 
                         key={m.n}
                         data-module={m.n}
                         className={cn(
-                          "btn-press relative flex min-h-24 cursor-pointer flex-col justify-between gap-3 rounded-2xl border p-4 transition-colors",
-                          on ? "border-primary bg-[var(--course-deep)]/60" : "border-line hover:border-line-strong",
+                          "btn-press relative flex min-h-24 cursor-pointer flex-col justify-between gap-3 rounded-card border p-4 transition-colors",
+                          on ? "border-primary bg-tint" : "border-line hover:border-line-strong",
                         )}
                       >
                         <input type="radio" name="modulo" value={m.n} checked={on} onChange={() => setIdx(i)} className="peer sr-only" />
@@ -186,7 +185,7 @@ export function EnrollFlow({ initialModule }: { initialModule: number | null }) 
                           <span className="block">{m.year}</span>
                           <span className="num block font-semibold text-primary">peso {m.weight}</span>
                         </span>
-                        <span aria-hidden className="pointer-events-none absolute inset-0 rounded-2xl peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-primary" />
+                        <span aria-hidden className="pointer-events-none absolute inset-0 rounded-card peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-primary" />
                       </label>
                     );
                   })}
@@ -240,9 +239,9 @@ export function EnrollFlow({ initialModule }: { initialModule: number | null }) 
                   Abra o WhatsApp e envie a mensagem abaixo. A equipe passa valores e horários e fecha a matrícula com você.
                 </p>
               </div>
-              <pre className="whitespace-pre-wrap rounded-2xl border border-line bg-surface p-5 font-sans text-ink">{message}</pre>
+              <pre className="whitespace-pre-wrap rounded-card border border-line bg-surface p-5 font-sans text-ink">{message}</pre>
               <div className="flex flex-wrap gap-3">
-                <Button href={whatsappLink(message)} variant="whatsapp" size="lg">
+                <Button href={whatsappLink(message)} variant="primary" size="lg">
                   <MessageCircle className="size-5" aria-hidden /> Abrir no WhatsApp
                 </Button>
                 <Button type="button" variant="ghost" size="lg" onClick={() => go(2)}>

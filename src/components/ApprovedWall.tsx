@@ -215,7 +215,7 @@ export function ApprovedWall({ items }: { items: Approved[] }) {
     <div>
       {/* Barra de filtros: fica presa no topo ao rolar o mural */}
       {/* top = altura da navbar fixa (--nav-h) */}
-      <div className="sticky top-[var(--nav-h)] z-30 -mx-4 border-y border-line bg-paper/85 px-4 py-3 backdrop-blur-xl sm:mx-0 sm:rounded-card sm:border sm:p-3 sm:shadow-card">
+      <div className="sticky top-[var(--nav-h)] z-30 -mx-4 border-y border-line bg-paper px-4 py-3 sm:mx-0 sm:rounded-card sm:border sm:p-3 sm:shadow-card">
         <div className="grid gap-3 lg:grid-cols-[minmax(0,1fr)_auto]">
           <div className="relative">
             <label htmlFor="busca-aprovados" className="sr-only">

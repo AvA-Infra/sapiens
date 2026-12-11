@@ -117,7 +117,7 @@ export function VideoUploadField({ name, initial, onDuration }: { name: string; 
   }
 
   return (
-    <div className="space-y-3 rounded-2xl border border-dashed border-line-strong p-4">
+    <div className="space-y-3 rounded-card border border-dashed border-line-strong p-4">
       <input type="hidden" name={name} value={ref} />
       {progress != null ? (
         <Progress value={progress} name={fileName ?? "vídeo"} />
@@ -214,7 +214,7 @@ export function MaterialsField({ name, initial }: { name: string; initial: Mater
     <div className="space-y-3">
       <input type="hidden" name={name} value={serialized} />
       {items.length ? (
-        <ul className="divide-y divide-line rounded-2xl border border-line">
+        <ul className="divide-y divide-line rounded-card border border-line">
           {items.map((m, i) => (
             <li key={`${m.url}-${i}`} className="flex items-center gap-2 p-2">
               <FileUp className="size-4 shrink-0 text-ink-soft" aria-hidden />

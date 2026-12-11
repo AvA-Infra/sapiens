@@ -56,13 +56,16 @@ function parse(file: string): Post | null {
 
 let cache: Post[] | null = null;
 
-/** Artigos publicados, do mais novo para o mais antigo. */
+/**
+ * Artigos publicados, do mais novo para o mais antigo. O site é do PISM: só entram os artigos com
+ * "assunto: PISM" (os de ENEM e outros vestibulares ficam guardados em content/blog, fora do ar).
+ */
 export function getPosts(): Post[] {
   if (cache && process.env.NODE_ENV === "production") return cache;
   const files = fs.existsSync(dir) ? fs.readdirSync(dir).filter((f) => f.endsWith(".md") && f !== "LEIA-ME.md") : [];
   cache = files
     .map(parse)
-    .filter((p): p is Post => p !== null)
+    .filter((p): p is Post => p !== null && p.topic === "PISM")
     .sort((a, b) => b.date.localeCompare(a.date));
   return cache;
 }

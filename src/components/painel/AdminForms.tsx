@@ -62,7 +62,7 @@ export function TeacherCreateForm({ disciplinas }: { disciplinas: Opt[] }) {
   return (
     <ErrorsProvider errors={state.fieldErrors}>
       {state.senha ? (
-        <div role="status" className="mb-5 rounded-2xl border-2 border-emerald-600 bg-emerald-50 p-4 text-emerald-950 dark:bg-emerald-950/40 dark:text-emerald-50">
+        <div role="status" className="mb-5 rounded-card border-2 border-emerald-600 bg-emerald-50 p-4 text-emerald-950 dark:bg-emerald-950/40 dark:text-emerald-50">
           <p className="font-semibold">Conta criada para {state.email}</p>
           <p className="mt-1 text-sm">Senha provisória (aparece só agora; peça para trocar em Perfil):</p>
           <p className="mt-1 select-all font-mono text-xl font-bold">{state.senha}</p>

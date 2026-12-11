@@ -3,7 +3,7 @@ import type { CSSProperties } from "react";
 import { MessageCircle } from "lucide-react";
 import { ApprovedWall } from "@/components/ApprovedWall";
 import { InstagramIcon } from "@/components/brand/InstagramIcon";
-import { Counter } from "@/components/motion/Counter";
+
 import { Button } from "@/components/ui/Button";
 import { PageHeader, Pending, Section } from "@/components/ui/Section";
 import { approved } from "@/config/content";
@@ -36,8 +36,8 @@ export default function QuemCursaAprovaPage() {
             {stats.map((s, i) => (
               <div key={s.label} className="flex flex-col-reverse justify-end pr-4 pt-5" style={{ "--i": i } as CSSProperties}>
                 <dt className="mt-1.5 text-sm text-ink-soft">{s.label}</dt>
-                <dd className="num font-display text-4xl font-extrabold leading-none tracking-[-0.04em] text-navy-900 sm:text-5xl">
-                  <Counter value={s.value} />
+                <dd className="num font-display text-4xl font-bold leading-none tracking-[-0.04em] text-navy-900 sm:text-5xl">
+                  {s.value}
                 </dd>
               </div>
             ))}

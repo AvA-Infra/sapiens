@@ -98,7 +98,7 @@ export function AssistantWidget() {
           id="assistente"
           role="dialog"
           aria-label="Assistente virtual do Aprovação PISM"
-          className="page-in fixed inset-x-3 bottom-[calc(var(--dock)+var(--buybar,0px)+10rem)] z-[46] flex max-h-[min(34rem,calc(100dvh-14rem-var(--dock)))] flex-col overflow-hidden rounded-3xl border border-line bg-surface shadow-pop sm:inset-x-auto sm:right-6 sm:w-[24rem]"
+          className="page-in fixed inset-x-3 bottom-[calc(var(--dock)+var(--buybar,0px)+10rem)] z-[46] flex max-h-[min(34rem,calc(100dvh-14rem-var(--dock)))] flex-col overflow-hidden rounded-card border border-line bg-surface shadow-pop sm:inset-x-auto sm:right-6 sm:w-[24rem]"
         >
           <header className="border-b border-line bg-soft px-5 py-3.5">
             <p className="font-display text-2xl font-bold leading-tight text-navy-900">Tire uma dúvida</p>
@@ -116,7 +116,7 @@ export function AssistantWidget() {
                     key={s}
                     type="button"
                     onClick={() => ask(s)}
-                    className="block min-h-11 w-full rounded-2xl border border-line px-4 text-left font-semibold text-navy-900 transition-colors hover:border-highlight hover:bg-soft"
+                    className="block min-h-11 w-full rounded-card border border-line px-4 text-left font-semibold text-navy-900 transition-colors hover:border-highlight hover:bg-soft"
                   >
                     {s}
                   </button>
@@ -127,7 +127,7 @@ export function AssistantWidget() {
               <p
                 key={i}
                 className={cn(
-                  "w-fit max-w-[88%] whitespace-pre-wrap rounded-2xl px-4 py-2.5",
+                  "w-fit max-w-[88%] whitespace-pre-wrap rounded-card px-4 py-2.5",
                   m.role === "user" ? "ml-auto bg-navy-900 text-paper" : "bg-soft text-ink",
                 )}
               >

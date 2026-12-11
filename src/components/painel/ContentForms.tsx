@@ -328,7 +328,7 @@ export function SimuladoForm({ turmas, questoes, v, travado }: { turmas: Opt[]; 
           <input type="checkbox" name="publicado" defaultChecked={v.publicado ?? true} className="size-5" /> Publicado
         </label>
       </div>
-      <fieldset className="rounded-2xl border border-line p-4">
+      <fieldset className="rounded-card border border-line p-4">
         <legend className="px-1 text-sm font-semibold text-navy-900">
           Questões · {sel.size} escolhidas · {total} pontos
         </legend>

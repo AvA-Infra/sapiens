@@ -98,7 +98,7 @@ export default async function AlunoHome() {
           </p>
         </div>
         {config.provaData && new Date(config.provaData).getTime() > Date.now() ? (
-          <div className="rounded-3xl border border-line bg-surface/60 p-5 lg:justify-self-end">
+          <div className="rounded-card border border-line bg-surface p-5 lg:justify-self-end">
             <Countdown target={config.provaData} label={`Faltam para o ${config.provaRotulo}`} compact />
           </div>
         ) : null}
@@ -127,7 +127,7 @@ export default async function AlunoHome() {
             <section aria-labelledby="continuar">
               <BlockTitle id="continuar" title="Continuar de onde parou" />
               <Link href={`/aluno/aulas/${cont.aula_id}`} className="card group flex items-center gap-4 p-4 transition-colors hover:border-primary sm:p-5">
-                <span className="grid size-14 shrink-0 place-items-center rounded-2xl bg-tint text-primary">
+                <span className="grid size-14 shrink-0 place-items-center rounded-card bg-tint text-primary">
                   <PlayCircle className="size-8" aria-hidden />
                 </span>
                 <span className="min-w-0 flex-1">
@@ -187,7 +187,7 @@ export default async function AlunoHome() {
                 ))}
               </ul>
             ) : (
-              <p className="rounded-2xl bg-soft p-4 text-ink-soft">Nenhum simulado aberto agora.</p>
+              <p className="rounded-card bg-soft p-4 text-ink-soft">Nenhum simulado aberto agora.</p>
             )}
           </section>
 
@@ -215,7 +215,7 @@ export default async function AlunoHome() {
                 ))}
               </ul>
             ) : (
-              <p className="rounded-2xl bg-soft p-4 text-ink-soft">Nada marcado para os próximos 7 dias.</p>
+              <p className="rounded-card bg-soft p-4 text-ink-soft">Nada marcado para os próximos 7 dias.</p>
             )}
           </section>
 
