@@ -10,6 +10,8 @@
 -- Rode esta migração e depois o seed-escola.sql no SQL Editor do Supabase.
 -- =====================================================================================================
 
+begin;
+
 -- ---------------------------------------------------------------- cursos: cor e chamada
 alter table public.courses add column if not exists color text;
 alter table public.courses add column if not exists tagline text;
