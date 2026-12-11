@@ -68,7 +68,7 @@ export async function createStudent(_prev: TokenState, formData: FormData): Prom
       responsavel_whatsapp: parsed.data.responsavel_whatsapp || null,
       observacoes: parsed.data.observacoes || null,
       criado_por: me.id,
-      is_demo: Boolean(turma?.is_demo),
+      is_demo: Boolean(turma?.is_demo) || me.isDemo,
     })
     .select("id")
     .single();
@@ -193,7 +193,7 @@ export async function saveTurma(_prev: FormState, formData: FormData): Promise<F
   if (!modulos.length) return { fieldErrors: { modulos: "Escolha ao menos um módulo" } };
   const profs = formData.getAll("professores").map(String).filter((p) => uuid.safeParse(p).success);
   const admin = createAdminClient();
-  const row = { nome: parsed.data.nome, tipo: parsed.data.tipo, ano: parsed.data.ano, modulos, ativa: parsed.data.ativa === "on", is_demo: parsed.data.tipo === "demo" };
+  const row = { nome: parsed.data.nome, tipo: parsed.data.tipo, ano: parsed.data.ano, modulos, ativa: parsed.data.ativa === "on", is_demo: parsed.data.tipo === "demo" || me.isDemo };
   let id = parsed.data.id || "";
   if (id) await admin.from("turmas").update(row).eq("id", id);
   else {
@@ -227,7 +227,7 @@ export async function createTeacher(_prev: TeacherState, formData: FormData): Pr
   const admin = createAdminClient();
   const { data, error } = await admin.auth.admin.createUser({ email: parsed.data.email, password: senha, email_confirm: true, user_metadata: { nome: parsed.data.nome } });
   if (error || !data.user) return { error: /already|exists|registered/i.test(error?.message ?? "") ? "Já existe uma conta com este e-mail." : "Não foi possível criar a conta." };
-  await admin.from("profiles").update({ nome: parsed.data.nome, role: parsed.data.papel }).eq("id", data.user.id);
+  await admin.from("profiles").update({ nome: parsed.data.nome, role: parsed.data.papel, is_demo: me.isDemo }).eq("id", data.user.id);
   const disc = formData.getAll("disciplinas").map(String).filter((d) => uuid.safeParse(d).success);
   if (disc.length) await admin.from("professor_disciplinas").insert(disc.map((d) => ({ professor_id: data.user.id, disciplina_id: d, pode_editar: true })));
   await audit(me.id, `criou conta de ${parsed.data.papel}`, "perfil", data.user.id, { email: parsed.data.email });

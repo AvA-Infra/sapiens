@@ -8,7 +8,9 @@
     "start": "next start",
     "lint": "eslint",
     "typecheck": "next typegen && tsc --noEmit",
-    "seed:escola": "node --experimental-strip-types scripts/seed-from-config.ts > supabase/seed-escola.sql"
+    "seed:escola": "node --experimental-strip-types scripts/seed-from-config.ts > supabase/seed-escola.sql",
+    "demo:seed": "node --env-file=.env.local scripts/demo.mjs seed",
+    "demo:reset": "node --env-file=.env.local scripts/demo.mjs reset"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.8.0",

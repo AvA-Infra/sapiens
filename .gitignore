@@ -71,3 +71,6 @@ next-env.d.ts
 
 # anotações pessoais (ficam só no computador)
 PROXIMOS-PASSOS.md
+
+# acessos da demonstração (senhas e token): gerado por npm run demo:seed
+*.local.md
