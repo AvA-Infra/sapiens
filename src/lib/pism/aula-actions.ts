@@ -1,5 +1,6 @@
 "use server";
 
+import { notify, staffFor } from "@/lib/pism/notify";
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { requireUser } from "@/lib/auth";
@@ -81,6 +82,9 @@ export async function askQuestion(_prev: AskState, formData: FormData): Promise<
   const supabase = await createClient();
   const { error } = await supabase.from("aula_duvidas").insert({ aula_id: aulaId, user_id: user.id, texto, is_demo: user.isDemo });
   if (error) return { error: "Não foi possível enviar agora." };
+  const { data: aula } = await supabase.from("aulas").select("titulo, assuntos(disciplina_id)").eq("id", aulaId).maybeSingle();
+  const disc = (aula?.assuntos as unknown as { disciplina_id: string } | null)?.disciplina_id ?? null;
+  await notify(await staffFor(disc), { tipo: "duvida", titulo: `Nova dúvida de ${user.nome.split(" ")[0]}`, corpo: aula?.titulo, link: "/painel/duvidas", email: false });
   revalidatePath(`/aluno/aulas/${aulaId}`);
   return { ok: true };
 }

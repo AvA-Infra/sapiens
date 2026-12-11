@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { ActionForm, Field, GroupError } from "@/components/painel/forms";
+import { MaterialsField, VideoUploadField } from "@/components/painel/MediaUpload";
 import {
   answerDoubt,
   createAssunto,
@@ -61,15 +62,15 @@ export type AulaValues = {
   materiais?: { nome: string; url: string }[];
 };
 
-const PROVIDER_HINT: Record<string, string> = {
-  youtube: "Link do vídeo NÃO LISTADO no YouTube (ou só o ID).",
-  bunny: "ID do vídeo na biblioteca do Bunny Stream.",
-  panda: "ID do vídeo no Panda Video.",
-  arquivo: "Caminho de um MP4 (ex.: /videos/aula.mp4) ou URL direta. Use só para demonstração: sem proteção contra download.",
-};
-
 export function AulaForm({ assuntos, v }: { assuntos: Assunto[]; v: AulaValues }) {
-  const [prov, setProv] = useState(v.video_provedor ?? "youtube");
+  const legacy = v.video_provedor === "bunny" || v.video_provedor === "panda" ? v.video_provedor : null;
+  const [prov, setProv] = useState(legacy ?? (v.video_provedor === "youtube" ? "youtube" : "arquivo"));
+  const [minutos, setMinutos] = useState(v.duracao_seg ? String(Math.round(v.duracao_seg / 6) / 10) : "");
+  const options: [string, string][] = [
+    ["arquivo", "Enviar arquivo"],
+    ["youtube", "YouTube não listado"],
+    ...(legacy ? [[legacy, legacy === "bunny" ? "Bunny (atual)" : "Panda (atual)"] as [string, string]] : []),
+  ];
   return (
     <ActionForm action={saveAula} submitLabel={v.id ? "Salvar aula" : "Criar aula"}>
       <input type="hidden" name="id" value={v.id ?? ""} />
@@ -86,32 +87,41 @@ export function AulaForm({ assuntos, v }: { assuntos: Assunto[]; v: AulaValues }
             ))}
           </select>
         </Field>
-        <Field name="ordem" label="Ordem">
+        <Field name="ordem" label="Ordem" hint="Posição no assunto.">
           <input id="f-ordem" name="ordem" type="number" defaultValue={v.ordem ?? 0} className="input" />
         </Field>
       </div>
       <Field name="descricao" label="Descrição (opcional)">
         <textarea id="f-descricao" name="descricao" defaultValue={v.descricao ?? ""} rows={3} className="input" />
       </Field>
-      <div className="grid gap-4 sm:grid-cols-[12rem_1fr_8rem]">
-        <Field name="video_provedor" label="Vídeo">
-          <select id="f-video_provedor" name="video_provedor" value={prov} onChange={(e) => setProv(e.target.value)} className="input">
-            <option value="youtube">YouTube (não listado)</option>
-            <option value="bunny">Bunny Stream</option>
-            <option value="panda">Panda Video</option>
-            <option value="arquivo">Arquivo MP4</option>
-          </select>
+      <fieldset className="space-y-3">
+        <legend className="text-sm font-semibold text-navy-900">Vídeo da aula</legend>
+        <div className="flex flex-wrap gap-2">
+          {options.map(([val, label]) => (
+            <label
+              key={val}
+              className={`inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-xl border px-4 font-semibold has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-primary ${prov === val ? "border-primary bg-tint text-brand" : "border-line hover:bg-soft"}`}
+            >
+              <input type="radio" name="video_provedor" value={val} checked={prov === val} onChange={() => setProv(val)} className="sr-only" />
+              {label}
+            </label>
+          ))}
+        </div>
+        {prov === "arquivo" ? (
+          <VideoUploadField name="video_ref" initial={v.video_provedor === "arquivo" ? v.video_ref : null} onDuration={(s) => setMinutos(String(Math.round(s / 6) / 10))} />
+        ) : (
+          <Field name="video_ref" label={prov === "youtube" ? "Link do vídeo no YouTube" : "ID do vídeo"} hint={prov === "youtube" ? "Publique como NÃO LISTADO: só quem tem o link encontra." : undefined}>
+            <input id="f-video_ref" key={prov} name="video_ref" defaultValue={v.video_provedor === prov ? (v.video_ref ?? "") : ""} className="input" placeholder={prov === "youtube" ? "https://youtu.be/..." : undefined} />
+          </Field>
+        )}
+        <Field name="duracao_min" label="Duração (minutos)" hint={prov === "arquivo" ? "Preenchida sozinha ao escolher o vídeo." : undefined} className="max-w-48">
+          <input id="f-duracao_min" name="duracao_min" type="number" step="0.5" value={minutos} onChange={(e) => setMinutos(e.target.value)} className="input" />
         </Field>
-        <Field name="video_ref" label="Referência do vídeo" hint={PROVIDER_HINT[prov]}>
-          <input id="f-video_ref" name="video_ref" defaultValue={v.video_ref ?? ""} className="input" />
-        </Field>
-        <Field name="duracao_min" label="Minutos">
-          <input id="f-duracao_min" name="duracao_min" type="number" step="0.5" defaultValue={v.duracao_seg ? Math.round(v.duracao_seg / 6) / 10 : ""} className="input" />
-        </Field>
-      </div>
-      <Field name="materiais" label="Materiais (PDFs, listas)" hint='Um por linha, no formato "Nome | https://link". Use links do Google Drive ou do armazenamento.'>
-        <textarea id="f-materiais" name="materiais" rows={3} defaultValue={(v.materiais ?? []).map((m) => `${m.nome} | ${m.url}`).join("\n")} className="input font-mono text-sm" />
-      </Field>
+      </fieldset>
+      <fieldset>
+        <legend className="mb-2 text-sm font-semibold text-navy-900">Materiais (PDFs, listas, slides)</legend>
+        <MaterialsField name="materiais" initial={v.materiais ?? []} />
+      </fieldset>
       <label className="flex items-center gap-2 font-semibold">
         <input type="checkbox" name="publicada" defaultChecked={v.publicada ?? false} className="size-5" /> Publicada (visível para os alunos)
       </label>
@@ -489,10 +499,11 @@ export function LiveForm({ turmas, disciplinas, profs, v }: { turmas: Opt[]; dis
 }
 
 export function RecordingForm({ liveId, assuntos }: { liveId: string; assuntos: Assunto[] }) {
+  const [prov, setProv] = useState("arquivo");
   return (
     <ActionForm action={publishRecording} submitLabel="Publicar gravação">
       <input type="hidden" name="live_id" value={liveId} />
-      <div className="grid gap-3 sm:grid-cols-[1fr_10rem_1fr]">
+      <div className="grid gap-3 sm:grid-cols-[1fr_14rem]">
         <Field name="assunto_id" label="Assunto">
           <select id={`f-assunto-${liveId}`} name="assunto_id" className="input">
             {assuntos.map((a) => (
@@ -503,17 +514,20 @@ export function RecordingForm({ liveId, assuntos }: { liveId: string; assuntos: 
           </select>
         </Field>
         <Field name="video_provedor" label="Vídeo">
-          <select id={`f-prov-${liveId}`} name="video_provedor" className="input">
-            <option value="youtube">YouTube</option>
-            <option value="bunny">Bunny</option>
-            <option value="panda">Panda</option>
-            <option value="arquivo">Arquivo</option>
+          <select id={`f-prov-${liveId}`} name="video_provedor" value={prov} onChange={(e) => setProv(e.target.value)} className="input">
+            <option value="arquivo">Enviar arquivo</option>
+            <option value="youtube">YouTube não listado</option>
           </select>
         </Field>
-        <Field name="video_ref" label="Link ou ID da gravação">
+      </div>
+      {prov === "arquivo" ? (
+        <VideoUploadField name="video_ref" />
+      ) : (
+        <Field name="video_ref" label="Link da gravação no YouTube">
           <input id={`f-ref-${liveId}`} name="video_ref" className="input" />
         </Field>
-      </div>
+      )}
+      <p className="text-xs text-ink-soft">Gravou na nuvem do Zoom? Baixe o MP4 em zoom.us → Gravações e envie aqui.</p>
     </ActionForm>
   );
 }

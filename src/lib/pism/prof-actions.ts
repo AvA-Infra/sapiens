@@ -6,6 +6,7 @@ import { z } from "zod";
 import { requireStaff } from "@/lib/auth";
 import { audit } from "@/lib/pism/audit";
 import { notify, studentsOf } from "@/lib/pism/notify";
+import { removeStored } from "@/lib/pism/storage";
 import { createClient } from "@/lib/supabase/server";
 
 /**
@@ -64,8 +65,11 @@ export async function saveAula(_prev: FormState, formData: FormData): Promise<Fo
   const materiais = (d.materiais ?? "")
     .split(/\r?\n/)
     .map((l) => l.split("|").map((s) => s.trim()))
-    .filter(([n, u]) => n && u && /^https?:\/\//.test(u))
+    .filter(([n, u]) => n && u && (/^https?:\/\//.test(u) || /^storage:pism-materiais\//.test(u)))
     .map(([nome, url], ordem) => ({ nome, url, ordem }));
+  if (d.video_provedor === "arquivo" && d.video_ref && !/^storage:pism-videos\//.test(d.video_ref) && !/^\/videos\//.test(d.video_ref))
+    return { fieldErrors: { video_ref: "Envie o vídeo pelo botão." } };
+  if (d.publicada === "on" && !d.video_ref) return { fieldErrors: { video_ref: "Envie o vídeo antes de publicar (ou desmarque “Publicada”)." } };
   const supabase = await createClient();
   const row = {
     assunto_id: d.assunto_id,
@@ -79,8 +83,10 @@ export async function saveAula(_prev: FormState, formData: FormData): Promise<Fo
   };
   let id = d.id || "";
   if (id) {
+    const { data: antes } = await supabase.from("aulas").select("video_ref").eq("id", id).maybeSingle();
     const { error } = await supabase.from("aulas").update(row).eq("id", id);
     if (error) return { error: denied(error) };
+    if (antes?.video_ref && antes.video_ref !== row.video_ref) await removeStored(antes.video_ref);
   } else {
     const { data, error } = await supabase.from("aulas").insert({ ...row, criado_por: me.id, is_demo: me.isDemo }).select("id").single();
     if (error || !data) return { error: denied(error) };
@@ -492,3 +498,77 @@ export async function createAviso(_prev: FormState, formData: FormData): Promise
   return { ok: true, message: "Aviso publicado e alunos notificados." };
 }
 
+
+/* --------------------------------- Exclusões --------------------------------- */
+// Sempre com a sessão da pessoa: o RLS decide se ela pode apagar (disciplina dela / criada por ela / admin).
+
+export async function deleteAula(id: string) {
+  const me = await requireStaff();
+  if (!uuid.safeParse(id).success) return;
+  const supabase = await createClient();
+  const [{ data: aula }, { data: mats }] = await Promise.all([
+    supabase.from("aulas").select("titulo, video_ref").eq("id", id).maybeSingle(),
+    supabase.from("aula_materiais").select("url").eq("aula_id", id),
+  ]);
+  if (!aula) return;
+  const { error, count } = await supabase.from("aulas").delete({ count: "exact" }).eq("id", id);
+  if (error || !count) redirect(`/painel/aulas/${id}?erro=permissao`);
+  await Promise.all([removeStored(aula.video_ref), ...(mats ?? []).map((m) => removeStored(m.url))]);
+  await audit(me.id, "apagou aula", "aula", id, { titulo: aula.titulo });
+  revalidatePath("/painel/aulas");
+  redirect("/painel/aulas");
+}
+
+export async function deleteAssunto(id: string) {
+  const me = await requireStaff();
+  if (!uuid.safeParse(id).success) return;
+  const supabase = await createClient();
+  const { count: aulas } = await supabase.from("aulas").select("id", { count: "exact", head: true }).eq("assunto_id", id);
+  if (aulas) return;
+  await supabase.from("assuntos").delete().eq("id", id);
+  await audit(me.id, "apagou assunto", "assunto", id);
+  revalidatePath("/painel/aulas");
+}
+
+export async function deleteQuestao(id: string) {
+  const me = await requireStaff();
+  if (!uuid.safeParse(id).success) return;
+  const supabase = await createClient();
+  const { error, count } = await supabase.from("questoes").delete({ count: "exact" }).eq("id", id);
+  if (error?.code === "23503") redirect(`/painel/questoes/${id}?erro=simulado`);
+  if (error || !count) redirect(`/painel/questoes/${id}?erro=permissao`);
+  await audit(me.id, "apagou questão", "questao", id);
+  revalidatePath("/painel/questoes");
+  redirect("/painel/questoes");
+}
+
+export async function deleteSimulado(id: string) {
+  const me = await requireStaff();
+  if (!uuid.safeParse(id).success) return;
+  const supabase = await createClient();
+  const { count: tentativas } = await supabase.from("simulado_tentativas").select("id", { count: "exact", head: true }).eq("simulado_id", id);
+  if (tentativas && me.role !== "admin") redirect(`/painel/simulados/${id}?erro=tentativas`);
+  const { error, count } = await supabase.from("simulados").delete({ count: "exact" }).eq("id", id);
+  if (error || !count) redirect(`/painel/simulados/${id}?erro=permissao`);
+  await audit(me.id, "apagou simulado", "simulado", id, { tentativas: tentativas ?? 0 });
+  revalidatePath("/painel/simulados");
+  redirect("/painel/simulados");
+}
+
+export async function deleteLive(id: string) {
+  const me = await requireStaff();
+  if (!uuid.safeParse(id).success) return;
+  const supabase = await createClient();
+  await supabase.from("lives").delete().eq("id", id);
+  await audit(me.id, "apagou live", "live", id);
+  revalidatePath("/painel/lives");
+}
+
+export async function deleteAviso(id: string) {
+  const me = await requireStaff();
+  if (!uuid.safeParse(id).success) return;
+  const supabase = await createClient();
+  await supabase.from("avisos").delete().eq("id", id);
+  await audit(me.id, "apagou aviso", "aviso", id);
+  revalidatePath("/painel/avisos");
+}

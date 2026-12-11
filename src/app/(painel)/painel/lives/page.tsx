@@ -1,5 +1,8 @@
 import type { Metadata } from "next";
+import { Trash2 } from "lucide-react";
 import { PageTitle } from "@/components/app/ui";
+import { ActionButton } from "@/components/painel/forms";
+import { deleteLive } from "@/lib/pism/prof-actions";
 import { LiveForm, RecordingForm } from "@/components/painel/ContentForms";
 import { requireStaff } from "@/lib/auth";
 import { fmtDateTime, liveStatus } from "@/lib/pism/aluno";
@@ -50,6 +53,11 @@ export default async function PainelLives() {
                 </summary>
                 <div className="mt-4 border-t border-line pt-4">
                   <LiveForm turmas={turmas} disciplinas={allDisc ?? []} profs={profOpts} v={{ ...l, inicio: toLocalInput(l.inicio), turmas: (l.live_turmas as { turma_id: string }[]).map((t) => t.turma_id) }} />
+                  <div className="mt-4 border-t border-line pt-4">
+                    <ActionButton action={deleteLive.bind(null, l.id)} confirm="Cancelar e apagar esta live? Ela some da agenda dos alunos." className="border-red-300 text-red-700 hover:bg-red-50 dark:hover:bg-red-950/40">
+                      <Trash2 className="size-4" aria-hidden /> Cancelar live
+                    </ActionButton>
+                  </div>
                 </div>
               </details>
             </li>

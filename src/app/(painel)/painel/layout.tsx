@@ -62,7 +62,7 @@ async function PanelFrame({ children }: { children: ReactNode }) {
       : []),
   ];
   return (
-    <AppShell groups={groups} user={{ nome: user.nome, papel: admin ? "Administração" : "Professor(a)" }} unread={unread} notificationsHref="/painel">
+    <AppShell groups={groups} user={{ nome: user.nome, papel: admin ? "Administração" : "Professor(a)" }} unread={unread} notificationsHref="/painel/notificacoes">
       {children}
     </AppShell>
   );

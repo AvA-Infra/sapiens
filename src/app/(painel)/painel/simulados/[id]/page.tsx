@@ -2,7 +2,10 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
+import { Trash2 } from "lucide-react";
 import { PageTitle } from "@/components/app/ui";
+import { ActionButton } from "@/components/painel/forms";
+import { deleteSimulado } from "@/lib/pism/prof-actions";
 import { SimuladoForm } from "@/components/painel/ContentForms";
 import { requireStaff } from "@/lib/auth";
 import { fmtDateTime } from "@/lib/pism/aluno";
@@ -13,9 +16,9 @@ import { createClient } from "@/lib/supabase/server";
 
 export const metadata: Metadata = { title: "Simulado" };
 
-async function Editor({ params }: { params: Promise<{ id: string }> }) {
+async function Editor({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<Record<string, string | string[] | undefined>> }) {
   const user = await requireStaff();
-  const { id } = await params;
+  const [{ id }, sp] = await Promise.all([params, searchParams]);
   if (!/^[0-9a-f-]{36}$/.test(id)) notFound();
   const supabase = await createClient();
   const { data: s } = await supabase.from("simulados").select("*").eq("id", id).maybeSingle();
@@ -30,7 +33,30 @@ async function Editor({ params }: { params: Promise<{ id: string }> }) {
   const podeEditar = user.role === "admin" || s.criado_por === user.id;
   return (
     <>
-      <PageTitle title={s.titulo} back={{ href: "/painel/simulados", label: "Simulados" }} lead={`Módulo ${s.modulo} · ${fmtDateTime(s.abre_em)} → ${fmtDateTime(s.fecha_em)}`} />
+      <PageTitle
+        title={s.titulo}
+        back={{ href: "/painel/simulados", label: "Simulados" }}
+        lead={
+          sp.erro === "tentativas" ? (
+            <strong className="text-red-700">Alunos já fizeram este simulado: só a administração pode apagá-lo.</strong>
+          ) : sp.erro ? (
+            <strong className="text-red-700">Você não tem permissão para apagar este simulado.</strong>
+          ) : (
+            `Módulo ${s.modulo} · ${fmtDateTime(s.abre_em)} → ${fmtDateTime(s.fecha_em)}`
+          )
+        }
+        actions={
+          podeEditar ? (
+            <ActionButton
+              action={deleteSimulado.bind(null, id)}
+              confirm={(tents ?? []).length ? `Apagar o simulado e as ${(tents ?? []).length} tentativa(s) dos alunos? Não dá para desfazer.` : "Apagar este simulado?"}
+              className="border-red-300 text-red-700 hover:bg-red-50 dark:hover:bg-red-950/40"
+            >
+              <Trash2 className="size-4" aria-hidden /> Apagar
+            </ActionButton>
+          ) : null
+        }
+      />
       <div className="grid gap-6 xl:grid-cols-[1fr_22rem]">
         <div className="card p-5 sm:p-7">
           {podeEditar ? (
@@ -63,10 +89,10 @@ async function Editor({ params }: { params: Promise<{ id: string }> }) {
   );
 }
 
-export default function SimuladoPage({ params }: PageProps<"/painel/simulados/[id]">) {
+export default function SimuladoPage({ params, searchParams }: PageProps<"/painel/simulados/[id]">) {
   return (
     <Suspense fallback={<div className="skeleton h-96" />}>
-      <Editor params={params as Promise<{ id: string }>} />
+      <Editor params={params as Promise<{ id: string }>} searchParams={searchParams} />
     </Suspense>
   );
 }

@@ -3,6 +3,8 @@ import Link from "next/link";
 import { BookOpen, Plus } from "lucide-react";
 import { DisciplinePill, EmptyState, ExampleTag, PageTitle } from "@/components/app/ui";
 import { AssuntoForm } from "@/components/painel/ContentForms";
+import { ActionButton } from "@/components/painel/forms";
+import { deleteAssunto } from "@/lib/pism/prof-actions";
 import { Button } from "@/components/ui/Button";
 import { requireStaff } from "@/lib/auth";
 import { assuntosDe, editableDisciplinas } from "@/lib/pism/painel";
@@ -66,7 +68,12 @@ export default async function PainelAulas() {
                           ))}
                         </ol>
                       ) : (
-                        <p className="mt-1 text-sm text-ink-soft">Sem aulas ainda.</p>
+                        <div className="mt-1 flex items-center justify-between gap-3">
+                          <p className="text-sm text-ink-soft">Sem aulas ainda.</p>
+                          <ActionButton action={deleteAssunto.bind(null, a.id)} confirm={`Apagar o assunto “${a.titulo}”?`} className="min-h-9 text-xs">
+                            Apagar assunto
+                          </ActionButton>
+                        </div>
                       )}
                     </li>
                   );

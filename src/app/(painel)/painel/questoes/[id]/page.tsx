@@ -2,7 +2,10 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { MathText } from "@/components/app/MathText";
+import { Trash2 } from "lucide-react";
 import { PageTitle } from "@/components/app/ui";
+import { ActionButton } from "@/components/painel/forms";
+import { deleteQuestao } from "@/lib/pism/prof-actions";
 import { QuestaoForm } from "@/components/painel/ContentForms";
 import { requireStaff } from "@/lib/auth";
 import { assuntosDe, editableDisciplinas } from "@/lib/pism/painel";
@@ -21,7 +24,24 @@ async function Editor({ params, searchParams }: { params: Promise<{ id: string }
   const assuntos = await assuntosDe(disc.map((d) => d.id));
   return (
     <>
-      <PageTitle title="Editar questão" back={{ href: "/painel/questoes", label: "Questões" }} lead={sp.salva ? "Questão criada." : undefined} />
+      <PageTitle
+        title="Editar questão"
+        back={{ href: "/painel/questoes", label: "Questões" }}
+        lead={
+          sp.erro === "simulado" ? (
+            <strong className="text-red-700">Esta questão está em um simulado e não pode ser apagada. Tire-a do simulado antes, ou desmarque “Publicada”.</strong>
+          ) : sp.erro ? (
+            <strong className="text-red-700">Você não tem permissão para apagar esta questão.</strong>
+          ) : sp.salva ? (
+            "Questão criada."
+          ) : undefined
+        }
+        actions={
+          <ActionButton action={deleteQuestao.bind(null, id)} confirm="Apagar esta questão? As respostas dos alunos a ela também somem." className="border-red-300 text-red-700 hover:bg-red-50 dark:hover:bg-red-950/40">
+            <Trash2 className="size-4" aria-hidden /> Apagar
+          </ActionButton>
+        }
+      />
       <div className="grid gap-6 xl:grid-cols-[1fr_24rem]">
         <div className="card p-5 sm:p-7">
           <QuestaoForm disciplinas={disc} assuntos={assuntos} v={q} />

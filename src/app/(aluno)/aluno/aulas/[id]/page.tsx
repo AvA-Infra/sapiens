@@ -7,6 +7,7 @@ import { LessonPlayer } from "@/components/aluno/LessonPlayer";
 import { DisciplinePill, ExampleTag } from "@/components/app/ui";
 import { fmtDateTime, getStaffNames, getStudent } from "@/lib/pism/aluno";
 import type { VideoProvider } from "@/lib/pism/video";
+import { resolveMedia } from "@/lib/pism/storage";
 import { createClient } from "@/lib/supabase/server";
 
 export const metadata: Metadata = { title: "Aula" };
@@ -48,6 +49,13 @@ export default async function AulaPage({ params }: PageProps<"/aluno/aulas/[id]"
     getStaffNames(),
   ]);
 
+  // Arquivos enviados pela plataforma: URL assinada de curta duração (só depois do RLS liberar a aula).
+  const [videoSrc, mats] = await Promise.all([
+    // Vídeo enviado: sempre pela rota que confere o acesso a cada pedido.
+    Promise.resolve(aula.video_provedor === "arquivo" && aula.video_ref ? `/api/aula-video/${aula.id}` : aula.video_ref),
+    Promise.all((materiais.data ?? []).map(async (m) => ({ ...m, url: await resolveMedia(m.url) }))),
+  ]);
+
   const lista = irmas.data ?? [];
   const idx = lista.findIndex((a) => a.id === id);
   const prev = idx > 0 ? lista[idx - 1] : null;
@@ -71,7 +79,7 @@ export default async function AulaPage({ params }: PageProps<"/aluno/aulas/[id]"
       </div>
 
       <LessonPlayer
-        aula={{ id: aula.id, titulo: aula.titulo, provedor: aula.video_provedor, ref: aula.video_ref, duracao_seg: aula.duracao_seg }}
+        aula={{ id: aula.id, titulo: aula.titulo, provedor: aula.video_provedor, ref: videoSrc, duracao_seg: aula.duracao_seg }}
         startAt={startAt}
         concluida={Boolean(p?.concluida)}
         watermark={user.email}
@@ -113,15 +121,15 @@ export default async function AulaPage({ params }: PageProps<"/aluno/aulas/[id]"
         </div>
 
         <aside className="space-y-6">
-          {(materiais.data ?? []).length ? (
+          {mats.length ? (
             <section aria-labelledby="materiais">
               <h2 id="materiais" className="font-display text-lg font-bold text-navy-900">
                 Materiais
               </h2>
               <ul className="mt-2 space-y-2">
-                {(materiais.data ?? []).map((m) => (
+                {mats.filter((m) => m.url).map((m) => (
                   <li key={m.id}>
-                    <a href={m.url} target="_blank" rel="noopener noreferrer" className="card flex items-center gap-3 p-3 font-semibold text-ink hover:border-primary">
+                    <a href={m.url!} target="_blank" rel="noopener noreferrer" className="card flex items-center gap-3 p-3 font-semibold text-ink hover:border-primary">
                       <FileText className="size-5 shrink-0 text-primary" aria-hidden /> <span className="min-w-0 truncate">{m.nome}</span>
                     </a>
                   </li>

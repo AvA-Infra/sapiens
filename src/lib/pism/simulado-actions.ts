@@ -1,5 +1,6 @@
 "use server";
 
+import { notify, staffFor } from "@/lib/pism/notify";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { z } from "zod";
@@ -52,7 +53,14 @@ export async function submitExam(tentativa: string, simulado: string) {
   await requireRole(["aluno"]);
   if (!uuid.safeParse(tentativa).success || !uuid.safeParse(simulado).success) return;
   const supabase = await createClient();
-  await supabase.rpc("pism_enviar_simulado", { p_tentativa: tentativa });
+  const { data: r } = await supabase.rpc("pism_enviar_simulado", { p_tentativa: tentativa });
+  if ((r as { status?: string } | null)?.status === "enviado") {
+    // Ficou discursiva para corrigir: avisa quem criou o simulado e a administração.
+    const { data: s } = await supabase.from("simulados").select("titulo, criado_por").eq("id", simulado).maybeSingle();
+    const ids = await staffFor(null);
+    if (s?.criado_por) ids.push(s.criado_por);
+    await notify(ids, { tipo: "correcao", titulo: "Simulado entregue com discursiva para corrigir", corpo: s?.titulo, link: "/painel/correcoes", email: false });
+  }
   revalidatePath("/aluno/simulados");
   redirect(`/aluno/simulados/${simulado}/resultado`);
 }

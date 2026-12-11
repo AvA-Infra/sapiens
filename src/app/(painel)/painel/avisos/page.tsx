@@ -1,5 +1,8 @@
 import type { Metadata } from "next";
+import { Trash2 } from "lucide-react";
 import { PageTitle } from "@/components/app/ui";
+import { ActionButton } from "@/components/painel/forms";
+import { deleteAviso } from "@/lib/pism/prof-actions";
 import { AvisoForm } from "@/components/painel/ContentForms";
 import { requireStaff } from "@/lib/auth";
 import { fmtDateTime } from "@/lib/pism/aluno";
@@ -11,7 +14,7 @@ export const metadata: Metadata = { title: "Avisos" };
 export default async function PainelAvisos() {
   const user = await requireStaff();
   const turmas = await staffTurmas(user);
-  const { data: avisos } = await createAdminClient().from("avisos").select("id, titulo, corpo, fixado, publicado_em, turmas(nome)").order("publicado_em", { ascending: false }).limit(30);
+  const { data: avisos } = await createAdminClient().from("avisos").select("id, titulo, corpo, fixado, publicado_em, autor_id, turmas(nome)").order("publicado_em", { ascending: false }).limit(30);
   return (
     <>
       <PageTitle title="Avisos" lead="O aviso aparece no início da plataforma e cada aluno recebe uma notificação." />
@@ -28,6 +31,13 @@ export default async function PainelAvisos() {
             </p>
             <p className="mt-1 font-semibold text-ink">{a.titulo}</p>
             <p className="mt-1 whitespace-pre-wrap text-ink-soft">{a.corpo}</p>
+            {user.role === "admin" || a.autor_id === user.id ? (
+              <div className="mt-3">
+                <ActionButton action={deleteAviso.bind(null, a.id)} confirm="Apagar este aviso?">
+                  <Trash2 className="size-4" aria-hidden /> Apagar
+                </ActionButton>
+              </div>
+            ) : null}
           </li>
         ))}
       </ul>

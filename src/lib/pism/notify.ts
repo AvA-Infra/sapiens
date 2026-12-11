@@ -53,3 +53,13 @@ export async function studentsOf(turmaIds: string[] | null) {
   const { data } = await q;
   return (data ?? []).map((a) => a.user_id as string);
 }
+
+/** Equipe responsável por uma disciplina: professores com permissão nela e a administração. */
+export async function staffFor(disciplinaId: string | null) {
+  const admin = createAdminClient();
+  const [{ data: admins }, { data: profs }] = await Promise.all([
+    admin.from("profiles").select("id").eq("role", "admin"),
+    disciplinaId ? admin.from("professor_disciplinas").select("professor_id").eq("disciplina_id", disciplinaId) : Promise.resolve({ data: [] as { professor_id: string }[] }),
+  ]);
+  return [...(admins ?? []).map((a) => a.id as string), ...(profs ?? []).map((p) => p.professor_id)];
+}
