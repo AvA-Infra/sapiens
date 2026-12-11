@@ -17,7 +17,7 @@ export default function SobrePage() {
   return (
     <>
       <PageHeader
-        title="Um curso feito por empreendedoras, para quem quer entrar na área da saúde."
+        title="Um curso feito por empreendedoras, para quem quer passar no vestibular."
         crumbs={[{ label: "Sobre", href: "/sobre" }]}
       />
 

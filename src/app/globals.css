@@ -66,19 +66,14 @@
   --ring: var(--primary);
   color-scheme: light;
 
-  /* Altura do dock de navegação (celular/tablet), com a área segura do iPhone. Zero no desktop.
-     Usada para nada ficar embaixo dele: botão do WhatsApp, aviso de cookies, fim do rodapé. */
-  --dock: calc(4.5rem + 1px + env(safe-area-inset-bottom));
+  /* Menu: 56px no celular, 64px no desktop. Sem dock embaixo. */
+  --nav-h: 3.5rem;
+  --dock: 0px;
+  --surface-2: #eef2f7; /* um degrau abaixo do cartão (trilhos, skeleton) */
 }
 @media (width >= 64rem) {
   :root {
-    --dock: 0px;
-  }
-}
-/* Página de curso no celular: barra fixa de compra acima do dock (BuyBar). */
-@media (width < 64rem) {
-  .has-buybar {
-    --buybar: 4.75rem;
+    --nav-h: 4rem;
   }
 }
 
@@ -112,7 +107,66 @@
   --elev-card: 0 1px 2px rgb(var(--shadow-rgb) / 0.4), 0 2px 8px -2px rgb(var(--shadow-rgb) / 0.5);
   --elev-pop: 0 1px 3px rgb(var(--shadow-rgb) / 0.5), 0 16px 32px -14px rgb(var(--shadow-rgb) / 0.8);
   --grid-line: rgb(170 195 230 / 0.05);
+  --surface-2: #15263e;
   color-scheme: dark;
+}
+
+/* ---------- Cores dos cursos ----------
+   SAPIENS (Biomédicas) usa o azul da marca. Os outros cursos (nomes a definir) ganham um tom próprio,
+   discreto, só para diferenciar: botões, marcadores e detalhes. Tudo dentro de [data-course] herda.
+   Texto branco sobre cada cor passa no contraste AA. */
+[data-course="biomedicas"] {
+  --course: #1f4fbf;
+  --course-hover: #183e99;
+  --course-text: #1f4fbf;
+  --on-course: #ffffff;
+  --course-deep: #eaf0fb;
+}
+[data-course="exatas"] {
+  --course: #0b7563;
+  --course-hover: #085c4e;
+  --course-text: #0b7563;
+  --on-course: #ffffff;
+  --course-deep: #e4f3ef;
+}
+[data-course="humanas"] {
+  --course: #b0412b;
+  --course-hover: #8e3321;
+  --course-text: #b0412b;
+  --on-course: #ffffff;
+  --course-deep: #fbeae5;
+}
+.dark [data-course="biomedicas"],
+.dark[data-course="biomedicas"] {
+  --course: #2f62d6;
+  --course-hover: #3a6ee0;
+  --course-text: #8db2f5;
+  --course-deep: #132845;
+}
+.dark [data-course="exatas"],
+.dark[data-course="exatas"] {
+  --course: #0f7f6c;
+  --course-hover: #13917c;
+  --course-text: #6fd3bf;
+  --course-deep: #0f2a2b;
+}
+.dark [data-course="humanas"],
+.dark[data-course="humanas"] {
+  --course: #b84a33;
+  --course-hover: #c9573e;
+  --course-text: #f2a08a;
+  --course-deep: #2e1813;
+}
+/* Variáveis que dependem de --course precisam ser declaradas de novo aqui: o var() é resolvido onde é declarado. */
+[data-course] {
+  --primary: var(--course);
+  --primary-hover: var(--course-hover);
+  --on-primary: var(--on-course);
+  --brand: var(--course-text);
+  --highlight: var(--course);
+  --highlight-soft: var(--course-deep);
+  --tint: var(--course-deep);
+  --ring: var(--course);
 }
 
 @theme inline {
@@ -139,6 +193,10 @@
   --color-on-deep: var(--on-deep);
   --color-on-deep-soft: var(--on-deep-soft);
   --color-whatsapp: var(--whatsapp);
+  --color-surface-2: var(--surface-2);
+  --color-course: var(--primary);
+  --color-on-course: var(--on-primary);
+  --color-course-deep: var(--course-deep, var(--surface-2));
   --shadow-card: var(--elev-card);
   --shadow-pop: var(--elev-pop);
   --shadow-glow: var(--elev-glow);
@@ -180,17 +238,17 @@
    Títulos em Schibsted Grotesk com tracking negativo; texto em Hanken Grotesk, 17px, entrelinha 1,6. */
 @utility text-display {
   font-family: var(--font-display);
-  font-weight: 800;
-  font-size: clamp(2.5rem, 6.4vw, 5rem);
-  line-height: 1;
-  letter-spacing: -0.035em;
+  font-weight: 700;
+  font-size: clamp(2.5rem, 6.6vw, 5.5rem);
+  line-height: 0.98;
+  letter-spacing: -0.03em;
 }
 @utility text-title {
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: clamp(2rem, 4.2vw, 3.25rem);
-  line-height: 1.06;
-  letter-spacing: -0.03em;
+  font-size: clamp(2rem, 4.4vw, 3.5rem);
+  line-height: 1.02;
+  letter-spacing: -0.025em;
 }
 @utility text-lead {
   font-size: clamp(1.0625rem, 1.4vw, 1.1875rem);
@@ -326,25 +384,18 @@ html.lenis body {
 
 /* ---------- Movimento ---------- */
 
-/* Entrada ao rolar: SiteEffects adiciona .is-in quando o elemento entra na tela.
+/* Entrada ao rolar: começa escondido e o SiteEffects anima até aparecer (Web Animations, com fill
+   "forwards"), sem mexer em classe nem atributo, para não divergir do HTML que o React hidrata.
    Só esconde quando o JavaScript está ativo (classe .js, posta no <head>), então sem JS tudo aparece. */
 @media (prefers-reduced-motion: no-preference) {
-  /* Usa a propriedade "translate" (não "transform"), para não brigar com o hover dos cartões (.lift),
-     e só atrasa opacity/translate: o hover continua instantâneo. */
+  /* Usa a propriedade "translate" (não "transform"), para não brigar com o hover dos cartões (.lift). */
   .js [data-reveal] {
     opacity: 0;
     translate: 0 18px;
     transition:
-      opacity 0.8s var(--ease-out-expo),
-      translate 0.9s var(--ease-out-expo),
       transform 0.35s var(--ease-out-expo),
       box-shadow 0.35s var(--ease-out-expo),
       border-color 0.25s;
-    transition-delay: calc(var(--i, 0) * 70ms), calc(var(--i, 0) * 70ms), 0s, 0s, 0s;
-  }
-  .js [data-reveal].is-in {
-    opacity: 1;
-    translate: none;
   }
 }
 
@@ -637,4 +688,284 @@ html.lenis body {
   .card-3d-inner {
     transition: none;
   }
+}
+
+/* Matéria-prima de cada curso: sem textura de fundo (fica limpo). Classes mantidas como ganchos. */
+.tex-biomedicas,
+.tex-exatas,
+.tex-humanas {
+  background-image: none;
+}
+
+/* Skeleton: nunca área em branco enquanto carrega. */
+@keyframes shimmer {
+  from { background-position: 150% 0; }
+  to { background-position: -50% 0; }
+}
+.skeleton {
+  border-radius: 0.75rem;
+  background: linear-gradient(100deg, var(--surface) 30%, var(--surface-2) 50%, var(--surface) 70%) 0 0 / 200% 100%;
+  animation: shimmer 1.4s linear infinite;
+}
+
+/* Botões: resposta ao toque (afunda), foco visível com a cor do curso. */
+.btn-press {
+  transition: transform 0.18s var(--ease-out-expo), background-color 0.2s, color 0.2s, border-color 0.2s, box-shadow 0.2s;
+}
+.btn-press:active {
+  transform: scale(0.965);
+}
+
+/* Confete discreto (acerto de exercício): partículas pequenas que caem e somem. */
+@keyframes confetti {
+  0% { transform: translate(0, 0) rotate(0); opacity: 1; }
+  100% { transform: translate(var(--x), var(--y)) rotate(var(--r)); opacity: 0; }
+}
+.confetti-bit {
+  position: absolute;
+  width: 6px;
+  height: 10px;
+  border-radius: 2px;
+  animation: confetti 0.9s var(--ease-out-expo) forwards;
+}
+
+/* Menu em tela cheia no celular */
+@keyframes menu-in {
+  from { clip-path: circle(0% at calc(100% - 2rem) 1.75rem); }
+  to { clip-path: circle(150% at calc(100% - 2rem) 1.75rem); }
+}
+.menu-sheet[data-open="true"] {
+  animation: menu-in 0.55s var(--ease-out-expo) both;
+}
+@keyframes item-in {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: none; }
+}
+.menu-sheet[data-open="true"] .menu-item {
+  animation: item-in 0.5s var(--ease-out-expo) both;
+  animation-delay: calc(0.12s + var(--i, 0) * 45ms);
+}
+
+/* Campos de formulário */
+.input {
+  display: block;
+  width: 100%;
+  min-height: 3rem;
+  border-radius: 0.75rem;
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  padding: 0.75rem 1rem;
+  color: var(--ink);
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.input::placeholder { color: color-mix(in oklab, var(--ink-soft) 70%, transparent); }
+.input:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--primary) 25%, transparent);
+}
+.input[aria-invalid="true"] {
+  border-color: #ff6b6b;
+  box-shadow: 0 0 0 3px rgb(255 107 107 / 0.18);
+}
+
+/* Foto do hero: deriva lenta (zoom de 6% em 24s, vai e volta). */
+@keyframes drift {
+  from { transform: scale(1.02); }
+  to { transform: scale(1.08) translate3d(-1%, -1%, 0); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hero-drift {
+    animation: drift 24s ease-in-out infinite alternate;
+  }
+}
+/* Páginas de curso no celular: espaço para a barra fixa de matrícula no fim do rodapé e acima do WhatsApp. */
+@media (width < 64rem) {
+  body:has(.has-buybar) footer {
+    padding-bottom: 4.5rem;
+  }
+  body:has(.has-buybar) {
+    --buybar: 4.75rem;
+  }
+}
+
+/* Capa da entrada animada: pintada já no HTML (antes do JavaScript) quando a entrada vai tocar. */
+.intro-cover {
+  display: none;
+}
+html[data-intro="play"] .intro-cover {
+  display: block;
+  position: fixed;
+  inset: 0;
+  z-index: 89;
+  background: #061528;
+}
+html[data-intro="play"] {
+  overflow: hidden;
+}
+/* Segurança: se o JavaScript não montar a entrada, a capa some sozinha. */
+@keyframes cover-out {
+  to { opacity: 0; visibility: hidden; }
+}
+html[data-intro="play"] .intro-cover {
+  animation: cover-out 0.4s 5s forwards;
+}
+
+/* Núcleo do curso respirando (home). */
+@keyframes breathe {
+  0%, 100% { transform: scale(0.92); opacity: 0.7; }
+  50% { transform: scale(1.08); opacity: 1; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .nucleus-glow {
+    animation: breathe 4.5s ease-in-out infinite;
+  }
+  li:nth-child(2) .nucleus-glow { animation-delay: -1.5s; }
+  li:nth-child(3) .nucleus-glow { animation-delay: -3s; }
+}
+
+/* Cartão desenhado do checkout: tinge com a cor do curso (fora de um curso, azul da marca). */
+.card-skin {
+  background:
+    radial-gradient(120% 90% at 100% 0%, color-mix(in oklab, var(--course, #1f4fbf) 55%, transparent), transparent 60%),
+    linear-gradient(135deg, #061528 0%, #0b2545 100%);
+  border: 1px solid color-mix(in oklab, var(--course, #1f4fbf) 30%, transparent);
+}
+.card-skin-back {
+  background: linear-gradient(135deg, #0b2545 0%, #061528 100%);
+  border: 1px solid color-mix(in oklab, var(--course, #1f4fbf) 30%, transparent);
+}
+
+/* Troca de etapa (matrícula, área do aluno): sobe e aparece. */
+@keyframes step-in {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
+.reveal-in {
+  animation: step-in 0.5s var(--ease-out-expo) both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .reveal-in { animation: none; }
+}
+
+@layer components {
+/* ---------- Vidro líquido (no espírito do Liquid Glass da Apple / expo-glass-effect) ----------
+   Superfície translúcida que desfoca e satura o que passa por trás, com borda de luz em cima
+   (refração), sombra curta embaixo e um reflexo que acompanha o cursor (--gx, --gy, postos pelo
+   SiteEffects). Usado no menu fixo, menus suspensos, barras flutuantes, botão secundário e cartões
+   sobre fotos. Sem suporte a backdrop-filter, cai num fundo quase opaco. */
+.glass {
+  --glass-tint: color-mix(in oklab, var(--paper) 58%, transparent);
+  --glass-edge: rgb(255 255 255 / 0.65);
+  --glass-edge-low: rgb(255 255 255 / 0.18);
+  position: relative;
+  isolation: isolate;
+  background: var(--glass-tint);
+  -webkit-backdrop-filter: blur(22px) saturate(185%) brightness(1.04);
+  backdrop-filter: blur(22px) saturate(185%) brightness(1.04);
+  box-shadow:
+    inset 0 1px 0 var(--glass-edge),
+    inset 0 -1px 0 var(--glass-edge-low),
+    inset 0 0 0 1px rgb(255 255 255 / 0.22),
+    0 1px 2px rgb(var(--shadow-rgb) / 0.06),
+    0 10px 30px -14px rgb(var(--shadow-rgb) / 0.28);
+}
+.dark .glass,
+.tone-deep .glass {
+  --glass-tint: color-mix(in oklab, var(--paper) 52%, transparent);
+  --glass-edge: rgb(255 255 255 / 0.16);
+  --glass-edge-low: rgb(255 255 255 / 0.04);
+  box-shadow:
+    inset 0 1px 0 var(--glass-edge),
+    inset 0 -1px 0 var(--glass-edge-low),
+    inset 0 0 0 1px rgb(255 255 255 / 0.07),
+    0 12px 32px -14px rgb(0 0 0 / 0.6);
+}
+/* Reflexo: um brilho suave que segue o mouse dentro da peça (só onde há mouse). */
+.glass::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(
+    220px circle at var(--gx, 30%) var(--gy, -40%),
+    rgb(255 255 255 / 0.42),
+    transparent 65%
+  );
+  opacity: 0.55;
+  transition: opacity 0.4s;
+}
+.dark .glass::before,
+.tone-deep .glass::before {
+  background: radial-gradient(220px circle at var(--gx, 30%) var(--gy, -40%), rgb(255 255 255 / 0.12), transparent 65%);
+}
+@media (hover: hover) {
+  .glass:hover::before {
+    opacity: 1;
+  }
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .glass {
+    --glass-tint: color-mix(in oklab, var(--paper) 94%, transparent);
+  }
+}
+/* Vidro mais denso (menus e folhas com texto longo por cima de conteúdo). */
+.glass-strong,
+.nav-shell {
+  --glass-tint: color-mix(in oklab, var(--paper) 84%, transparent);
+}
+.dark .glass-strong,
+.dark .nav-shell {
+  --glass-tint: color-mix(in oklab, var(--paper) 82%, transparent);
+}
+
+/* ---------- Botões ----------
+   Formato único: retângulo com cantos de 14px (cápsula curta), três alturas fixas (40, 48, 56px).
+   Primário cheio; secundário em vidro; fantasma só texto. Ao pressionar, afunda; no hover, o
+   primário ganha um brilho que atravessa a superfície uma vez. */
+.btn {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  transition:
+    transform 0.2s var(--ease-out-expo),
+    background-color 0.2s,
+    color 0.2s,
+    box-shadow 0.25s;
+}
+.btn:active {
+  transform: scale(0.97);
+}
+.btn-primary::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(105deg, transparent 35%, rgb(255 255 255 / 0.28) 50%, transparent 65%);
+  transform: translateX(-110%);
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .btn-primary:hover::after {
+    transform: translateX(110%);
+    transition: transform 0.75s var(--ease-out-expo);
+  }
+}
+
+}
+
+/* Menu fixo: vidro só depois de rolar (no topo, fica limpo sobre a página). */
+.nav-shell {
+  transition: background-color 0.3s, box-shadow 0.3s, -webkit-backdrop-filter 0.3s, backdrop-filter 0.3s;
+}
+.nav-shell:not([data-scrolled="true"]) {
+  background: transparent;
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+.nav-shell:not([data-scrolled="true"])::before {
+  opacity: 0;
 }

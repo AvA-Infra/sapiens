@@ -15,7 +15,7 @@ export function StatsBand({ stats, universities }: { stats: Stat[]; universities
       <div className="container-site pb-14 pt-16 sm:pt-20">
         <div className="flex flex-wrap items-end justify-between gap-6" data-reveal>
           <h2 id="numeros" className="max-w-xl font-display text-3xl font-bold leading-tight text-navy-900 sm:text-4xl">
-            Resultados publicados, com nome, curso e faculdade.
+            Resultados publicados, com nome, curso e faculdade
           </h2>
           <ArrowLink href="/quem-cursa-aprova">Ver o mural completo</ArrowLink>
         </div>

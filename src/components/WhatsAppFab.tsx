@@ -31,7 +31,7 @@ export function WhatsAppFab() {
         <span className="block font-mono text-xs font-normal text-ink-soft">{site.contact.phoneDisplay}</span>
       </span>
       <span className="relative grid size-14 place-items-center rounded-full bg-whatsapp text-white shadow-[0_10px_30px_-8px_rgb(14_122_63/0.6)] ring-1 ring-white/20 transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-0.5 group-hover:scale-105 group-active:scale-95">
-        <span aria-hidden className="absolute inset-0 rounded-full bg-whatsapp [animation:ping-soft_1.8s_cubic-bezier(0,0,0.2,1)_1.2s_2]" />
+        <span aria-hidden className="absolute inset-0 rounded-full bg-whatsapp [animation:ping-soft_1.8s_cubic-bezier(0,0,0.2,1)_1.2s_1]" />
         <WhatsAppIcon className="relative size-7" />
       </span>
     </a>

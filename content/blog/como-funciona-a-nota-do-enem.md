@@ -3,6 +3,7 @@ titulo: Como funciona a nota do ENEM
 resumo: Por que duas pessoas com o mesmo número de acertos tiram notas diferentes, e o que isso muda no jeito de fazer a prova.
 data: 2026-11-11
 assunto: ENEM
+cursos: todos
 ---
 
 Quem faz o ENEM pela primeira vez costuma levar um susto: acertou mais questões que o colega e ficou com nota menor. Não é erro de correção. A nota das provas objetivas não é uma contagem de acertos, e entender isso muda a forma de estudar e de fazer a prova.

@@ -7,7 +7,8 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "typecheck": "next typegen && tsc --noEmit"
+    "typecheck": "next typegen && tsc --noEmit",
+    "seed:escola": "node --experimental-strip-types scripts/seed-from-config.ts > supabase/seed-escola.sql"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.8.0",

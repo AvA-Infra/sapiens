@@ -56,11 +56,14 @@ export function Logo({
   size = "md",
   priority,
   compact = false,
+  tag = "Cursos preparatórios",
 }: {
   className?: string;
   size?: keyof typeof sizes;
   priority?: boolean;
   compact?: boolean;
+  /** Linha de baixo do logo (ex.: o curso escolhido). */
+  tag?: string;
 }) {
   const s = sizes[size];
   return (
@@ -75,7 +78,7 @@ export function Logo({
         <span className="flex min-w-0 flex-col overflow-hidden whitespace-nowrap leading-none">
         <span className={cn("font-display font-bold uppercase tracking-[0.04em]", s.name)}>Sapiens</span>
         <span className={cn("mt-1 whitespace-nowrap font-semibold uppercase tracking-[0.18em] text-brand", s.tag)}>
-          Curso de Biomédicas
+          {tag}
         </span>
         </span>
       </span>

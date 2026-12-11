@@ -47,6 +47,9 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       { source: "/aprovados", destination: "/quem-cursa-aprova", permanent: true },
+      // Catálogo e planos antigos: agora cada curso tem a própria página e a home compara os valores.
+      { source: "/cursos", destination: "/#comparar", permanent: false },
+      { source: "/planos", destination: "/#comparar", permanent: false },
       // O painel do professor virou parte do painel admin (todo professor é admin).
       { source: "/professor", destination: "/admin/cursos", permanent: false },
       { source: "/professor/curso/:id", destination: "/admin/cursos/:id", permanent: false },
