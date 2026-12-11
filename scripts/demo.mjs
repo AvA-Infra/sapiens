@@ -129,7 +129,7 @@ const SIM_ABERTO = [
   ["matematica", 1, 2, "Funções", "A função $h(x) = -2x + 8$ é:", ["crescente", "decrescente", "constante", "quadrática", "exponencial"], "b", "Coeficiente angular negativo: decrescente."],
   ["biologia", 1, 1, "Citologia", "A membrana plasmática é formada principalmente por:", ["celulose", "fosfolipídios e proteínas", "quitina", "amido", "DNA"], "b", "Modelo do mosaico fluido: bicamada de fosfolipídios com proteínas."],
   ["quimica", 1, 2, "Atomística", "Íons com o mesmo número de elétrons são chamados de:", ["isótopos", "isóbaros", "isótonos", "isoeletrônicos", "alótropos"], "d", "Isoeletrônicos têm a mesma quantidade de elétrons."],
-  ["historia", 1, 2, "Antiguidade", "Explique uma característica da cidadania em Atenas e compare com a cidadania atual no Brasil.", null, null, "Atenas: participação direta, restrita a homens livres atenienses. Brasil: representativa e universal para maiores de 16 anos."],
+  ["fisica", 1, 2, "Cinemática", "No vácuo, uma pedra e uma pena são soltas da mesma altura ao mesmo tempo. Qual chega primeiro ao chão? Justifique.", null, null, "Chegam juntas: sem resistência do ar, as duas têm a mesma aceleração (a da gravidade), que não depende da massa."],
 ];
 const SIM_FECHADO = [
   ["geografia", 1, 1, "Movimentos da Terra", "O movimento de translação dura aproximadamente:", ["24 horas", "30 dias", "365 dias", "12 horas", "7 dias"], "c", "A Terra leva cerca de 365 dias e 6 horas para dar a volta no Sol."],
@@ -291,6 +291,28 @@ async function seed() {
           const ok = p.acertos[objs.indexOf(q)];
           return { tentativa_id: t.id, questao_id: q.id, resposta: ok ? q.gabarito : wrong(q.gabarito), correta: ok, pontos: ok ? Number(q.pontos) : 0, tempo_seg: 120 + randomInt(200) };
         }),
+      ),
+    );
+  }
+
+  // Um colega já entregou o simulado aberto: a discursiva dele fica na fila de correção do professor.
+  {
+    const enviado = now - 3_600_000;
+    const objs = simA.filter((q) => q.tipo === "objetiva");
+    const t = must("tentativa pendente")(
+      await db
+        .from("simulado_tentativas")
+        .insert({ simulado_id: aberto.id, user_id: colegas[0], iniciado_em: iso(enviado - 25 * 60_000), prazo_em: iso(enviado + 5 * 60_000), enviado_em: iso(enviado), status: "enviado", nota: objs.reduce((a, q) => a + Number(q.pontos), 0) - 1, nota_max: simA.reduce((a, q) => a + Number(q.pontos), 0), is_demo: true })
+        .select("id")
+        .single(),
+    );
+    must("respostas pendentes")(
+      await db.from("simulado_respostas").insert(
+        simA.map((q, i) =>
+          q.tipo === "discursiva"
+            ? { tentativa_id: t.id, questao_id: q.id, resposta: "Chegam juntas, porque no vácuo não tem ar freando e a gravidade acelera tudo igual, independente do peso.", tempo_seg: 420 }
+            : { tentativa_id: t.id, questao_id: q.id, resposta: i === 0 ? "abcde".replace(q.gabarito, "")[0] : q.gabarito, correta: i !== 0, pontos: i === 0 ? 0 : Number(q.pontos), tempo_seg: 150 },
+        ),
       ),
     );
   }

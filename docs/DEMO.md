@@ -21,7 +21,7 @@ Os dois leem `NEXT_PUBLIC_SUPABASE_URL` e `SUPABASE_SERVICE_ROLE_KEY` do `.env.l
 | Contas | aluna (Júlia), professor (Física e Matemática), administração; 4 colegas fictícios só para o ranking (sem acesso) |
 | Aulas | 3 publicadas com os vídeos de `public/videos` (mitose, pêndulo, Terra), 1 rascunho, 1 gravação de live |
 | Banco de questões | 30 questões de exemplo (28 objetivas, 2 discursivas), com fórmulas |
-| Simulados | "Simulado PISM 1 · semana 1" **aberto agora** (5 questões exclusivas) e "Simulado de diagnóstico" **encerrado e corrigido**, com ranking |
+| Simulados | "Simulado PISM 1 · semana 1" **aberto agora** (5 questões exclusivas; um colega já entregou e a discursiva dele espera correção do professor) e "Simulado de diagnóstico" **encerrado e corrigido**, com ranking |
 | Lives | 1 **acontecendo agora**, 2 próximas, 1 passada com gravação |
 | Agenda | aula presencial, plantão, prazo fictício do PISM, reunião com responsáveis |
 | Avisos e notificações | 2 avisos (1 fixado), 3 notificações da aluna |
