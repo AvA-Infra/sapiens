@@ -1,0 +1,53 @@
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { Suspense } from "react";
+import { MathText } from "@/components/app/MathText";
+import { PageTitle } from "@/components/app/ui";
+import { QuestaoForm } from "@/components/painel/ContentForms";
+import { requireStaff } from "@/lib/auth";
+import { assuntosDe, editableDisciplinas } from "@/lib/pism/painel";
+import { createAdminClient } from "@/lib/supabase/admin";
+
+export const metadata: Metadata = { title: "Editar questão" };
+
+async function Editor({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<Record<string, string | string[] | undefined>> }) {
+  const user = await requireStaff();
+  const [{ id }, sp] = await Promise.all([params, searchParams]);
+  if (!/^[0-9a-f-]{36}$/.test(id)) notFound();
+  const { data: q } = await createAdminClient().from("questoes").select("*").eq("id", id).maybeSingle();
+  if (!q) notFound();
+  const disc = await editableDisciplinas(user);
+  if (!disc.some((d) => d.id === q.disciplina_id)) notFound();
+  const assuntos = await assuntosDe(disc.map((d) => d.id));
+  return (
+    <>
+      <PageTitle title="Editar questão" back={{ href: "/painel/questoes", label: "Questões" }} lead={sp.salva ? "Questão criada." : undefined} />
+      <div className="grid gap-6 xl:grid-cols-[1fr_24rem]">
+        <div className="card p-5 sm:p-7">
+          <QuestaoForm disciplinas={disc} assuntos={assuntos} v={q} />
+        </div>
+        <aside className="card h-fit p-5" aria-label="Pré-visualização">
+          <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-ink-soft">Como o aluno vê (versão salva)</p>
+          <MathText text={q.enunciado} className="text-ink" />
+          {q.tipo === "objetiva" ? (
+            <ol className="mt-3 space-y-1.5 text-sm">
+              {(q.alternativas as { id: string; texto: string }[]).map((a) => (
+                <li key={a.id} className={a.id === q.gabarito ? "rounded-lg bg-emerald-50 px-2 py-1 font-semibold text-emerald-900" : "px-2 py-1"}>
+                  <span className="uppercase">{a.id})</span> <MathText text={a.texto} as="span" />
+                </li>
+              ))}
+            </ol>
+          ) : null}
+        </aside>
+      </div>
+    </>
+  );
+}
+
+export default function QuestaoEdit({ params, searchParams }: PageProps<"/painel/questoes/[id]">) {
+  return (
+    <Suspense fallback={<div className="skeleton h-96" />}>
+      <Editor params={params as Promise<{ id: string }>} searchParams={searchParams} />
+    </Suspense>
+  );
+}
